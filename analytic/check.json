@@ -1,0 +1,1317 @@
+{
+ "n_seasons": 10000,
+ "pairs": {
+  "Real calendar": [
+   "Current rules",
+   "Sec. 110 ban"
+  ],
+  "Playoff ends Jan 8": [
+   "Jan 8 end",
+   "Sec. 110 + Jan 8 end"
+  ],
+  "Portal after final": [
+   "Portal after final",
+   "Sec. 110 + portal after final"
+  ],
+  "Both": [
+   "Jan 8 end + portal after final",
+   "Sec. 110 + Jan 8 end + portal after final"
+  ]
+ },
+ "cal_params": {
+  "named_helps": 0.0,
+  "esp_loss": 0.06,
+  "early_cost_110": 0.0,
+  "postseason_window": 5
+ },
+ "results": {
+  "Real calendar": {
+   "Poor (20th pct)": {
+    "offers": {
+     "no_ban": 2.5,
+     "ban": 2.5
+    },
+    "net_no_ban": 1.1719541309778676,
+    "net_ban": 1.0669252256669701,
+    "cost": {
+     "formula": {
+      "mean": 0.1035873479732222,
+      "margin": 0.0014412926281573135
+     },
+     "same_day": {
+      "mean": 0.10439043154770611,
+      "margin": 0.003743033754808804
+     },
+     "full": {
+      "mean": 0.1050289053108977,
+      "margin": 0.0043593487488011295
+     }
+    },
+    "formula_parts": {
+     "signing": 0.04622200000000001,
+     "no_coach": 0.056889999999999996,
+     "portal": 0.0061153479732221966,
+     "mid_playoff": -0.00564
+    },
+    "formula_error": 8.049116928532385e-16,
+    "by_kind": {
+     "Bowl coach named before his bowl": {
+      "share": 0.7465,
+      "D": 0.13164443593914457,
+      "parts": {
+       "signing": 0.0593784326858674,
+       "no_coach": 0.0722660032532772,
+       "portal": 0.0,
+       "mid_playoff": 0.0
+      }
+     },
+     "Playoff coach named mid-playoff": {
+      "share": 0.0376,
+      "D": 0.14135044001730765,
+      "parts": {
+       "signing": 0.05042553191489362,
+       "no_coach": 0.07828267477203647,
+       "portal": 0.1626422333303776,
+       "mid_playoff": -0.14999999999999997
+      }
+     },
+     "Named after his season ended": {
+      "share": 0.2159,
+      "D": 0.0,
+      "parts": {
+       "signing": 0.0,
+       "no_coach": 0.0,
+       "portal": 0.0,
+       "mid_playoff": 0.0
+      }
+     },
+     "No hire": {
+      "share": 0.0,
+      "D": 0.0,
+      "parts": {
+       "signing": 0.0,
+       "no_coach": 0.0,
+       "portal": 0.0,
+       "mid_playoff": 0.0
+      }
+     }
+    },
+    "theta_change_full": {
+     "mean": -0.002297793910649588,
+     "margin": 0.004034978962671565
+    },
+    "share_hired_dec1": {
+     "no_ban": 0.7272,
+     "ban": 0.4287
+    },
+    "matches_piece3": true
+   },
+   "Middle (50th)": {
+    "offers": {
+     "no_ban": 1.5,
+     "ban": 1.5
+    },
+    "net_no_ban": 1.5233291485538698,
+    "net_ban": 1.452296265939598,
+    "cost": {
+     "formula": {
+      "mean": 0.08440047756549361,
+      "margin": 0.0021294486163525705
+     },
+     "same_day": {
+      "mean": 0.07847441879385465,
+      "margin": 0.004143255160765129
+     },
+     "full": {
+      "mean": 0.07103288261427203,
+      "margin": 0.0058453662655660625
+     }
+    },
+    "formula_parts": {
+     "signing": 0.03363800000000001,
+     "no_coach": 0.04331542857142857,
+     "portal": 0.019897048994065032,
+     "mid_playoff": -0.01245
+    },
+    "formula_error": 8.326672684688674e-16,
+    "by_kind": {
+     "Bowl coach named before his bowl": {
+      "share": 0.5047,
+      "D": 0.13028503495711738,
+      "parts": {
+       "signing": 0.05881910045571627,
+       "no_coach": 0.07146593450140111,
+       "portal": 0.0,
+       "mid_playoff": 0.0
+      }
+     },
+     "Playoff coach named mid-playoff": {
+      "share": 0.083,
+      "D": 0.22464602918839108,
+      "parts": {
+       "signing": 0.04761445783132531,
+       "no_coach": 0.08730808950086058,
+       "portal": 0.23972348185620523,
+       "mid_playoff": -0.14999999999999997
+      }
+     },
+     "Named after his season ended": {
+      "share": 0.4123,
+      "D": 0.0,
+      "parts": {
+       "signing": 0.0,
+       "no_coach": 0.0,
+       "portal": 0.0,
+       "mid_playoff": 0.0
+      }
+     },
+     "No hire": {
+      "share": 0.0,
+      "D": 0.0,
+      "parts": {
+       "signing": 0.0,
+       "no_coach": 0.0,
+       "portal": 0.0,
+       "mid_playoff": 0.0
+      }
+     }
+    },
+    "theta_change_full": {
+     "mean": 0.006881040229093911,
+     "margin": 0.00550793918951175
+    },
+    "share_hired_dec1": {
+     "no_ban": 0.4372,
+     "ban": 0.1692
+    },
+    "matches_piece3": true
+   },
+   "Rich (80th)": {
+    "offers": {
+     "no_ban": 1.5,
+     "ban": 2.0
+    },
+    "net_no_ban": 1.7685031887311513,
+    "net_ban": 1.6996929986560594,
+    "cost": {
+     "formula": {
+      "mean": 0.08282144202278949,
+      "margin": 0.003058939471651726
+     },
+     "same_day": {
+      "mean": 0.07998250483098143,
+      "margin": 0.005402338331359054
+     },
+     "full": {
+      "mean": 0.06881019007509212,
+      "margin": 0.00801541603141397
+     }
+    },
+    "formula_parts": {
+     "signing": 0.022312000000000002,
+     "no_coach": 0.03411257142857142,
+     "portal": 0.05288687059421805,
+     "mid_playoff": -0.026489999999999996
+    },
+    "formula_error": 6.661338147750939e-16,
+    "by_kind": {
+     "Bowl coach named before his bowl": {
+      "share": 0.2463,
+      "D": 0.1300388608549388,
+      "parts": {
+       "signing": 0.05887941534713763,
+       "no_coach": 0.07115944550780118,
+       "portal": 0.0,
+       "mid_playoff": 0.0
+      }
+     },
+     "Playoff coach named mid-playoff": {
+      "share": 0.1766,
+      "D": 0.28761534877813166,
+      "parts": {
+       "signing": 0.044224235560588916,
+       "no_coach": 0.09391845979614946,
+       "portal": 0.2994726534213933,
+       "mid_playoff": -0.15
+      }
+     },
+     "Named after his season ended": {
+      "share": 0.5771,
+      "D": 0.0,
+      "parts": {
+       "signing": 0.0,
+       "no_coach": 0.0,
+       "portal": 0.0,
+       "mid_playoff": 0.0
+      }
+     },
+     "No hire": {
+      "share": 0.0,
+      "D": 0.0,
+      "parts": {
+       "signing": 0.0,
+       "no_coach": 0.0,
+       "portal": 0.0,
+       "mid_playoff": 0.0
+      }
+     }
+    },
+    "theta_change_full": {
+     "mean": -0.01791748754501718,
+     "margin": 0.007742661612386121
+    },
+    "share_hired_dec1": {
+     "no_ban": 0.262,
+     "ban": 0.1137
+    },
+    "matches_piece3": true
+   },
+   "Top (97th, Michigan-like)": {
+    "offers": {
+     "no_ban": 1.25,
+     "ban": 1.25
+    },
+    "net_no_ban": 1.769925667404733,
+    "net_ban": 1.7003417768630127,
+    "cost": {
+     "formula": {
+      "mean": 0.08436727047678147,
+      "margin": 0.003122238775204072
+     },
+     "same_day": {
+      "mean": 0.07496350994112592,
+      "margin": 0.005532716108532877
+     },
+     "full": {
+      "mean": 0.06958389054172034,
+      "margin": 0.007856064806147615
+     }
+    },
+    "formula_parts": {
+     "signing": 0.021772,
+     "no_coach": 0.033747714285714284,
+     "portal": 0.05602755619106718,
+     "mid_playoff": -0.027179999999999996
+    },
+    "formula_error": 5.551115123125783e-16,
+    "by_kind": {
+     "Bowl coach named before his bowl": {
+      "share": 0.2348,
+      "D": 0.1305049890484303,
+      "parts": {
+       "signing": 0.05896933560477001,
+       "no_coach": 0.07153565344366025,
+       "portal": 0.0,
+       "mid_playoff": 0.0
+      }
+     },
+     "Playoff coach named mid-playoff": {
+      "share": 0.1812,
+      "D": 0.29649392410711944,
+      "parts": {
+       "signing": 0.043741721854304645,
+       "no_coach": 0.09354935351624093,
+       "portal": 0.3092028487365739,
+       "mid_playoff": -0.14999999999999997
+      }
+     },
+     "Named after his season ended": {
+      "share": 0.584,
+      "D": 0.0,
+      "parts": {
+       "signing": 0.0,
+       "no_coach": 0.0,
+       "portal": 0.0,
+       "mid_playoff": 0.0
+      }
+     },
+     "No hire": {
+      "share": 0.0,
+      "D": 0.0,
+      "parts": {
+       "signing": 0.0,
+       "no_coach": 0.0,
+       "portal": 0.0,
+       "mid_playoff": 0.0
+      }
+     }
+    },
+    "theta_change_full": {
+     "mean": -0.015036742724842888,
+     "margin": 0.0073755031967993115
+    },
+    "share_hired_dec1": {
+     "no_ban": 0.2623,
+     "ban": 0.1058
+    },
+    "matches_piece3": true
+   }
+  },
+  "Playoff ends Jan 8": {
+   "Poor (20th pct)": {
+    "offers": {
+     "no_ban": 2.5,
+     "ban": 2.5
+    },
+    "net_no_ban": 1.18928760426113,
+    "net_ban": 1.0927101178896603,
+    "cost": {
+     "formula": {
+      "mean": 0.09774552594750105,
+      "margin": 0.0011833763818457589
+     },
+     "same_day": {
+      "mean": 0.0985186659212023,
+      "margin": 0.0036511556357718454
+     },
+     "full": {
+      "mean": 0.0965774863714698,
+      "margin": 0.004156483194075533
+     }
+    },
+    "formula_parts": {
+     "signing": 0.04434000000000001,
+     "no_coach": 0.054091999999999994,
+     "portal": 0.0012185259475010572,
+     "mid_playoff": -0.0019049999999999998
+    },
+    "formula_error": 8.049116928532385e-16,
+    "by_kind": {
+     "Bowl coach named before his bowl": {
+      "share": 0.7413,
+      "D": 0.13104546067718872,
+      "parts": {
+       "signing": 0.059069202751922324,
+       "no_coach": 0.07197625792526642,
+       "portal": 0.0,
+       "mid_playoff": 0.0
+      }
+     },
+     "Playoff coach named mid-playoff": {
+      "share": 0.0127,
+      "D": 0.04736424783472894,
+      "parts": {
+       "signing": 0.04346456692913385,
+       "no_coach": 0.057952755905511806,
+       "portal": 0.09594692500008326,
+       "mid_playoff": -0.14999999999999988
+      }
+     },
+     "Named after his season ended": {
+      "share": 0.246,
+      "D": 0.0,
+      "parts": {
+       "signing": 0.0,
+       "no_coach": 0.0,
+       "portal": 0.0,
+       "mid_playoff": 0.0
+      }
+     },
+     "No hire": {
+      "share": 0.0,
+      "D": 0.0,
+      "parts": {
+       "signing": 0.0,
+       "no_coach": 0.0,
+       "portal": 0.0,
+       "mid_playoff": 0.0
+      }
+     }
+    },
+    "theta_change_full": {
+     "mean": 0.0025291739360786573,
+     "margin": 0.003931451490895263
+    },
+    "share_hired_dec1": {
+     "no_ban": 0.6982,
+     "ban": 0.4245
+    },
+    "matches_piece3": true
+   },
+   "Middle (50th)": {
+    "offers": {
+     "no_ban": 1.5,
+     "ban": 1.5
+    },
+    "net_no_ban": 1.5763337334791243,
+    "net_ban": 1.5280645235398254,
+    "cost": {
+     "formula": {
+      "mean": 0.06315487308910088,
+      "margin": 0.001336157222674682
+     },
+     "same_day": {
+      "mean": 0.06042239604002712,
+      "margin": 0.0034038045209068553
+     },
+     "full": {
+      "mean": 0.04826920993929898,
+      "margin": 0.005475772576067937
+     }
+    },
+    "formula_parts": {
+     "signing": 0.028020000000000003,
+     "no_coach": 0.034882,
+     "portal": 0.004782873089100882,
+     "mid_playoff": -0.004529999999999999
+    },
+    "formula_error": 8.326672684688674e-16,
+    "by_kind": {
+     "Bowl coach named before his bowl": {
+      "share": 0.4777,
+      "D": 0.12624360776339005,
+      "parts": {
+       "signing": 0.056621310445886544,
+       "no_coach": 0.06962229731750351,
+       "portal": 0.0,
+       "mid_playoff": 0.0
+      }
+     },
+     "Playoff coach named mid-playoff": {
+      "share": 0.0302,
+      "D": 0.09431462452084287,
+      "parts": {
+       "signing": 0.03218543046357616,
+       "no_coach": 0.053755912961210975,
+       "portal": 0.1583732810960557,
+       "mid_playoff": -0.15
+      }
+     },
+     "Named after his season ended": {
+      "share": 0.4921,
+      "D": 0.0,
+      "parts": {
+       "signing": 0.0,
+       "no_coach": 0.0,
+       "portal": 0.0,
+       "mid_playoff": 0.0
+      }
+     },
+     "No hire": {
+      "share": 0.0,
+      "D": 0.0,
+      "parts": {
+       "signing": 0.0,
+       "no_coach": 0.0,
+       "portal": 0.0,
+       "mid_playoff": 0.0
+      }
+     }
+    },
+    "theta_change_full": {
+     "mean": 0.018516566280860427,
+     "margin": 0.005210198177578552
+    },
+    "share_hired_dec1": {
+     "no_ban": 0.3998,
+     "ban": 0.2091
+    },
+    "matches_piece3": true
+   },
+   "Rich (80th)": {
+    "offers": {
+     "no_ban": 2.0,
+     "ban": 2.0
+    },
+    "net_no_ban": 1.8758512227097326,
+    "net_ban": 1.851369789779029,
+    "cost": {
+     "formula": {
+      "mean": 0.032290129234317295,
+      "margin": 0.0012481180620246169
+     },
+     "same_day": {
+      "mean": 0.032635216852929146,
+      "margin": 0.0026810836717556883
+     },
+     "full": {
+      "mean": 0.024481432930703435,
+      "margin": 0.005273813890422192
+     }
+    },
+    "formula_parts": {
+     "signing": 0.012837999999999999,
+     "no_coach": 0.017406285714285714,
+     "portal": 0.015290843520031575,
+     "mid_playoff": -0.013244999999999998
+    },
+    "formula_error": 8.604228440844963e-16,
+    "by_kind": {
+     "Bowl coach named before his bowl": {
+      "share": 0.1856,
+      "D": 0.1222506157635468,
+      "parts": {
+       "signing": 0.05439655172413795,
+       "no_coach": 0.06785406403940886,
+       "portal": 0.0,
+       "mid_playoff": 0.0
+      }
+     },
+     "Playoff coach named mid-playoff": {
+      "share": 0.0883,
+      "D": 0.10872497110535677,
+      "parts": {
+       "signing": 0.031053227633069086,
+       "no_coach": 0.05450250768484064,
+       "portal": 0.17316923578744706,
+       "mid_playoff": -0.15
+      }
+     },
+     "Named after his season ended": {
+      "share": 0.7261,
+      "D": 0.0,
+      "parts": {
+       "signing": 0.0,
+       "no_coach": 0.0,
+       "portal": 0.0,
+       "mid_playoff": 0.0
+      }
+     },
+     "No hire": {
+      "share": 0.0,
+      "D": 0.0,
+      "parts": {
+       "signing": 0.0,
+       "no_coach": 0.0,
+       "portal": 0.0,
+       "mid_playoff": 0.0
+      }
+     }
+    },
+    "theta_change_full": {
+     "mean": 0.004688545454805816,
+     "margin": 0.005160393730571933
+    },
+    "share_hired_dec1": {
+     "no_ban": 0.1592,
+     "ban": 0.0669
+    },
+    "matches_piece3": true
+   },
+   "Top (97th, Michigan-like)": {
+    "offers": {
+     "no_ban": 1.25,
+     "ban": 1.25
+    },
+    "net_no_ban": 1.88715200452801,
+    "net_ban": 1.8603165931547392,
+    "cost": {
+     "formula": {
+      "mean": 0.03027200013630511,
+      "margin": 0.0012316437830959207
+     },
+     "same_day": {
+      "mean": 0.030289124534890317,
+      "margin": 0.0028592375787627727
+     },
+     "full": {
+      "mean": 0.02683541137327086,
+      "margin": 0.005162120511364424
+     }
+    },
+    "formula_parts": {
+     "signing": 0.011614,
+     "no_coach": 0.01588457142857143,
+     "portal": 0.015178428707733678,
+     "mid_playoff": -0.012405
+    },
+    "formula_error": 5.551115123125783e-16,
+    "by_kind": {
+     "Bowl coach named before his bowl": {
+      "share": 0.1701,
+      "D": 0.12063660031914,
+      "parts": {
+       "signing": 0.05360376249265139,
+       "no_coach": 0.06703283782648861,
+       "portal": 0.0,
+       "mid_playoff": 0.0
+      }
+     },
+     "Playoff coach named mid-playoff": {
+      "share": 0.0827,
+      "D": 0.11791674029044005,
+      "parts": {
+       "signing": 0.030181378476420793,
+       "no_coach": 0.05419934358265677,
+       "portal": 0.1835360182313625,
+       "mid_playoff": -0.14999999999999997
+      }
+     },
+     "Named after his season ended": {
+      "share": 0.7472,
+      "D": 0.0,
+      "parts": {
+       "signing": 0.0,
+       "no_coach": 0.0,
+       "portal": 0.0,
+       "mid_playoff": 0.0
+      }
+     },
+     "No hire": {
+      "share": 0.0,
+      "D": 0.0,
+      "parts": {
+       "signing": 0.0,
+       "no_coach": 0.0,
+       "portal": 0.0,
+       "mid_playoff": 0.0
+      }
+     }
+    },
+    "theta_change_full": {
+     "mean": -0.00026632186650858307,
+     "margin": 0.004980157123711302
+    },
+    "share_hired_dec1": {
+     "no_ban": 0.1414,
+     "ban": 0.0585
+    },
+    "matches_piece3": true
+   }
+  },
+  "Portal after final": {
+   "Poor (20th pct)": {
+    "offers": {
+     "no_ban": 2.5,
+     "ban": 2.5
+    },
+    "net_no_ban": 1.1899363604415263,
+    "net_ban": 1.0945408994681778,
+    "cost": {
+     "formula": {
+      "mean": 0.09695842857142857,
+      "margin": 0.0011768389118400869
+     },
+     "same_day": {
+      "mean": 0.09731271331535818,
+      "margin": 0.003641592209752302
+     },
+     "full": {
+      "mean": 0.09539546097334874,
+      "margin": 0.004195881094543003
+     }
+    },
+    "formula_parts": {
+     "signing": 0.04438800000000001,
+     "no_coach": 0.05405542857142857,
+     "portal": 0.0,
+     "mid_playoff": -0.001485
+    },
+    "formula_error": 8.049116928532385e-16,
+    "by_kind": {
+     "Bowl coach named before his bowl": {
+      "share": 0.7406,
+      "D": 0.13095829636202308,
+      "parts": {
+       "signing": 0.05914123683499867,
+       "no_coach": 0.07181705952702443,
+       "portal": 0.0,
+       "mid_playoff": 0.0
+      }
+     },
+     "Playoff coach named mid-playoff": {
+      "share": 0.0099,
+      "D": -0.0029581529581529592,
+      "parts": {
+       "signing": 0.059393939393939395,
+       "no_coach": 0.08764790764790767,
+       "portal": 0.0,
+       "mid_playoff": -0.14999999999999997
+      }
+     },
+     "Named after his season ended": {
+      "share": 0.2495,
+      "D": 0.0,
+      "parts": {
+       "signing": 0.0,
+       "no_coach": 0.0,
+       "portal": 0.0,
+       "mid_playoff": 0.0
+      }
+     },
+     "No hire": {
+      "share": 0.0,
+      "D": 0.0,
+      "parts": {
+       "signing": 0.0,
+       "no_coach": 0.0,
+       "portal": 0.0,
+       "mid_playoff": 0.0
+      }
+     }
+    },
+    "theta_change_full": {
+     "mean": 0.002972524740449194,
+     "margin": 0.003957415794245008
+    },
+    "share_hired_dec1": {
+     "no_ban": 0.6403,
+     "ban": 0.4141
+    },
+    "matches_piece3": true
+   },
+   "Middle (50th)": {
+    "offers": {
+     "no_ban": 1.5,
+     "ban": 1.5
+    },
+    "net_no_ban": 1.5844986302047428,
+    "net_ban": 1.5385430987207918,
+    "cost": {
+     "formula": {
+      "mean": 0.060354571428571424,
+      "margin": 0.0012968403648328656
+     },
+     "same_day": {
+      "mean": 0.057231764396228735,
+      "margin": 0.003408145196337689
+     },
+     "full": {
+      "mean": 0.04595553148395104,
+      "margin": 0.005574328302230085
+     }
+    },
+    "formula_parts": {
+     "signing": 0.027875999999999998,
+     "no_coach": 0.03490857142857143,
+     "portal": 0.0,
+     "mid_playoff": -0.00243
+    },
+    "formula_error": 8.326672684688674e-16,
+    "by_kind": {
+     "Bowl coach named before his bowl": {
+      "share": 0.4743,
+      "D": 0.12656486250414145,
+      "parts": {
+       "signing": 0.056723592662871594,
+       "no_coach": 0.06984126984126984,
+       "portal": 0.0,
+       "mid_playoff": 0.0
+      }
+     },
+     "Playoff coach named mid-playoff": {
+      "share": 0.0162,
+      "D": 0.02005291005291005,
+      "parts": {
+       "signing": 0.060000000000000005,
+       "no_coach": 0.11005291005291006,
+       "portal": 0.0,
+       "mid_playoff": -0.15
+      }
+     },
+     "Named after his season ended": {
+      "share": 0.5095,
+      "D": 0.0,
+      "parts": {
+       "signing": 0.0,
+       "no_coach": 0.0,
+       "portal": 0.0,
+       "mid_playoff": 0.0
+      }
+     },
+     "No hire": {
+      "share": 0.0,
+      "D": 0.0,
+      "parts": {
+       "signing": 0.0,
+       "no_coach": 0.0,
+       "portal": 0.0,
+       "mid_playoff": 0.0
+      }
+     }
+    },
+    "theta_change_full": {
+     "mean": 0.01997040224610629,
+     "margin": 0.005269526547324818
+    },
+    "share_hired_dec1": {
+     "no_ban": 0.4193,
+     "ban": 0.2077
+    },
+    "matches_piece3": true
+   },
+   "Rich (80th)": {
+    "offers": {
+     "no_ban": 2.0,
+     "ban": 2.0
+    },
+    "net_no_ban": 1.8997408796968065,
+    "net_ban": 1.8864507594653828,
+    "cost": {
+     "formula": {
+      "mean": 0.021804714285714285,
+      "margin": 0.0009460848949847153
+     },
+     "same_day": {
+      "mean": 0.022557856512015518,
+      "margin": 0.00227718452342484
+     },
+     "full": {
+      "mean": 0.013290120231423558,
+      "margin": 0.004694381065201768
+     }
+    },
+    "formula_parts": {
+     "signing": 0.011675999999999999,
+     "no_coach": 0.016203714285714287,
+     "portal": 0.0,
+     "mid_playoff": -0.006075
+    },
+    "formula_error": 6.106226635438361e-16,
+    "by_kind": {
+     "Bowl coach named before his bowl": {
+      "share": 0.1689,
+      "D": 0.12243592996701344,
+      "parts": {
+       "signing": 0.05474245115452933,
+       "no_coach": 0.06769347881248414,
+       "portal": 0.0,
+       "mid_playoff": 0.0
+      }
+     },
+     "Playoff coach named mid-playoff": {
+      "share": 0.0405,
+      "D": 0.027784832451499118,
+      "parts": {
+       "signing": 0.06000000000000001,
+       "no_coach": 0.11778483245149911,
+       "portal": 0.0,
+       "mid_playoff": -0.14999999999999997
+      }
+     },
+     "Named after his season ended": {
+      "share": 0.7906,
+      "D": 0.0,
+      "parts": {
+       "signing": 0.0,
+       "no_coach": 0.0,
+       "portal": 0.0,
+       "mid_playoff": 0.0
+      }
+     },
+     "No hire": {
+      "share": 0.0,
+      "D": 0.0,
+      "parts": {
+       "signing": 0.0,
+       "no_coach": 0.0,
+       "portal": 0.0,
+       "mid_playoff": 0.0
+      }
+     }
+    },
+    "theta_change_full": {
+     "mean": 0.012402989558313718,
+     "margin": 0.004585496117256045
+    },
+    "share_hired_dec1": {
+     "no_ban": 0.1541,
+     "ban": 0.0622
+    },
+    "matches_piece3": true
+   },
+   "Top (97th, Michigan-like)": {
+    "offers": {
+     "no_ban": 1.25,
+     "ban": 1.25
+    },
+    "net_no_ban": 1.9113876491925563,
+    "net_ban": 1.896677184997715,
+    "cost": {
+     "formula": {
+      "mean": 0.018610428571428573,
+      "margin": 0.000886170298584104
+     },
+     "same_day": {
+      "mean": 0.01805029153747589,
+      "margin": 0.0022488835307463545
+     },
+     "full": {
+      "mean": 0.014710464194841202,
+      "margin": 0.004137955342870757
+     }
+    },
+    "formula_parts": {
+     "signing": 0.009864,
+     "no_coach": 0.013891428571428574,
+     "portal": 0.0,
+     "mid_playoff": -0.0051449999999999985
+    },
+    "formula_error": 4.440892098500626e-16,
+    "by_kind": {
+     "Bowl coach named before his bowl": {
+      "share": 0.1481,
+      "D": 0.11907977235458665,
+      "parts": {
+       "signing": 0.05270762997974342,
+       "no_coach": 0.06637214237484325,
+       "portal": 0.0,
+       "mid_playoff": 0.0
+      }
+     },
+     "Playoff coach named mid-playoff": {
+      "share": 0.0343,
+      "D": 0.02841732611411912,
+      "parts": {
+       "signing": 0.060000000000000005,
+       "no_coach": 0.1184173261141191,
+       "portal": 0.0,
+       "mid_playoff": -0.15
+      }
+     },
+     "Named after his season ended": {
+      "share": 0.8176,
+      "D": 0.0,
+      "parts": {
+       "signing": 0.0,
+       "no_coach": 0.0,
+       "portal": 0.0,
+       "mid_playoff": 0.0
+      }
+     },
+     "No hire": {
+      "share": 0.0,
+      "D": 0.0,
+      "parts": {
+       "signing": 0.0,
+       "no_coach": 0.0,
+       "portal": 0.0,
+       "mid_playoff": 0.0
+      }
+     }
+    },
+    "theta_change_full": {
+     "mean": 0.005435254186377106,
+     "margin": 0.003915504648602099
+    },
+    "share_hired_dec1": {
+     "no_ban": 0.1262,
+     "ban": 0.0487
+    },
+    "matches_piece3": true
+   }
+  },
+  "Both": {
+   "Poor (20th pct)": {
+    "offers": {
+     "no_ban": 2.5,
+     "ban": 2.5
+    },
+    "net_no_ban": 1.1937566026679367,
+    "net_ban": 1.0989338416392187,
+    "cost": {
+     "formula": {
+      "mean": 0.09667414285714285,
+      "margin": 0.0011784174653770877
+     },
+     "same_day": {
+      "mean": 0.09746347744116267,
+      "margin": 0.003661729597547357
+     },
+     "full": {
+      "mean": 0.09482276102871795,
+      "margin": 0.004173544444695408
+     }
+    },
+    "formula_parts": {
+     "signing": 0.044010000000000014,
+     "no_coach": 0.053429142857142856,
+     "portal": 0.0,
+     "mid_playoff": -0.0007650000000000001
+    },
+    "formula_error": 8.049116928532385e-16,
+    "by_kind": {
+     "Bowl coach named before his bowl": {
+      "share": 0.7401,
+      "D": 0.13074217769799448,
+      "parts": {
+       "signing": 0.05905958654235916,
+       "no_coach": 0.07168259115563533,
+       "portal": 0.0,
+       "mid_playoff": 0.0
+      }
+     },
+     "Playoff coach named mid-playoff": {
+      "share": 0.0051,
+      "D": -0.017282913165266103,
+      "parts": {
+       "signing": 0.058823529411764705,
+       "no_coach": 0.07389355742296919,
+       "portal": 0.0,
+       "mid_playoff": -0.15000000000000002
+      }
+     },
+     "Named after his season ended": {
+      "share": 0.2548,
+      "D": 0.0,
+      "parts": {
+       "signing": 0.0,
+       "no_coach": 0.0,
+       "portal": 0.0,
+       "mid_playoff": 0.0
+      }
+     },
+     "No hire": {
+      "share": 0.0,
+      "D": 0.0,
+      "parts": {
+       "signing": 0.0,
+       "no_coach": 0.0,
+       "portal": 0.0,
+       "mid_playoff": 0.0
+      }
+     }
+    },
+    "theta_change_full": {
+     "mean": 0.0027767867840786634,
+     "margin": 0.003923949482472696
+    },
+    "share_hired_dec1": {
+     "no_ban": 0.6206,
+     "ban": 0.4151
+    },
+    "matches_piece3": true
+   },
+   "Middle (50th)": {
+    "offers": {
+     "no_ban": 1.5,
+     "ban": 1.5
+    },
+    "net_no_ban": 1.593839725880203,
+    "net_ban": 1.5537200832904192,
+    "cost": {
+     "formula": {
+      "mean": 0.056945142857142854,
+      "margin": 0.001289319659520074
+     },
+     "same_day": {
+      "mean": 0.05292375357653553,
+      "margin": 0.0034475091697148117
+     },
+     "full": {
+      "mean": 0.04011964258978384,
+      "margin": 0.005350102424097184
+     }
+    },
+    "formula_parts": {
+     "signing": 0.026091999999999997,
+     "no_coach": 0.03232314285714285,
+     "portal": 0.0,
+     "mid_playoff": -0.00147
+    },
+    "formula_error": 8.326672684688674e-16,
+    "by_kind": {
+     "Bowl coach named before his bowl": {
+      "share": 0.4593,
+      "D": 0.12412242231967903,
+      "parts": {
+       "signing": 0.05552797735684738,
+       "no_coach": 0.06859444496283164,
+       "portal": 0.0,
+       "mid_playoff": 0.0
+      }
+     },
+     "Playoff coach named mid-playoff": {
+      "share": 0.0098,
+      "D": -0.006559766763848395,
+      "parts": {
+       "signing": 0.060000000000000005,
+       "no_coach": 0.08344023323615161,
+       "portal": 0.0,
+       "mid_playoff": -0.14999999999999997
+      }
+     },
+     "Named after his season ended": {
+      "share": 0.5309,
+      "D": 0.0,
+      "parts": {
+       "signing": 0.0,
+       "no_coach": 0.0,
+       "portal": 0.0,
+       "mid_playoff": 0.0
+      }
+     },
+     "No hire": {
+      "share": 0.0,
+      "D": 0.0,
+      "parts": {
+       "signing": 0.0,
+       "no_coach": 0.0,
+       "portal": 0.0,
+       "mid_playoff": 0.0
+      }
+     }
+    },
+    "theta_change_full": {
+     "mean": 0.01973352571976684,
+     "margin": 0.005083109150696233
+    },
+    "share_hired_dec1": {
+     "no_ban": 0.3674,
+     "ban": 0.1886
+    },
+    "matches_piece3": true
+   },
+   "Rich (80th)": {
+    "offers": {
+     "no_ban": 2.0,
+     "ban": 2.0
+    },
+    "net_no_ban": 1.9267076545213706,
+    "net_ban": 1.9173624756786423,
+    "cost": {
+     "formula": {
+      "mean": 0.016592714285714287,
+      "margin": 0.0008540442471114479
+     },
+     "same_day": {
+      "mean": 0.01635864105333238,
+      "margin": 0.0021034194561318264
+     },
+     "full": {
+      "mean": 0.009345178842728254,
+      "margin": 0.004025074428278247
+     }
+    },
+    "formula_parts": {
+     "signing": 0.008771999999999999,
+     "no_coach": 0.011345714285714285,
+     "portal": 0.0,
+     "mid_playoff": -0.003525
+    },
+    "formula_error": 8.049116928532385e-16,
+    "by_kind": {
+     "Bowl coach named before his bowl": {
+      "share": 0.1472,
+      "D": 0.11290372670807455,
+      "parts": {
+       "signing": 0.05001358695652174,
+       "no_coach": 0.06289013975155279,
+       "portal": 0.0,
+       "mid_playoff": 0.0
+      }
+     },
+     "Playoff coach named mid-playoff": {
+      "share": 0.0235,
+      "D": -0.0011367781155015178,
+      "parts": {
+       "signing": 0.06000000000000002,
+       "no_coach": 0.08886322188449847,
+       "portal": 0.0,
+       "mid_playoff": -0.14999999999999994
+      }
+     },
+     "Named after his season ended": {
+      "share": 0.8293,
+      "D": 0.0,
+      "parts": {
+       "signing": 0.0,
+       "no_coach": 0.0,
+       "portal": 0.0,
+       "mid_playoff": 0.0
+      }
+     },
+     "No hire": {
+      "share": 0.0,
+      "D": 0.0,
+      "parts": {
+       "signing": 0.0,
+       "no_coach": 0.0,
+       "portal": 0.0,
+       "mid_playoff": 0.0
+      }
+     }
+    },
+    "theta_change_full": {
+     "mean": 0.0074179761535377526,
+     "margin": 0.003874101302010766
+    },
+    "share_hired_dec1": {
+     "no_ban": 0.1193,
+     "ban": 0.0553
+    },
+    "matches_piece3": true
+   },
+   "Top (97th, Michigan-like)": {
+    "offers": {
+     "no_ban": 1.25,
+     "ban": 1.25
+    },
+    "net_no_ban": 1.9369344513582247,
+    "net_ban": 1.92684989975436,
+    "cost": {
+     "formula": {
+      "mean": 0.014051428571428574,
+      "margin": 0.0007935786377770007
+     },
+     "same_day": {
+      "mean": 0.014329526232728953,
+      "margin": 0.002008219070093411
+     },
+     "full": {
+      "mean": 0.010084551603865139,
+      "margin": 0.0036230408419126374
+     }
+    },
+    "formula_parts": {
+     "signing": 0.006997999999999999,
+     "no_coach": 0.009273428571428571,
+     "portal": 0.0,
+     "mid_playoff": -0.0022199999999999998
+    },
+    "formula_error": 4.440892098500626e-16,
+    "by_kind": {
+     "Bowl coach named before his bowl": {
+      "share": 0.1275,
+      "D": 0.10995182072829132,
+      "parts": {
+       "signing": 0.04792156862745098,
+       "no_coach": 0.062030252100840344,
+       "portal": 0.0,
+       "mid_playoff": 0.0
+      }
+     },
+     "Playoff coach named mid-playoff": {
+      "share": 0.0148,
+      "D": 0.002200772200772203,
+      "parts": {
+       "signing": 0.05999999999999999,
+       "no_coach": 0.09220077220077219,
+       "portal": 0.0,
+       "mid_playoff": -0.15
+      }
+     },
+     "Named after his season ended": {
+      "share": 0.8577,
+      "D": 0.0,
+      "parts": {
+       "signing": 0.0,
+       "no_coach": 0.0,
+       "portal": 0.0,
+       "mid_playoff": 0.0
+      }
+     },
+     "No hire": {
+      "share": 0.0,
+      "D": 0.0,
+      "parts": {
+       "signing": 0.0,
+       "no_coach": 0.0,
+       "portal": 0.0,
+       "mid_playoff": 0.0
+      }
+     }
+    },
+    "theta_change_full": {
+     "mean": 0.0032037055119454065,
+     "margin": 0.0034534606863156105
+    },
+    "share_hired_dec1": {
+     "no_ban": 0.0938,
+     "ban": 0.0409
+    },
+    "matches_piece3": true
+   }
+  }
+ }
+}

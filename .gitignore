@@ -1,0 +1,9 @@
+# Run logs hold local file paths; earlier versions are kept as zips on the authors' machine.
+logs/
+archive/
+
+# Python and OS clutter
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store

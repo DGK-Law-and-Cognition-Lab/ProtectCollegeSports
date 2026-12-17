@@ -1,0 +1,1612 @@
+{
+ "sd_luck": {
+  "label": "Luck in records",
+  "default": 0.8,
+  "values": [
+   0.4,
+   0.6,
+   0.8,
+   1.0,
+   1.2
+  ],
+  "checks": [
+   {
+    "H1": {
+     "value": -0.028,
+     "holds": false
+    },
+    "H2": {
+     "value": 0.007,
+     "holds": false
+    },
+    "H3": {
+     "value": 0.019,
+     "holds": false
+    },
+    "H5": {
+     "value": [
+      0.195,
+      0.009,
+      0.0
+     ],
+     "holds": true
+    },
+    "H6": {
+     "value": 0.004,
+     "holds": false
+    },
+    "H8": {
+     "value": -0.035,
+     "holds": false
+    },
+    "H7": {
+     "value": 0.421,
+     "holds": true
+    },
+    "H4": {
+     "value": 0.03,
+     "holds": true
+    }
+   },
+   {
+    "H1": {
+     "value": 0.048,
+     "holds": true
+    },
+    "H2": {
+     "value": 0.003,
+     "holds": false
+    },
+    "H3": {
+     "value": -0.022,
+     "holds": false
+    },
+    "H5": {
+     "value": [
+      0.194,
+      0.009,
+      0.0
+     ],
+     "holds": true
+    },
+    "H6": {
+     "value": 0.004,
+     "holds": false
+    },
+    "H8": {
+     "value": -0.035,
+     "holds": false
+    },
+    "H7": {
+     "value": 0.411,
+     "holds": true
+    },
+    "H4": {
+     "value": 0.04,
+     "holds": true
+    }
+   },
+   {
+    "H1": {
+     "value": 0.151,
+     "holds": true
+    },
+    "H2": {
+     "value": 0.033,
+     "holds": true
+    },
+    "H3": {
+     "value": 0.003,
+     "holds": false
+    },
+    "H5": {
+     "value": [
+      0.199,
+      0.009,
+      0.0
+     ],
+     "holds": true
+    },
+    "H6": {
+     "value": 0.004,
+     "holds": false
+    },
+    "H8": {
+     "value": -0.035,
+     "holds": false
+    },
+    "H7": {
+     "value": 0.419,
+     "holds": true
+    },
+    "H4": {
+     "value": 0.058,
+     "holds": true
+    }
+   },
+   {
+    "H1": {
+     "value": 0.267,
+     "holds": true
+    },
+    "H2": {
+     "value": 0.011,
+     "holds": false
+    },
+    "H3": {
+     "value": 0.049,
+     "holds": true
+    },
+    "H5": {
+     "value": [
+      0.194,
+      0.009,
+      0.0
+     ],
+     "holds": true
+    },
+    "H6": {
+     "value": 0.004,
+     "holds": false
+    },
+    "H8": {
+     "value": -0.035,
+     "holds": false
+    },
+    "H7": {
+     "value": 0.42,
+     "holds": true
+    },
+    "H4": {
+     "value": 0.086,
+     "holds": true
+    }
+   },
+   {
+    "H1": {
+     "value": 0.322,
+     "holds": true
+    },
+    "H2": {
+     "value": -0.007,
+     "holds": false
+    },
+    "H3": {
+     "value": 0.078,
+     "holds": true
+    },
+    "H5": {
+     "value": [
+      0.194,
+      0.009,
+      0.0
+     ],
+     "holds": true
+    },
+    "H6": {
+     "value": 0.004,
+     "holds": false
+    },
+    "H8": {
+     "value": -0.035,
+     "holds": false
+    },
+    "H7": {
+     "value": 0.399,
+     "holds": true
+    },
+    "H4": {
+     "value": 0.121,
+     "holds": true
+    }
+   }
+  ]
+ },
+ "sd_inc": {
+  "label": "Current school's blind spot",
+  "default": 0.4,
+  "values": [
+   0.1,
+   0.2,
+   0.4,
+   0.8,
+   1.6
+  ],
+  "checks": [
+   {
+    "H1": {
+     "value": 0.144,
+     "holds": true
+    },
+    "H2": {
+     "value": 0.024,
+     "holds": true
+    },
+    "H5": {
+     "value": [
+      0.172,
+      0.009,
+      0.0
+     ],
+     "holds": true
+    },
+    "H6": {
+     "value": 0.004,
+     "holds": false
+    },
+    "H8": {
+     "value": -0.034,
+     "holds": false
+    },
+    "H7": {
+     "value": 0.455,
+     "holds": true
+    },
+    "H4": {
+     "value": 0.054,
+     "holds": true
+    }
+   },
+   {
+    "H1": {
+     "value": 0.132,
+     "holds": true
+    },
+    "H2": {
+     "value": 0.014,
+     "holds": false
+    },
+    "H5": {
+     "value": [
+      0.173,
+      0.009,
+      0.0
+     ],
+     "holds": true
+    },
+    "H6": {
+     "value": 0.003,
+     "holds": false
+    },
+    "H8": {
+     "value": -0.034,
+     "holds": false
+    },
+    "H7": {
+     "value": 0.442,
+     "holds": true
+    },
+    "H4": {
+     "value": 0.065,
+     "holds": true
+    }
+   },
+   {
+    "H1": {
+     "value": 0.133,
+     "holds": true
+    },
+    "H2": {
+     "value": 0.001,
+     "holds": false
+    },
+    "H5": {
+     "value": [
+      0.196,
+      0.008,
+      0.0
+     ],
+     "holds": true
+    },
+    "H6": {
+     "value": 0.004,
+     "holds": false
+    },
+    "H8": {
+     "value": -0.035,
+     "holds": false
+    },
+    "H7": {
+     "value": 0.424,
+     "holds": true
+    },
+    "H4": {
+     "value": 0.06,
+     "holds": true
+    }
+   },
+   {
+    "H1": {
+     "value": 0.14,
+     "holds": true
+    },
+    "H2": {
+     "value": 0.01,
+     "holds": false
+    },
+    "H5": {
+     "value": [
+      0.267,
+      0.013,
+      0.0
+     ],
+     "holds": true
+    },
+    "H6": {
+     "value": 0.004,
+     "holds": false
+    },
+    "H8": {
+     "value": -0.034,
+     "holds": false
+    },
+    "H7": {
+     "value": 0.373,
+     "holds": true
+    },
+    "H4": {
+     "value": 0.064,
+     "holds": true
+    }
+   },
+   {
+    "H1": {
+     "value": 0.092,
+     "holds": true
+    },
+    "H2": {
+     "value": -0.022,
+     "holds": false
+    },
+    "H5": {
+     "value": [
+      0.466,
+      0.027,
+      0.0
+     ],
+     "holds": true
+    },
+    "H6": {
+     "value": 0.004,
+     "holds": false
+    },
+    "H8": {
+     "value": -0.026,
+     "holds": false
+    },
+    "H7": {
+     "value": 0.232,
+     "holds": true
+    },
+    "H4": {
+     "value": 0.083,
+     "holds": true
+    }
+   }
+  ]
+ },
+ "sd_match": {
+  "label": "Size of fit",
+  "default": 0.5,
+  "values": [
+   0.2,
+   0.35,
+   0.5,
+   0.75,
+   1.0
+  ],
+  "checks": [
+   {
+    "H1": {
+     "value": 0.331,
+     "holds": true
+    },
+    "H2": {
+     "value": 0.1,
+     "holds": true
+    },
+    "H3": {
+     "value": 0.101,
+     "holds": true
+    },
+    "H5": {
+     "value": [
+      0.276,
+      0.009,
+      0.0
+     ],
+     "holds": true
+    },
+    "H6": {
+     "value": 0.002,
+     "holds": false
+    },
+    "H8": {
+     "value": -0.025,
+     "holds": false
+    },
+    "H7": {
+     "value": 0.774,
+     "holds": true
+    }
+   },
+   {
+    "H1": {
+     "value": 0.245,
+     "holds": true
+    },
+    "H2": {
+     "value": 0.021,
+     "holds": true
+    },
+    "H3": {
+     "value": 0.061,
+     "holds": true
+    },
+    "H5": {
+     "value": [
+      0.232,
+      0.009,
+      0.0
+     ],
+     "holds": true
+    },
+    "H6": {
+     "value": 0.003,
+     "holds": false
+    },
+    "H8": {
+     "value": -0.031,
+     "holds": false
+    },
+    "H7": {
+     "value": 0.618,
+     "holds": true
+    }
+   },
+   {
+    "H1": {
+     "value": 0.136,
+     "holds": true
+    },
+    "H2": {
+     "value": -0.026,
+     "holds": false
+    },
+    "H3": {
+     "value": 0.018,
+     "holds": false
+    },
+    "H5": {
+     "value": [
+      0.196,
+      0.008,
+      0.0
+     ],
+     "holds": true
+    },
+    "H6": {
+     "value": 0.004,
+     "holds": false
+    },
+    "H8": {
+     "value": -0.035,
+     "holds": false
+    },
+    "H7": {
+     "value": 0.415,
+     "holds": true
+    }
+   },
+   {
+    "H1": {
+     "value": 0.016,
+     "holds": false
+    },
+    "H2": {
+     "value": -0.053,
+     "holds": false
+    },
+    "H3": {
+     "value": -0.011,
+     "holds": false
+    },
+    "H5": {
+     "value": [
+      0.15,
+      0.013,
+      0.0
+     ],
+     "holds": true
+    },
+    "H6": {
+     "value": 0.007,
+     "holds": false
+    },
+    "H8": {
+     "value": -0.028,
+     "holds": false
+    },
+    "H7": {
+     "value": 0.136,
+     "holds": true
+    }
+   },
+   {
+    "H1": {
+     "value": -0.072,
+     "holds": false
+    },
+    "H2": {
+     "value": 0.07,
+     "holds": true
+    },
+    "H3": {
+     "value": 0.02,
+     "holds": true
+    },
+    "H5": {
+     "value": [
+      0.12,
+      0.022,
+      0.0
+     ],
+     "holds": true
+    },
+    "H6": {
+     "value": 0.013,
+     "holds": true
+    },
+    "H8": {
+     "value": -0.01,
+     "holds": false
+    },
+    "H7": {
+     "value": -0.144,
+     "holds": false
+    }
+   }
+  ]
+ },
+ "fit_weight": {
+  "label": "How much the school values fit",
+  "default": 2.0,
+  "values": [
+   0.0,
+   0.5,
+   1.0,
+   2.0,
+   3.0
+  ],
+  "checks": [
+   {
+    "H1": {
+     "value": 0.481,
+     "holds": true
+    },
+    "H2": {
+     "value": 0.059,
+     "holds": true
+    },
+    "H3": {
+     "value": 0.186,
+     "holds": true
+    },
+    "H5": {
+     "value": [
+      0.379,
+      0.02,
+      0.0
+     ],
+     "holds": true
+    },
+    "H6": {
+     "value": 0.005,
+     "holds": false
+    },
+    "H8": {
+     "value": -0.018,
+     "holds": false
+    },
+    "H7": {
+     "value": 0.974,
+     "holds": true
+    },
+    "H4": {
+     "value": 0.066,
+     "holds": true
+    }
+   },
+   {
+    "H1": {
+     "value": 0.381,
+     "holds": true
+    },
+    "H2": {
+     "value": 0.085,
+     "holds": true
+    },
+    "H3": {
+     "value": 0.134,
+     "holds": true
+    },
+    "H5": {
+     "value": [
+      0.334,
+      0.015,
+      0.0
+     ],
+     "holds": true
+    },
+    "H6": {
+     "value": 0.005,
+     "holds": false
+    },
+    "H8": {
+     "value": -0.015,
+     "holds": false
+    },
+    "H7": {
+     "value": 0.896,
+     "holds": true
+    },
+    "H4": {
+     "value": 0.066,
+     "holds": true
+    }
+   },
+   {
+    "H1": {
+     "value": 0.295,
+     "holds": true
+    },
+    "H2": {
+     "value": 0.114,
+     "holds": true
+    },
+    "H3": {
+     "value": 0.075,
+     "holds": true
+    },
+    "H5": {
+     "value": [
+      0.278,
+      0.015,
+      0.0
+     ],
+     "holds": true
+    },
+    "H6": {
+     "value": 0.005,
+     "holds": false
+    },
+    "H8": {
+     "value": -0.017,
+     "holds": false
+    },
+    "H7": {
+     "value": 0.772,
+     "holds": true
+    },
+    "H4": {
+     "value": 0.059,
+     "holds": true
+    }
+   },
+   {
+    "H1": {
+     "value": 0.146,
+     "holds": true
+    },
+    "H2": {
+     "value": 0.04,
+     "holds": true
+    },
+    "H3": {
+     "value": 0.005,
+     "holds": false
+    },
+    "H5": {
+     "value": [
+      0.196,
+      0.01,
+      0.0
+     ],
+     "holds": true
+    },
+    "H6": {
+     "value": 0.004,
+     "holds": false
+    },
+    "H8": {
+     "value": -0.035,
+     "holds": false
+    },
+    "H7": {
+     "value": 0.422,
+     "holds": true
+    },
+    "H4": {
+     "value": 0.054,
+     "holds": true
+    }
+   },
+   {
+    "H1": {
+     "value": 0.045,
+     "holds": true
+    },
+    "H2": {
+     "value": -0.015,
+     "holds": false
+    },
+    "H3": {
+     "value": -0.017,
+     "holds": false
+    },
+    "H5": {
+     "value": [
+      0.174,
+      0.006,
+      0.0
+     ],
+     "holds": true
+    },
+    "H6": {
+     "value": 0.002,
+     "holds": false
+    },
+    "H8": {
+     "value": -0.044,
+     "holds": false
+    },
+    "H7": {
+     "value": 0.198,
+     "holds": true
+    },
+    "H4": {
+     "value": 0.073,
+     "holds": true
+    }
+   }
+  ]
+ },
+ "beta_res": {
+  "label": "How much money buys wins",
+  "default": 0.7,
+  "values": [
+   0.3,
+   0.5,
+   0.7,
+   1.0,
+   1.4
+  ],
+  "checks": [
+   {
+    "H1": {
+     "value": 0.163,
+     "holds": true
+    },
+    "H2": {
+     "value": 0.04,
+     "holds": true
+    },
+    "H3": {
+     "value": 0.027,
+     "holds": true
+    },
+    "H5": {
+     "value": [
+      0.307,
+      0.078,
+      0.001
+     ],
+     "holds": true
+    },
+    "H6": {
+     "value": 0.022,
+     "holds": true
+    },
+    "H8": {
+     "value": 0.011,
+     "holds": true
+    },
+    "H7": {
+     "value": 0.425,
+     "holds": true
+    }
+   },
+   {
+    "H1": {
+     "value": 0.144,
+     "holds": true
+    },
+    "H2": {
+     "value": 0.029,
+     "holds": true
+    },
+    "H3": {
+     "value": 0.006,
+     "holds": false
+    },
+    "H5": {
+     "value": [
+      0.266,
+      0.035,
+      0.0
+     ],
+     "holds": true
+    },
+    "H6": {
+     "value": 0.01,
+     "holds": false
+    },
+    "H8": {
+     "value": -0.013,
+     "holds": false
+    },
+    "H7": {
+     "value": 0.439,
+     "holds": true
+    }
+   },
+   {
+    "H1": {
+     "value": 0.154,
+     "holds": true
+    },
+    "H2": {
+     "value": 0.011,
+     "holds": false
+    },
+    "H3": {
+     "value": 0.015,
+     "holds": false
+    },
+    "H5": {
+     "value": [
+      0.198,
+      0.011,
+      0.0
+     ],
+     "holds": true
+    },
+    "H6": {
+     "value": 0.004,
+     "holds": false
+    },
+    "H8": {
+     "value": -0.035,
+     "holds": false
+    },
+    "H7": {
+     "value": 0.426,
+     "holds": true
+    }
+   },
+   {
+    "H1": {
+     "value": 0.151,
+     "holds": true
+    },
+    "H2": {
+     "value": -0.033,
+     "holds": false
+    },
+    "H3": {
+     "value": 0.03,
+     "holds": true
+    },
+    "H5": {
+     "value": [
+      0.112,
+      0.001,
+      0.0
+     ],
+     "holds": true
+    },
+    "H6": {
+     "value": -0.0,
+     "holds": false
+    },
+    "H8": {
+     "value": -0.066,
+     "holds": false
+    },
+    "H7": {
+     "value": 0.432,
+     "holds": true
+    }
+   },
+   {
+    "H1": {
+     "value": 0.159,
+     "holds": true
+    },
+    "H2": {
+     "value": -0.073,
+     "holds": false
+    },
+    "H3": {
+     "value": 0.04,
+     "holds": true
+    },
+    "H5": {
+     "value": [
+      0.054,
+      0.0,
+      0.0
+     ],
+     "holds": true
+    },
+    "H6": {
+     "value": -0.001,
+     "holds": false
+    },
+    "H8": {
+     "value": -0.102,
+     "holds": false
+    },
+    "H7": {
+     "value": 0.447,
+     "holds": true
+    }
+   }
+  ]
+ },
+ "gamma_res": {
+  "label": "How much money helps matching",
+  "default": 0.5,
+  "values": [
+   0.0,
+   0.25,
+   0.5,
+   0.75,
+   1.0
+  ],
+  "checks": [
+   {
+    "H1": {
+     "value": 0.149,
+     "holds": true
+    },
+    "H2": {
+     "value": -0.021,
+     "holds": false
+    },
+    "H3": {
+     "value": 0.059,
+     "holds": true
+    },
+    "H5": {
+     "value": [
+      0.085,
+      0.004,
+      0.0
+     ],
+     "holds": true
+    },
+    "H6": {
+     "value": 0.0,
+     "holds": false
+    },
+    "H8": {
+     "value": 0.0,
+     "holds": false
+    },
+    "H7": {
+     "value": 0.42,
+     "holds": true
+    },
+    "H4": {
+     "value": 0.064,
+     "holds": true
+    }
+   },
+   {
+    "H1": {
+     "value": 0.155,
+     "holds": true
+    },
+    "H2": {
+     "value": -0.041,
+     "holds": false
+    },
+    "H3": {
+     "value": 0.014,
+     "holds": false
+    },
+    "H5": {
+     "value": [
+      0.131,
+      0.007,
+      0.0
+     ],
+     "holds": true
+    },
+    "H6": {
+     "value": 0.002,
+     "holds": false
+    },
+    "H8": {
+     "value": -0.035,
+     "holds": false
+    },
+    "H7": {
+     "value": 0.408,
+     "holds": true
+    },
+    "H4": {
+     "value": 0.055,
+     "holds": true
+    }
+   },
+   {
+    "H1": {
+     "value": 0.138,
+     "holds": true
+    },
+    "H2": {
+     "value": -0.021,
+     "holds": false
+    },
+    "H3": {
+     "value": 0.031,
+     "holds": true
+    },
+    "H5": {
+     "value": [
+      0.197,
+      0.01,
+      0.0
+     ],
+     "holds": true
+    },
+    "H6": {
+     "value": 0.004,
+     "holds": false
+    },
+    "H8": {
+     "value": -0.035,
+     "holds": false
+    },
+    "H7": {
+     "value": 0.427,
+     "holds": true
+    },
+    "H4": {
+     "value": 0.051,
+     "holds": true
+    }
+   },
+   {
+    "H1": {
+     "value": 0.119,
+     "holds": true
+    },
+    "H2": {
+     "value": 0.077,
+     "holds": true
+    },
+    "H3": {
+     "value": -0.008,
+     "holds": false
+    },
+    "H5": {
+     "value": [
+      0.27,
+      0.012,
+      0.0
+     ],
+     "holds": true
+    },
+    "H6": {
+     "value": 0.005,
+     "holds": false
+    },
+    "H8": {
+     "value": -0.023,
+     "holds": false
+    },
+    "H7": {
+     "value": 0.437,
+     "holds": true
+    },
+    "H4": {
+     "value": 0.061,
+     "holds": true
+    }
+   },
+   {
+    "H1": {
+     "value": 0.11,
+     "holds": true
+    },
+    "H2": {
+     "value": 0.113,
+     "holds": true
+    },
+    "H3": {
+     "value": 0.016,
+     "holds": false
+    },
+    "H5": {
+     "value": [
+      0.361,
+      0.018,
+      0.0
+     ],
+     "holds": true
+    },
+    "H6": {
+     "value": 0.007,
+     "holds": false
+    },
+    "H8": {
+     "value": -0.011,
+     "holds": false
+    },
+    "H7": {
+     "value": 0.444,
+     "holds": true
+    },
+    "H4": {
+     "value": 0.056,
+     "holds": true
+    }
+   }
+  ]
+ },
+ "retain_cut": {
+  "label": "How picky the school is about matching",
+  "default": 0.5,
+  "values": [
+   -0.5,
+   0.0,
+   0.5,
+   1.0,
+   1.5
+  ],
+  "checks": [
+   {
+    "H1": {
+     "value": 0.02,
+     "holds": true
+    },
+    "H2": {
+     "value": 0.004,
+     "holds": false
+    },
+    "H3": {
+     "value": -0.043,
+     "holds": false
+    },
+    "H5": {
+     "value": [
+      0.037,
+      0.002,
+      0.0
+     ],
+     "holds": true
+    },
+    "H6": {
+     "value": 0.002,
+     "holds": false
+    },
+    "H8": {
+     "value": -0.096,
+     "holds": false
+    },
+    "H7": {
+     "value": 0.502,
+     "holds": true
+    }
+   },
+   {
+    "H1": {
+     "value": 0.084,
+     "holds": true
+    },
+    "H2": {
+     "value": -0.009,
+     "holds": false
+    },
+    "H3": {
+     "value": -0.02,
+     "holds": false
+    },
+    "H5": {
+     "value": [
+      0.09,
+      0.004,
+      0.0
+     ],
+     "holds": true
+    },
+    "H6": {
+     "value": 0.002,
+     "holds": false
+    },
+    "H8": {
+     "value": -0.071,
+     "holds": false
+    },
+    "H7": {
+     "value": 0.456,
+     "holds": true
+    }
+   },
+   {
+    "H1": {
+     "value": 0.146,
+     "holds": true
+    },
+    "H2": {
+     "value": 0.008,
+     "holds": false
+    },
+    "H3": {
+     "value": 0.025,
+     "holds": true
+    },
+    "H5": {
+     "value": [
+      0.191,
+      0.009,
+      0.0
+     ],
+     "holds": true
+    },
+    "H6": {
+     "value": 0.004,
+     "holds": false
+    },
+    "H8": {
+     "value": -0.035,
+     "holds": false
+    },
+    "H7": {
+     "value": 0.417,
+     "holds": true
+    }
+   },
+   {
+    "H1": {
+     "value": 0.168,
+     "holds": true
+    },
+    "H2": {
+     "value": -0.001,
+     "holds": false
+    },
+    "H3": {
+     "value": 0.049,
+     "holds": true
+    },
+    "H5": {
+     "value": [
+      0.366,
+      0.017,
+      0.0
+     ],
+     "holds": true
+    },
+    "H6": {
+     "value": 0.004,
+     "holds": false
+    },
+    "H8": {
+     "value": -0.011,
+     "holds": false
+    },
+    "H7": {
+     "value": 0.431,
+     "holds": true
+    }
+   },
+   {
+    "H1": {
+     "value": 0.164,
+     "holds": true
+    },
+    "H2": {
+     "value": 0.024,
+     "holds": true
+    },
+    "H3": {
+     "value": 0.081,
+     "holds": true
+    },
+    "H5": {
+     "value": [
+      0.568,
+      0.037,
+      0.0
+     ],
+     "holds": true
+    },
+    "H6": {
+     "value": 0.002,
+     "holds": false
+    },
+    "H8": {
+     "value": -0.002,
+     "holds": false
+    },
+    "H7": {
+     "value": 0.473,
+     "holds": true
+    }
+   }
+  ]
+ },
+ "p_exogenous": {
+  "label": "Departures unrelated to talent",
+  "default": 0.1,
+  "values": [
+   0.0,
+   0.05,
+   0.1,
+   0.2,
+   0.3
+  ],
+  "checks": [
+   {
+    "H1": {
+     "value": 0.385,
+     "holds": true
+    },
+    "H2": {
+     "value": 0.004,
+     "holds": false
+    },
+    "H3": {
+     "value": 0.203,
+     "holds": true
+    },
+    "H5": {
+     "value": [
+      0.198,
+      0.009,
+      0.0
+     ],
+     "holds": true
+    },
+    "H6": {
+     "value": 0.004,
+     "holds": false
+    },
+    "H8": {
+     "value": -0.035,
+     "holds": false
+    },
+    "H7": {
+     "value": 0.432,
+     "holds": true
+    }
+   },
+   {
+    "H1": {
+     "value": 0.211,
+     "holds": true
+    },
+    "H2": {
+     "value": 0.009,
+     "holds": false
+    },
+    "H3": {
+     "value": 0.054,
+     "holds": true
+    },
+    "H5": {
+     "value": [
+      0.19,
+      0.008,
+      0.0
+     ],
+     "holds": true
+    },
+    "H6": {
+     "value": 0.004,
+     "holds": false
+    },
+    "H8": {
+     "value": -0.035,
+     "holds": false
+    },
+    "H7": {
+     "value": 0.416,
+     "holds": true
+    }
+   },
+   {
+    "H1": {
+     "value": 0.139,
+     "holds": true
+    },
+    "H2": {
+     "value": 0.039,
+     "holds": true
+    },
+    "H3": {
+     "value": 0.017,
+     "holds": false
+    },
+    "H5": {
+     "value": [
+      0.197,
+      0.009,
+      0.0
+     ],
+     "holds": true
+    },
+    "H6": {
+     "value": 0.004,
+     "holds": false
+    },
+    "H8": {
+     "value": -0.035,
+     "holds": false
+    },
+    "H7": {
+     "value": 0.439,
+     "holds": true
+    }
+   },
+   {
+    "H1": {
+     "value": 0.079,
+     "holds": true
+    },
+    "H2": {
+     "value": 0.005,
+     "holds": false
+    },
+    "H3": {
+     "value": -0.001,
+     "holds": false
+    },
+    "H5": {
+     "value": [
+      0.196,
+      0.011,
+      0.0
+     ],
+     "holds": true
+    },
+    "H6": {
+     "value": 0.004,
+     "holds": false
+    },
+    "H8": {
+     "value": -0.035,
+     "holds": false
+    },
+    "H7": {
+     "value": 0.418,
+     "holds": true
+    }
+   },
+   {
+    "H1": {
+     "value": 0.058,
+     "holds": true
+    },
+    "H2": {
+     "value": -0.012,
+     "holds": false
+    },
+    "H3": {
+     "value": -0.006,
+     "holds": false
+    },
+    "H5": {
+     "value": [
+      0.194,
+      0.009,
+      0.0
+     ],
+     "holds": true
+    },
+    "H6": {
+     "value": 0.004,
+     "holds": false
+    },
+    "H8": {
+     "value": -0.035,
+     "holds": false
+    },
+    "H7": {
+     "value": 0.406,
+     "holds": true
+    }
+   }
+  ]
+ },
+ "p_early": {
+  "label": "Share willing to leave mid-playoff",
+  "default": 0.25,
+  "values": [
+   0.0,
+   0.1,
+   0.25,
+   0.5,
+   0.75
+  ],
+  "checks": [
+   {
+    "H4": {
+     "value": 0.055,
+     "holds": true
+    }
+   },
+   {
+    "H4": {
+     "value": 0.057,
+     "holds": true
+    }
+   },
+   {
+    "H4": {
+     "value": 0.064,
+     "holds": true
+    }
+   },
+   {
+    "H4": {
+     "value": 0.043,
+     "holds": true
+    }
+   },
+   {
+    "H4": {
+     "value": 0.042,
+     "holds": true
+    }
+   }
+  ]
+ },
+ "early_cost": {
+  "label": "Cost of a mid-playoff hire",
+  "default": 0.15,
+  "values": [
+   0.0,
+   0.08,
+   0.15,
+   0.3,
+   0.6
+  ],
+  "checks": [
+   {
+    "H4": {
+     "value": 0.054,
+     "holds": true
+    }
+   },
+   {
+    "H4": {
+     "value": 0.063,
+     "holds": true
+    }
+   },
+   {
+    "H4": {
+     "value": 0.058,
+     "holds": true
+    }
+   },
+   {
+    "H4": {
+     "value": 0.06,
+     "holds": true
+    }
+   },
+   {
+    "H4": {
+     "value": 0.058,
+     "holds": true
+    }
+   }
+  ]
+ }
+}

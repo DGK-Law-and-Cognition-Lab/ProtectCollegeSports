@@ -1,0 +1,890 @@
+{
+ "defaults": {
+  "app_talent": 0.4,
+  "app_fit": 0.4,
+  "roster_scale": 1.0,
+  "loss_blind": 0.3,
+  "loss_coach": 0.25,
+  "gain_in": 0.3,
+  "market_tau": 7.0,
+  "follow": 0.25,
+  "follow_late": 0.3,
+  "cost_per_week": 0.02,
+  "sd_app_signal": null
+ },
+ "sweep": {
+  "app_talent": [
+   {
+    "value": 0.0,
+    "share_by_jan5": 0.8625,
+    "share_jan5": 0.2265,
+    "cost_ignoring": 0.0037068982795638306,
+    "roster_gap": 0.034189539340836766,
+    "res_shift": 0.08521026873222548,
+    "signal_gain": 0.060869097740809064,
+    "signal_same": 0.6065,
+    "value_wait": 0.13226195428775211,
+    "holds": {
+     "R1": false,
+     "R2": true,
+     "R3": false,
+     "R4": true,
+     "R5": true,
+     "R6": true
+    }
+   },
+   {
+    "value": 0.2,
+    "share_by_jan5": 0.8525,
+    "share_jan5": 0.21833333333333332,
+    "cost_ignoring": 0.005805969046247528,
+    "roster_gap": 0.034836605289021355,
+    "res_shift": 0.09952354067304137,
+    "signal_gain": 0.07292796323740314,
+    "signal_same": 0.6406666666666667,
+    "value_wait": 0.13990057531328648,
+    "holds": {
+     "R1": false,
+     "R2": true,
+     "R3": false,
+     "R4": true,
+     "R5": true,
+     "R6": true
+    }
+   },
+   {
+    "value": 0.4,
+    "share_by_jan5": 0.8546666666666666,
+    "share_jan5": 0.209,
+    "cost_ignoring": 0.001032778063843054,
+    "roster_gap": 0.04416105579359714,
+    "res_shift": 0.10364724305398199,
+    "signal_gain": 0.042555421088734224,
+    "signal_same": 0.7068333333333333,
+    "value_wait": 0.13215069354098263,
+    "holds": {
+     "R1": false,
+     "R2": true,
+     "R3": false,
+     "R4": true,
+     "R5": true,
+     "R6": true
+    }
+   },
+   {
+    "value": 0.6,
+    "share_by_jan5": 0.8563333333333334,
+    "share_jan5": 0.199,
+    "cost_ignoring": 0.007193658394348601,
+    "roster_gap": 0.0535491981836404,
+    "res_shift": 0.10267872108401044,
+    "signal_gain": 0.02814147527681743,
+    "signal_same": 0.7856666666666666,
+    "value_wait": 0.13438368429347003,
+    "holds": {
+     "R1": false,
+     "R2": false,
+     "R3": false,
+     "R4": true,
+     "R5": true,
+     "R6": true
+    }
+   },
+   {
+    "value": 0.8,
+    "share_by_jan5": 0.8638333333333333,
+    "share_jan5": 0.18833333333333332,
+    "cost_ignoring": 0.0011784206065839076,
+    "roster_gap": 0.057573704324396624,
+    "res_shift": 0.11458837920940723,
+    "signal_gain": -0.000906594174050035,
+    "signal_same": 0.881,
+    "value_wait": 0.12201550201465561,
+    "holds": {
+     "R1": false,
+     "R2": false,
+     "R3": false,
+     "R4": true,
+     "R5": true,
+     "R6": false
+    }
+   }
+  ],
+  "app_fit": [
+   {
+    "value": 0.0,
+    "share_by_jan5": 0.8594999999999999,
+    "share_jan5": 0.1835,
+    "cost_ignoring": 0.011243348947676868,
+    "roster_gap": 0.01547167891108761,
+    "res_shift": 0.11962674481399471,
+    "signal_gain": 0.026908128264292674,
+    "signal_same": 0.7368333333333333,
+    "value_wait": 0.13691926216887418,
+    "holds": {
+     "R1": false,
+     "R2": false,
+     "R3": true,
+     "R4": false,
+     "R5": true,
+     "R6": true
+    }
+   },
+   {
+    "value": 0.2,
+    "share_by_jan5": 0.8646666666666667,
+    "share_jan5": 0.18733333333333332,
+    "cost_ignoring": 0.00420118376818146,
+    "roster_gap": 0.02659432122779337,
+    "res_shift": 0.09821589439730083,
+    "signal_gain": 0.04297297344189688,
+    "signal_same": 0.7188333333333333,
+    "value_wait": 0.13126625432668226,
+    "holds": {
+     "R1": false,
+     "R2": false,
+     "R3": false,
+     "R4": true,
+     "R5": true,
+     "R6": true
+    }
+   },
+   {
+    "value": 0.4,
+    "share_by_jan5": 0.8596666666666667,
+    "share_jan5": 0.20383333333333334,
+    "cost_ignoring": 0.006824848198621503,
+    "roster_gap": 0.042593415487310826,
+    "res_shift": 0.10215226568986902,
+    "signal_gain": 0.04214695778941224,
+    "signal_same": 0.6935,
+    "value_wait": 0.12781963468493474,
+    "holds": {
+     "R1": false,
+     "R2": true,
+     "R3": false,
+     "R4": true,
+     "R5": true,
+     "R6": true
+    }
+   },
+   {
+    "value": 0.6,
+    "share_by_jan5": 0.8568333333333333,
+    "share_jan5": 0.19083333333333333,
+    "cost_ignoring": 0.005671278358376108,
+    "roster_gap": 0.06817568228627599,
+    "res_shift": 0.08709659566583516,
+    "signal_gain": 0.05882301790492184,
+    "signal_same": 0.6885,
+    "value_wait": 0.13292252040119057,
+    "holds": {
+     "R1": false,
+     "R2": false,
+     "R3": false,
+     "R4": true,
+     "R5": true,
+     "R6": true
+    }
+   },
+   {
+    "value": 0.8,
+    "share_by_jan5": 0.8515,
+    "share_jan5": 0.18216666666666667,
+    "cost_ignoring": 7.205954964195627e-05,
+    "roster_gap": 0.08580980404491204,
+    "res_shift": 0.07954537484168422,
+    "signal_gain": 0.05337256030820514,
+    "signal_same": 0.7018333333333333,
+    "value_wait": 0.12719247856655191,
+    "holds": {
+     "R1": false,
+     "R2": false,
+     "R3": false,
+     "R4": true,
+     "R5": true,
+     "R6": true
+    }
+   }
+  ],
+  "roster_scale": [
+   {
+    "value": 0.25,
+    "share_by_jan5": 0.8031666666666667,
+    "share_jan5": 0.2245,
+    "cost_ignoring": 0.014835276426742317,
+    "roster_gap": 0.013187962126303188,
+    "res_shift": 0.023673718831193513,
+    "signal_gain": 0.008597158456983056,
+    "signal_same": 0.9083333333333333,
+    "value_wait": 0.1560571618239377,
+    "holds": {
+     "R1": false,
+     "R2": true,
+     "R3": true,
+     "R4": false,
+     "R5": false,
+     "R6": false
+    }
+   },
+   {
+    "value": 0.5,
+    "share_by_jan5": 0.838,
+    "share_jan5": 0.2395,
+    "cost_ignoring": 0.004154059228063334,
+    "roster_gap": 0.024968099391278517,
+    "res_shift": 0.051384749919477835,
+    "signal_gain": 0.0160462721954433,
+    "signal_same": 0.8201666666666667,
+    "value_wait": 0.15006546088706574,
+    "holds": {
+     "R1": false,
+     "R2": true,
+     "R3": false,
+     "R4": true,
+     "R5": true,
+     "R6": false
+    }
+   },
+   {
+    "value": 1.0,
+    "share_by_jan5": 0.8653333333333333,
+    "share_jan5": 0.20366666666666666,
+    "cost_ignoring": 0.01297419617042106,
+    "roster_gap": 0.04983957294285729,
+    "res_shift": 0.12437076545187953,
+    "signal_gain": 0.04114424630632807,
+    "signal_same": 0.7066666666666667,
+    "value_wait": 0.1341249176606436,
+    "holds": {
+     "R1": false,
+     "R2": true,
+     "R3": true,
+     "R4": true,
+     "R5": true,
+     "R6": true
+    }
+   },
+   {
+    "value": 1.5,
+    "share_by_jan5": 0.8863333333333333,
+    "share_jan5": 0.212,
+    "cost_ignoring": -0.0013716831327990064,
+    "roster_gap": 0.07822259565421524,
+    "res_shift": 0.16917245893405253,
+    "signal_gain": 0.08466727278171904,
+    "signal_same": 0.5921666666666666,
+    "value_wait": 0.11008265597308009,
+    "holds": {
+     "R1": false,
+     "R2": true,
+     "R3": false,
+     "R4": true,
+     "R5": true,
+     "R6": true
+    }
+   },
+   {
+    "value": 2.0,
+    "share_by_jan5": 0.9195,
+    "share_jan5": 0.21466666666666667,
+    "cost_ignoring": 0.009199520633506486,
+    "roster_gap": 0.09449879046383669,
+    "res_shift": 0.19609191506161328,
+    "signal_gain": 0.15345047362749442,
+    "signal_same": 0.5268333333333334,
+    "value_wait": 0.11182404616086195,
+    "holds": {
+     "R1": true,
+     "R2": true,
+     "R3": false,
+     "R4": true,
+     "R5": true,
+     "R6": true
+    }
+   }
+  ],
+  "loss_blind": [
+   {
+    "value": 0.0,
+    "share_by_jan5": 0.8148333333333333,
+    "share_jan5": 0.2763333333333333,
+    "cost_ignoring": 0.03395262398974963,
+    "roster_gap": 0.04761783470475847,
+    "res_shift": 0.09881031485005043,
+    "signal_gain": 0.0549256949664052,
+    "signal_same": 0.6951666666666667,
+    "value_wait": 0.1864407558109269,
+    "holds": {
+     "R1": false,
+     "R2": true,
+     "R3": true,
+     "R4": true,
+     "R5": true,
+     "R6": true
+    }
+   },
+   {
+    "value": 0.15,
+    "share_by_jan5": 0.8271666666666667,
+    "share_jan5": 0.227,
+    "cost_ignoring": 0.012476751470157366,
+    "roster_gap": 0.048907502033467054,
+    "res_shift": 0.1034823705128769,
+    "signal_gain": 0.04387414211893703,
+    "signal_same": 0.6945,
+    "value_wait": 0.15751143086921648,
+    "holds": {
+     "R1": false,
+     "R2": true,
+     "R3": true,
+     "R4": true,
+     "R5": true,
+     "R6": true
+    }
+   },
+   {
+    "value": 0.3,
+    "share_by_jan5": 0.8628333333333333,
+    "share_jan5": 0.18383333333333332,
+    "cost_ignoring": 0.015103865335631905,
+    "roster_gap": 0.04601070151564174,
+    "res_shift": 0.1014864202880783,
+    "signal_gain": 0.04394341423952608,
+    "signal_same": 0.7011666666666667,
+    "value_wait": 0.13638185152928783,
+    "holds": {
+     "R1": false,
+     "R2": false,
+     "R3": true,
+     "R4": true,
+     "R5": true,
+     "R6": true
+    }
+   },
+   {
+    "value": 0.45,
+    "share_by_jan5": 0.8828333333333332,
+    "share_jan5": 0.19366666666666665,
+    "cost_ignoring": 0.01313781287097271,
+    "roster_gap": 0.04779389891728586,
+    "res_shift": 0.10431976856643332,
+    "signal_gain": 0.0538477994358284,
+    "signal_same": 0.6948333333333333,
+    "value_wait": 0.12827726500744951,
+    "holds": {
+     "R1": false,
+     "R2": false,
+     "R3": true,
+     "R4": true,
+     "R5": true,
+     "R6": true
+    }
+   },
+   {
+    "value": 0.6,
+    "share_by_jan5": 0.9123333333333333,
+    "share_jan5": 0.192,
+    "cost_ignoring": -0.004605660786344945,
+    "roster_gap": 0.04659900421254512,
+    "res_shift": 0.1071409458365109,
+    "signal_gain": 0.032087100692550496,
+    "signal_same": 0.7056666666666667,
+    "value_wait": 0.09335498877076076,
+    "holds": {
+     "R1": true,
+     "R2": false,
+     "R3": false,
+     "R4": true,
+     "R5": true,
+     "R6": true
+    }
+   }
+  ],
+  "loss_coach": [
+   {
+    "value": 0.0,
+    "share_by_jan5": 0.8586666666666667,
+    "share_jan5": 0.18433333333333332,
+    "cost_ignoring": 0.0017778295280286294,
+    "roster_gap": 0.028104082356157578,
+    "res_shift": 0.11110618071417844,
+    "signal_gain": 0.0188282511763187,
+    "signal_same": 0.793,
+    "value_wait": 0.1179143834676728,
+    "holds": {
+     "R1": false,
+     "R2": false,
+     "R3": false,
+     "R4": true,
+     "R5": true,
+     "R6": false
+    }
+   },
+   {
+    "value": 0.125,
+    "share_by_jan5": 0.8671666666666666,
+    "share_jan5": 0.1875,
+    "cost_ignoring": 0.008516716689281001,
+    "roster_gap": 0.04035922043221232,
+    "res_shift": 0.09946101654515771,
+    "signal_gain": 0.03680201918000692,
+    "signal_same": 0.7405,
+    "value_wait": 0.13488523149040188,
+    "holds": {
+     "R1": false,
+     "R2": false,
+     "R3": false,
+     "R4": true,
+     "R5": true,
+     "R6": true
+    }
+   },
+   {
+    "value": 0.25,
+    "share_by_jan5": 0.8596666666666667,
+    "share_jan5": 0.19016666666666668,
+    "cost_ignoring": 0.01038567657087186,
+    "roster_gap": 0.047521605386302374,
+    "res_shift": 0.10288505219498889,
+    "signal_gain": 0.05096520907540514,
+    "signal_same": 0.7066666666666667,
+    "value_wait": 0.14704870666259673,
+    "holds": {
+     "R1": false,
+     "R2": false,
+     "R3": true,
+     "R4": true,
+     "R5": true,
+     "R6": true
+    }
+   },
+   {
+    "value": 0.375,
+    "share_by_jan5": 0.8586666666666667,
+    "share_jan5": 0.20233333333333334,
+    "cost_ignoring": 0.006073547490166531,
+    "roster_gap": 0.05709253307754694,
+    "res_shift": 0.10789888311154239,
+    "signal_gain": 0.0624859716558086,
+    "signal_same": 0.6595,
+    "value_wait": 0.16149453112802914,
+    "holds": {
+     "R1": false,
+     "R2": true,
+     "R3": false,
+     "R4": true,
+     "R5": true,
+     "R6": true
+    }
+   },
+   {
+    "value": 0.5,
+    "share_by_jan5": 0.8575,
+    "share_jan5": 0.19466666666666665,
+    "cost_ignoring": 0.013655933921688401,
+    "roster_gap": 0.058894892099127266,
+    "res_shift": 0.0900726732316024,
+    "signal_gain": 0.06893214168847583,
+    "signal_same": 0.6226666666666667,
+    "value_wait": 0.13657833510223671,
+    "holds": {
+     "R1": false,
+     "R2": false,
+     "R3": true,
+     "R4": true,
+     "R5": true,
+     "R6": true
+    }
+   }
+  ],
+  "gain_in": [
+   {
+    "value": 0.0,
+    "share_by_jan5": 0.8396666666666667,
+    "share_jan5": 0.25633333333333336,
+    "cost_ignoring": 0.012361637966578076,
+    "roster_gap": 0.02713543993459881,
+    "res_shift": 0.11525110382845394,
+    "signal_gain": 0.026665401892866702,
+    "signal_same": 0.8095,
+    "value_wait": 0.1535417721275084,
+    "holds": {
+     "R1": false,
+     "R2": true,
+     "R3": true,
+     "R4": true,
+     "R5": true,
+     "R6": true
+    }
+   },
+   {
+    "value": 0.15,
+    "share_by_jan5": 0.8495,
+    "share_jan5": 0.21916666666666668,
+    "cost_ignoring": 0.006145649771669426,
+    "roster_gap": 0.039148146433913705,
+    "res_shift": 0.10146528912993091,
+    "signal_gain": 0.03242456452730491,
+    "signal_same": 0.75,
+    "value_wait": 0.13849405844201623,
+    "holds": {
+     "R1": false,
+     "R2": true,
+     "R3": false,
+     "R4": true,
+     "R5": true,
+     "R6": true
+    }
+   },
+   {
+    "value": 0.3,
+    "share_by_jan5": 0.8611666666666666,
+    "share_jan5": 0.195,
+    "cost_ignoring": 0.003027586410004668,
+    "roster_gap": 0.049179407929594104,
+    "res_shift": 0.09814064001785106,
+    "signal_gain": 0.04857162240953783,
+    "signal_same": 0.6953333333333334,
+    "value_wait": 0.12292525622229467,
+    "holds": {
+     "R1": false,
+     "R2": false,
+     "R3": false,
+     "R4": true,
+     "R5": true,
+     "R6": true
+    }
+   },
+   {
+    "value": 0.45,
+    "share_by_jan5": 0.8693333333333333,
+    "share_jan5": 0.179,
+    "cost_ignoring": 0.005252612391356326,
+    "roster_gap": 0.06057198194494534,
+    "res_shift": 0.0915298330729053,
+    "signal_gain": 0.05473321592517921,
+    "signal_same": 0.6646666666666666,
+    "value_wait": 0.12563980573524858,
+    "holds": {
+     "R1": false,
+     "R2": false,
+     "R3": false,
+     "R4": true,
+     "R5": true,
+     "R6": true
+    }
+   },
+   {
+    "value": 0.6,
+    "share_by_jan5": 0.8943333333333333,
+    "share_jan5": 0.1835,
+    "cost_ignoring": -0.0016461968660477222,
+    "roster_gap": 0.06406924158105315,
+    "res_shift": 0.09042911168181522,
+    "signal_gain": 0.07530275180817991,
+    "signal_same": 0.614,
+    "value_wait": 0.10932438437007286,
+    "holds": {
+     "R1": false,
+     "R2": false,
+     "R3": false,
+     "R4": true,
+     "R5": true,
+     "R6": true
+    }
+   }
+  ],
+  "follow": [
+   {
+    "value": 0.0,
+    "share_by_jan5": 0.88,
+    "share_jan5": 0.16683333333333333,
+    "cost_ignoring": -0.00020871881052308972,
+    "roster_gap": 0.03364155387463104,
+    "res_shift": -0.013124853433202133,
+    "signal_gain": 0.022333997199552424,
+    "signal_same": 0.7456666666666667,
+    "value_wait": 0.10626615297678788,
+    "holds": {
+     "R1": false,
+     "R2": false,
+     "R3": false,
+     "R4": true,
+     "R5": false,
+     "R6": true
+    }
+   },
+   {
+    "value": 0.125,
+    "share_by_jan5": 0.8716666666666667,
+    "share_jan5": 0.1945,
+    "cost_ignoring": 0.013067070721505925,
+    "roster_gap": 0.039508021916904945,
+    "res_shift": 0.04739045835947875,
+    "signal_gain": 0.041586518132595174,
+    "signal_same": 0.7255,
+    "value_wait": 0.14012555718946085,
+    "holds": {
+     "R1": false,
+     "R2": false,
+     "R3": true,
+     "R4": true,
+     "R5": false,
+     "R6": true
+    }
+   },
+   {
+    "value": 0.25,
+    "share_by_jan5": 0.8646666666666666,
+    "share_jan5": 0.22083333333333333,
+    "cost_ignoring": 0.00632105466127264,
+    "roster_gap": 0.04921063647251825,
+    "res_shift": 0.09987216015728895,
+    "signal_gain": 0.03539361637429206,
+    "signal_same": 0.695,
+    "value_wait": 0.1246769688338083,
+    "holds": {
+     "R1": false,
+     "R2": true,
+     "R3": false,
+     "R4": true,
+     "R5": true,
+     "R6": true
+    }
+   },
+   {
+    "value": 0.375,
+    "share_by_jan5": 0.8405,
+    "share_jan5": 0.18933333333333333,
+    "cost_ignoring": 0.014426728512512366,
+    "roster_gap": 0.055452788575816786,
+    "res_shift": 0.15637591779306825,
+    "signal_gain": 0.06273017750523824,
+    "signal_same": 0.6648333333333334,
+    "value_wait": 0.14183109661301296,
+    "holds": {
+     "R1": false,
+     "R2": false,
+     "R3": true,
+     "R4": true,
+     "R5": true,
+     "R6": true
+    }
+   },
+   {
+    "value": 0.5,
+    "share_by_jan5": 0.8381666666666666,
+    "share_jan5": 0.20166666666666666,
+    "cost_ignoring": 0.014023988186061764,
+    "roster_gap": 0.0594058061109044,
+    "res_shift": 0.23964887469902085,
+    "signal_gain": 0.07704957482274666,
+    "signal_same": 0.6165,
+    "value_wait": 0.15164642613167234,
+    "holds": {
+     "R1": false,
+     "R2": true,
+     "R3": true,
+     "R4": true,
+     "R5": true,
+     "R6": true
+    }
+   }
+  ],
+  "market_tau": [
+   {
+    "value": 2.0,
+    "share_by_jan5": 0.8636666666666667,
+    "share_jan5": 0.15,
+    "cost_ignoring": 0.001095659657333048,
+    "roster_gap": 0.04887448900840402,
+    "res_shift": 0.0997184599652935,
+    "signal_gain": 0.05775727591071811,
+    "signal_same": 0.6931666666666667,
+    "value_wait": 0.11771615658720758,
+    "holds": {
+     "R1": false,
+     "R2": false,
+     "R3": false,
+     "R4": true,
+     "R5": true,
+     "R6": true
+    }
+   },
+   {
+    "value": 4.0,
+    "share_by_jan5": 0.8663333333333334,
+    "share_jan5": 0.17933333333333334,
+    "cost_ignoring": 0.008941397528441808,
+    "roster_gap": 0.04430568982335953,
+    "res_shift": 0.09256488801475682,
+    "signal_gain": 0.04397257118739395,
+    "signal_same": 0.7015,
+    "value_wait": 0.14164515407083678,
+    "holds": {
+     "R1": false,
+     "R2": false,
+     "R3": false,
+     "R4": true,
+     "R5": true,
+     "R6": true
+    }
+   },
+   {
+    "value": 7.0,
+    "share_by_jan5": 0.857,
+    "share_jan5": 0.21183333333333335,
+    "cost_ignoring": 0.008001175767490931,
+    "roster_gap": 0.04759736811510959,
+    "res_shift": 0.10093811518668849,
+    "signal_gain": 0.03894702522613125,
+    "signal_same": 0.7038333333333333,
+    "value_wait": 0.13314279401731466,
+    "holds": {
+     "R1": false,
+     "R2": true,
+     "R3": false,
+     "R4": true,
+     "R5": true,
+     "R6": true
+    }
+   },
+   {
+    "value": 14.0,
+    "share_by_jan5": 0.8461666666666666,
+    "share_jan5": 0.21933333333333332,
+    "cost_ignoring": 0.0032167660735138437,
+    "roster_gap": 0.04744684918414785,
+    "res_shift": 0.10915227351104284,
+    "signal_gain": 0.03531499638152047,
+    "signal_same": 0.6955,
+    "value_wait": 0.13683972609603745,
+    "holds": {
+     "R1": false,
+     "R2": true,
+     "R3": false,
+     "R4": true,
+     "R5": true,
+     "R6": true
+    }
+   },
+   {
+    "value": 28.0,
+    "share_by_jan5": 0.8378333333333333,
+    "share_jan5": 0.23066666666666666,
+    "cost_ignoring": 0.0004883018240002812,
+    "roster_gap": 0.04130983541616329,
+    "res_shift": 0.10742746919365631,
+    "signal_gain": 0.04175446765355706,
+    "signal_same": 0.6956666666666667,
+    "value_wait": 0.15181684189932287,
+    "holds": {
+     "R1": false,
+     "R2": true,
+     "R3": false,
+     "R4": true,
+     "R5": true,
+     "R6": true
+    }
+   }
+  ],
+  "follow_late": [
+   {
+    "value": 0.0,
+    "share_by_jan5": 0.8546666666666667,
+    "share_jan5": 0.191,
+    "cost_ignoring": 0.005311327214358785,
+    "roster_gap": 0.047885318953171635,
+    "res_shift": 0.10242548124422912,
+    "signal_gain": 0.037366440461814365,
+    "signal_same": 0.6915,
+    "value_wait": 0.12666013135106913,
+    "holds": {
+     "R1": false,
+     "R2": false,
+     "R3": false,
+     "R4": true,
+     "R5": true,
+     "R6": true
+    }
+   },
+   {
+    "value": 0.15,
+    "share_by_jan5": 0.8636666666666667,
+    "share_jan5": 0.19416666666666665,
+    "cost_ignoring": 0.004885433103624992,
+    "roster_gap": 0.04495153340825264,
+    "res_shift": 0.09618367560806096,
+    "signal_gain": 0.04938311235962245,
+    "signal_same": 0.6996666666666667,
+    "value_wait": 0.12038435264709801,
+    "holds": {
+     "R1": false,
+     "R2": false,
+     "R3": false,
+     "R4": true,
+     "R5": true,
+     "R6": true
+    }
+   },
+   {
+    "value": 0.3,
+    "share_by_jan5": 0.8696666666666667,
+    "share_jan5": 0.1785,
+    "cost_ignoring": 0.01575721876278169,
+    "roster_gap": 0.045792822728471155,
+    "res_shift": 0.09614477028935842,
+    "signal_gain": 0.03626201393099815,
+    "signal_same": 0.69,
+    "value_wait": 0.1302361784226589,
+    "holds": {
+     "R1": false,
+     "R2": false,
+     "R3": true,
+     "R4": true,
+     "R5": true,
+     "R6": true
+    }
+   },
+   {
+    "value": 0.6,
+    "share_by_jan5": 0.8696666666666667,
+    "share_jan5": 0.1925,
+    "cost_ignoring": 0.00537019520952553,
+    "roster_gap": 0.042936534518736386,
+    "res_shift": 0.10122925638309732,
+    "signal_gain": 0.04307254745810907,
+    "signal_same": 0.691,
+    "value_wait": 0.1417329556993503,
+    "holds": {
+     "R1": false,
+     "R2": false,
+     "R3": false,
+     "R4": true,
+     "R5": true,
+     "R6": true
+    }
+   },
+   {
+    "value": 1.0,
+    "share_by_jan5": 0.8641666666666666,
+    "share_jan5": 0.2185,
+    "cost_ignoring": 0.0057967669627496665,
+    "roster_gap": 0.046919253790686066,
+    "res_shift": 0.11118975676236453,
+    "signal_gain": 0.0531296499356495,
+    "signal_same": 0.6961666666666667,
+    "value_wait": 0.13249940284662998,
+    "holds": {
+     "R1": false,
+     "R2": true,
+     "R3": false,
+     "R4": true,
+     "R5": true,
+     "R6": true
+    }
+   }
+  ]
+ }
+}
