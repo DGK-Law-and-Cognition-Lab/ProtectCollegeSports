@@ -1,0 +1,145 @@
+cycle,school,conference,new_coach,hire_date,prev_team,prev_conference,prev_title,prev_kind,internal,date_check,table_date,source
+2021-22,Akron,MAC,Joe Moorhead,2021-12-04,Oregon,Pac-12,offensive coordinator/QB,fbs_coordinator,N,checked,,https://en.wikipedia.org/wiki/Joe_Moorhead
+2021-22,Colorado State,Mountain West,Jay Norvell,2021-12-06,Nevada,Mountain West,head coach,fbs_hc,N,checked,2021-12-02,https://en.wikipedia.org/wiki/Jay_Norvell
+2021-22,Duke,ACC,Mike Elko,2021-12-13,Texas A&M,SEC,defensive coordinator,fbs_coordinator,N,checked,2021-11-28,https://en.wikipedia.org/wiki/Mike_Elko
+2021-22,Florida,SEC,Billy Napier,2021-11-28,Louisiana,Sun Belt,head coach,fbs_hc,N,table,,https://en.wikipedia.org/wiki/2021_NCAA_Division_I_FBS_football_season
+2021-22,FIU,C-USA,Mike MacIntyre,2021-12-09,Memphis,American,defensive coordinator,fbs_coordinator,N,checked,2021-11-10,https://en.wikipedia.org/wiki/Mike_MacIntyre
+2021-22,Fresno State,Mountain West,Jeff Tedford,2021-12-08,,,not coaching (left Fresno State after 2019),not_coaching,N,checked,,https://en.wikipedia.org/wiki/Jeff_Tedford
+2021-22,Georgia Southern,Sun Belt,Clay Helton,2021-11-02,USC,Pac-12,head coach (fired Sept. 13),fbs_hc_left,N,table,,https://en.wikipedia.org/wiki/2021_NCAA_Division_I_FBS_football_season
+2021-22,Hawaii,Mountain West,Timmy Chang,2022-01-22,Nevada,Mountain West,wide receivers coach,fbs_assistant,N,checked,2022-01-14,https://en.wikipedia.org/wiki/Timmy_Chang
+2021-22,Louisiana,Sun Belt,Michael Desormeaux,2021-12-05,Louisiana,Sun Belt,co-offensive coordinator/TE,fbs_coordinator,Y,checked,,https://en.wikipedia.org/wiki/Michael_Desormeaux
+2021-22,Louisiana Tech,C-USA,Sonny Cumbie,2021-11-30,Texas Tech,Big 12,offensive coordinator and interim head coach,fbs_interim_hc,N,checked,2021-11-26,https://en.wikipedia.org/wiki/Sonny_Cumbie
+2021-22,LSU,SEC,Brian Kelly,2021-11-29,Notre Dame,Independent,head coach,fbs_hc,N,table,,https://en.wikipedia.org/wiki/2021_NCAA_Division_I_FBS_football_season
+2021-22,Miami (FL),ACC,Mario Cristobal,2021-12-06,Oregon,Pac-12,head coach,fbs_hc,N,table,,https://en.wikipedia.org/wiki/2021_NCAA_Division_I_FBS_football_season
+2021-22,Nevada,Mountain West,Ken Wilson,2021-12-10,Oregon,Pac-12,co-defensive coordinator/LB,fbs_coordinator,N,table,,https://en.wikipedia.org/wiki/2021_NCAA_Division_I_FBS_football_season
+2021-22,New Mexico State,Independent,Jerry Kill,2021-11-24,TCU,Big 12,interim head coach,fbs_interim_hc,N,checked,2021-11-27,https://en.wikipedia.org/wiki/Jerry_Kill
+2021-22,Notre Dame,Independent,Marcus Freeman,2021-12-03,Notre Dame,Independent,defensive coordinator/LB,fbs_coordinator,Y,checked,,https://en.wikipedia.org/wiki/Marcus_Freeman
+2021-22,Oklahoma,Big 12,Brent Venables,2021-12-05,Clemson,ACC,defensive coordinator,fbs_coordinator,N,table,,https://en.wikipedia.org/wiki/2021_NCAA_Division_I_FBS_football_season
+2021-22,Oregon,Pac-12,Dan Lanning,2021-12-11,Georgia,SEC,defensive coordinator,fbs_coordinator,N,table,,https://en.wikipedia.org/wiki/2021_NCAA_Division_I_FBS_football_season
+2021-22,Temple,American,Stan Drayton,2021-12-15,Texas,Big 12,associate head coach/RB/run game coordinator,fbs_assistant,N,checked,2021-11-29,https://en.wikipedia.org/wiki/Stan_Drayton
+2021-22,TCU,Big 12,Sonny Dykes,2021-11-29,SMU,American,head coach,fbs_hc,N,checked,2021-11-26,https://en.wikipedia.org/wiki/Sonny_Dykes
+2021-22,Texas Tech,Big 12,Joey McGuire,2021-11-08,Baylor,Big 12,associate head coach/OLB,fbs_assistant,N,table,,https://en.wikipedia.org/wiki/2021_NCAA_Division_I_FBS_football_season
+2021-22,Troy,Sun Belt,Jon Sumrall,2021-12-02,Kentucky,SEC,co-defensive coordinator/ILB,fbs_coordinator,N,checked,,https://en.wikipedia.org/wiki/Jon_Sumrall
+2021-22,UConn,Independent,Jim Mora,2021-11-11,UConn,Independent,offensive assistant,fbs_assistant,Y,checked,,https://en.wikipedia.org/wiki/Jim_L._Mora
+2021-22,UMass,Independent,Don Brown,2021-11-21,Arizona,Pac-12,defensive coordinator,fbs_coordinator,N,table,,https://en.wikipedia.org/wiki/2021_NCAA_Division_I_FBS_football_season
+2021-22,USC,Pac-12,Lincoln Riley,2021-11-28,Oklahoma,Big 12,head coach,fbs_hc,N,table,,https://en.wikipedia.org/wiki/2021_NCAA_Division_I_FBS_football_season
+2021-22,Virginia,ACC,Tony Elliott,2021-12-10,Clemson,ACC,associate head coach/offensive coordinator,fbs_coordinator,N,checked,2021-12-02,https://en.wikipedia.org/wiki/Tony_Elliott_(American_football_coach)
+2021-22,Virginia Tech,ACC,Brent Pry,2021-11-30,Penn State,Big Ten,defensive coordinator,fbs_coordinator,N,checked,,https://en.wikipedia.org/wiki/Brent_Pry
+2021-22,Washington,Pac-12,Kalen DeBoer,2021-11-29,Fresno State,Mountain West,head coach,fbs_hc,N,table,,https://en.wikipedia.org/wiki/2021_NCAA_Division_I_FBS_football_season
+2021-22,Washington State,Pac-12,Jake Dickert,2021-11-27,Washington State,Pac-12,interim head coach (defensive coordinator before),fbs_interim_hc,Y,checked,,https://en.wikipedia.org/wiki/Jake_Dickert
+2022-23,UAB,C-USA,Trent Dilfer,2022-11-30,Lipscomb Academy,,high school head coach,high_school,N,checked,,https://en.wikipedia.org/wiki/Trent_Dilfer
+2022-23,Nebraska,Big Ten,Matt Rhule,2022-11-26,Carolina Panthers,,NFL head coach (fired Oct. 2022),nfl,N,checked,2022-11-25,https://en.wikipedia.org/wiki/Matt_Rhule
+2022-23,Arizona State,Pac-12,Kenny Dillingham,2022-11-27,Oregon,Pac-12,offensive coordinator/QB,fbs_coordinator,N,checked,2022-11-26,https://en.wikipedia.org/wiki/Kenny_Dillingham
+2022-23,Georgia Tech,ACC,Brent Key,2022-11-29,Georgia Tech,ACC,interim head coach (assistant head coach/OL before),fbs_interim_hc,Y,checked,2022-11-30,https://en.wikipedia.org/wiki/Brent_Key
+2022-23,Colorado,Pac-12,Deion Sanders,2022-12-03,Jackson State,FCS,head coach,fcs_hc,N,checked,,https://en.wikipedia.org/wiki/Deion_Sanders
+2022-23,Wisconsin,Big Ten,Luke Fickell,2022-11-27,Cincinnati,American,head coach,fbs_hc,N,checked,,https://en.wikipedia.org/wiki/Luke_Fickell
+2022-23,Charlotte,C-USA,Biff Poggi,2022-11-15,Michigan,Big Ten,associate head coach,fbs_assistant,N,checked,,https://en.wikipedia.org/wiki/Biff_Poggi
+2022-23,Auburn,SEC,Hugh Freeze,2022-11-28,Liberty,Independent,head coach,fbs_hc,N,table,,https://en.wikipedia.org/wiki/2022_NCAA_Division_I_FBS_football_season
+2022-23,South Florida,American,Alex Golesh,2022-12-03,Tennessee,SEC,offensive coordinator,fbs_coordinator,N,table,,https://en.wikipedia.org/wiki/2022_NCAA_Division_I_FBS_football_season
+2022-23,Cincinnati,American,Scott Satterfield,2022-12-05,Louisville,ACC,head coach,fbs_hc,N,table,,https://en.wikipedia.org/wiki/2022_NCAA_Division_I_FBS_football_season
+2022-23,Liberty,Independent,Jamey Chadwell,2022-12-04,Coastal Carolina,Sun Belt,head coach,fbs_hc,N,table,,https://en.wikipedia.org/wiki/2022_NCAA_Division_I_FBS_football_season
+2022-23,Coastal Carolina,Sun Belt,Tim Beck,2022-12-04,NC State,ACC,offensive coordinator/QB,fbs_coordinator,N,checked,,"https://en.wikipedia.org/wiki/Tim_Beck_(American_football,_born_1966)"
+2022-23,North Texas,C-USA,Eric Morris,2022-12-13,Washington State,Pac-12,offensive coordinator,fbs_coordinator,N,table,,https://en.wikipedia.org/wiki/2022_NCAA_Division_I_FBS_football_season
+2022-23,Louisville,ACC,Jeff Brohm,2022-12-07,Purdue,Big Ten,head coach,fbs_hc,N,table,,https://en.wikipedia.org/wiki/2022_NCAA_Division_I_FBS_football_season
+2022-23,Purdue,Big Ten,Ryan Walters,2022-12-13,Illinois,Big Ten,defensive coordinator,fbs_coordinator,N,checked,,https://en.wikipedia.org/wiki/Ryan_Walters_(American_football)
+2022-23,Mississippi State,SEC,Zach Arnett,2022-12-15,Mississippi State,SEC,defensive coordinator,fbs_coordinator,Y,checked,2022-12-14,https://en.wikipedia.org/wiki/Zach_Arnett
+2022-23,Florida Atlantic,C-USA,Tom Herman,2022-12-01,,,not coaching (Chicago Bears analyst in 2021),not_coaching,N,checked,2022-11-26,https://en.wikipedia.org/wiki/Tom_Herman
+2022-23,Stanford,Pac-12,Troy Taylor,2022-12-10,Sacramento State,FCS,head coach,fcs_hc,N,checked,2022-11-27,https://en.wikipedia.org/wiki/Troy_Taylor_(American_football)
+2022-23,Tulsa,American,Kevin Wilson,2022-12-05,Ohio State,Big Ten,offensive coordinator/TE,fbs_coordinator,N,checked,2022-11-27,https://en.wikipedia.org/wiki/Kevin_Wilson_(American_football)
+2022-23,Texas State,Sun Belt,G. J. Kinne,2022-12-02,Incarnate Word,FCS,head coach,fcs_hc,N,checked,2022-11-27,https://en.wikipedia.org/wiki/G._J._Kinne
+2022-23,Western Michigan,MAC,Lance Taylor,2022-12-08,Louisville,ACC,offensive coordinator,fbs_coordinator,N,checked,2022-11-28,https://en.wikipedia.org/wiki/Lance_Taylor_(American_football)
+2022-23,UNLV,Mountain West,Barry Odom,2022-12-06,Arkansas,SEC,defensive coordinator,fbs_coordinator,N,checked,2022-11-28,https://en.wikipedia.org/wiki/Barry_Odom
+2022-23,Kent State,MAC,Kenni Burns,2022-12-14,Minnesota,Big Ten,assistant head coach/RB,fbs_assistant,N,checked,2022-12-05,https://en.wikipedia.org/wiki/Kenni_Burns
+2022-23,Navy,American,Brian Newberry,2022-12-19,Navy,American,defensive coordinator,fbs_coordinator,Y,checked,2022-12-11,https://en.wikipedia.org/wiki/Brian_Newberry_(American_football)
+2023-24,Northwestern,Big Ten,David Braun,2023-11-15,Northwestern,Big Ten,interim head coach (defensive coordinator before),fbs_interim_hc,Y,checked,,https://en.wikipedia.org/wiki/David_Braun_(American_football)
+2023-24,Michigan State,Big Ten,Jonathan Smith,2023-11-25,Oregon State,Pac-12,head coach,fbs_hc,N,table,,https://en.wikipedia.org/wiki/2023_NCAA_Division_I_FBS_football_season
+2023-24,Texas A&M,SEC,Mike Elko,2023-11-27,Duke,ACC,head coach,fbs_hc,N,checked,,https://en.wikipedia.org/wiki/Mike_Elko
+2023-24,Boise State,Mountain West,Spencer Danielson,2023-12-03,Boise State,Mountain West,interim head coach (defensive coordinator before),fbs_interim_hc,Y,checked,,https://en.wikipedia.org/wiki/Spencer_Danielson
+2023-24,Mississippi State,SEC,Jeff Lebby,2023-11-26,Oklahoma,Big 12,offensive coordinator/QB,fbs_coordinator,N,table,,https://en.wikipedia.org/wiki/2023_NCAA_Division_I_FBS_football_season
+2023-24,Syracuse,ACC,Fran Brown,2023-11-28,Georgia,SEC,defensive backs coach,fbs_assistant,N,table,,https://en.wikipedia.org/wiki/2023_NCAA_Division_I_FBS_football_season
+2023-24,Oregon State,Pac-12,Trent Bray,2023-11-28,Oregon State,Pac-12,defensive coordinator/LB,fbs_coordinator,Y,table,,https://en.wikipedia.org/wiki/2023_NCAA_Division_I_FBS_football_season
+2023-24,Duke,ACC,Manny Diaz,2023-12-07,Penn State,Big Ten,defensive coordinator,fbs_coordinator,N,table,,https://en.wikipedia.org/wiki/2023_NCAA_Division_I_FBS_football_season
+2023-24,James Madison,Sun Belt,Bob Chesney,2023-12-07,Holy Cross,FCS,head coach,fcs_hc,N,table,,https://en.wikipedia.org/wiki/2023_NCAA_Division_I_FBS_football_season
+2023-24,Tulane,American,Jon Sumrall,2023-12-08,Troy,Sun Belt,head coach,fbs_hc,N,table,,https://en.wikipedia.org/wiki/2023_NCAA_Division_I_FBS_football_season
+2023-24,Troy,Sun Belt,Gerad Parker,2023-12-18,Notre Dame,Independent,offensive coordinator/TE,fbs_coordinator,N,checked,,https://en.wikipedia.org/wiki/Gerad_Parker
+2023-24,Houston,Big 12,Willie Fritz,2023-12-03,Tulane,American,head coach,fbs_hc,N,table,,https://en.wikipedia.org/wiki/2023_NCAA_Division_I_FBS_football_season
+2023-24,Middle Tennessee,C-USA,Derek Mason,2023-12-06,Oklahoma State,Big 12,defensive coordinator,fbs_coordinator,N,table,,https://en.wikipedia.org/wiki/2023_NCAA_Division_I_FBS_football_season
+2023-24,Nevada,Mountain West,Jeff Choate,2023-12-04,Texas,Big 12,co-defensive coordinator/ILB,fbs_coordinator,N,table,,https://en.wikipedia.org/wiki/2023_NCAA_Division_I_FBS_football_season
+2023-24,Wyoming,Mountain West,Jay Sawvel,2023-12-06,Wyoming,Mountain West,defensive coordinator/S,fbs_coordinator,Y,checked,,https://gowyo.com/news/2023/12/6/jay-sawvel-named-head-coach-of-cowboy-football.aspx
+2023-24,UTEP,C-USA,Scotty Walden,2023-12-04,Austin Peay,FCS,head coach,fcs_hc,N,table,,https://en.wikipedia.org/wiki/2023_NCAA_Division_I_FBS_football_season
+2023-24,Louisiana-Monroe,Sun Belt,Bryant Vincent,2023-11-26,New Mexico,Mountain West,offensive coordinator,fbs_coordinator,N,table,,https://en.wikipedia.org/wiki/2023_NCAA_Division_I_FBS_football_season
+2023-24,New Mexico,Mountain West,Bronco Mendenhall,2023-12-06,,,not coaching (left Virginia after 2021; the table gives that job),not_coaching,N,table,,https://en.wikipedia.org/wiki/2023_NCAA_Division_I_FBS_football_season
+2023-24,New Mexico State,C-USA,Tony Sanchez,2023-12-23,New Mexico State,C-USA,wide receivers coach,fbs_assistant,Y,checked,,https://en.wikipedia.org/wiki/Tony_Sanchez_(American_football)
+2023-24,Indiana,Big Ten,Curt Cignetti,2023-11-30,James Madison,Sun Belt,head coach,fbs_hc,N,checked,,https://en.wikipedia.org/wiki/Curt_Cignetti
+2023-24,Alabama,SEC,Kalen DeBoer,2024-01-12,Washington,Pac-12,head coach,fbs_hc,N,checked,,https://en.wikipedia.org/wiki/Kalen_DeBoer
+2023-24,Washington,Pac-12,Jedd Fisch,2024-01-14,Arizona,Pac-12,head coach,fbs_hc,N,checked,,https://en.wikipedia.org/wiki/Jedd_Fisch
+2023-24,Arizona,Pac-12,Brent Brennan,2024-01-16,San Jose State,Mountain West,head coach,fbs_hc,N,checked,,https://en.wikipedia.org/wiki/Brent_Brennan
+2023-24,South Alabama,Sun Belt,Major Applewhite,2024-01-17,South Alabama,Sun Belt,offensive coordinator/QB,fbs_coordinator,Y,checked,2024-01-15,https://en.wikipedia.org/wiki/Major_Applewhite
+2023-24,San Jose State,Mountain West,Ken Niumatalolo,2024-01-21,UCLA,Pac-12,tight ends coach,fbs_assistant,N,checked,2024-01-16,https://en.wikipedia.org/wiki/Ken_Niumatalolo
+2023-24,Buffalo,MAC,Pete Lembo,2024-01-21,South Carolina,SEC,associate head coach/special teams coordinator,fbs_coordinator,N,checked,2024-01-16,https://ubbulls.com/news/2024/1/21/pete-lembo-named-ub-football-head-coach.aspx
+2023-24,Michigan,Big Ten,Sherrone Moore,2024-01-26,Michigan,Big Ten,offensive coordinator/OL,fbs_coordinator,Y,checked,2024-01-24,https://en.wikipedia.org/wiki/Sherrone_Moore
+2023-24,Boston College,ACC,Bill O'Brien,2024-02-09,New England Patriots,,NFL offensive coordinator,nfl,N,checked,2024-01-31,https://en.wikipedia.org/wiki/Bill_O%27Brien_(American_football_coach)
+2023-24,UCLA,Pac-12,DeShaun Foster,2024-02-12,UCLA,Pac-12,associate head coach/RB,fbs_assistant,Y,checked,2024-02-09,https://uclabruins.com/news/2024/2/12/bruin-great-deshaun-foster-named-ucla-football-head-coach
+2023-24,Georgia State,Sun Belt,Dell McGee,2024-02-23,Georgia,SEC,run game coordinator/RB,fbs_assistant,N,checked,2024-02-15,https://en.wikipedia.org/wiki/Dell_McGee
+2023-24,San Diego State,Mountain West,Sean Lewis,2023-11-29,Colorado,Pac-12,offensive coordinator/QB,fbs_coordinator,N,checked,2023-11-13,https://en.wikipedia.org/wiki/Sean_Lewis_(American_football)
+2024-25,Fresno State,Mountain West,Matt Entz,2024-12-04,USC,Big Ten,associate head coach/LB,fbs_assistant,N,table,,https://en.wikipedia.org/wiki/2024_NCAA_Division_I_FBS_football_season
+2024-25,Utah State,Mountain West,Bronco Mendenhall,2024-12-06,New Mexico,Mountain West,head coach,fbs_hc,N,table,,https://en.wikipedia.org/wiki/2024_NCAA_Division_I_FBS_football_season
+2024-25,East Carolina,American,Blake Harrell,2024-11-25,East Carolina,American,interim head coach (defensive coordinator before),fbs_interim_hc,Y,checked,,https://en.wikipedia.org/wiki/Blake_Harrell
+2024-25,Southern Miss,Sun Belt,Charles Huff,2024-12-08,Marshall,Sun Belt,head coach,fbs_hc,N,table,,https://en.wikipedia.org/wiki/2024_NCAA_Division_I_FBS_football_season
+2024-25,Rice,American,Scott Abell,2024-11-26,Davidson,FCS,head coach,fcs_hc,N,table,,https://en.wikipedia.org/wiki/2024_NCAA_Division_I_FBS_football_season
+2024-25,Kennesaw State,C-USA,Jerry Mack,2024-12-01,Jacksonville Jaguars,,NFL running backs coach,nfl,N,table,,https://en.wikipedia.org/wiki/2024_NCAA_Division_I_FBS_football_season
+2024-25,Ball State,MAC,Mike Uremovich,2024-12-04,Butler,FCS,head coach,fcs_hc,N,table,,https://en.wikipedia.org/wiki/2024_NCAA_Division_I_FBS_football_season
+2024-25,Temple,American,K. C. Keeler,2024-12-01,Sam Houston,C-USA,head coach,fbs_hc,N,table,,https://en.wikipedia.org/wiki/2024_NCAA_Division_I_FBS_football_season
+2024-25,UMass,Independent,Joe Harasymiak,2024-12-04,Rutgers,Big Ten,defensive coordinator,fbs_coordinator,N,table,,https://en.wikipedia.org/wiki/2024_NCAA_Division_I_FBS_football_season
+2024-25,Florida Atlantic,American,Zach Kittley,2024-12-02,Texas Tech,Big 12,offensive coordinator/QB,fbs_coordinator,N,table,,https://en.wikipedia.org/wiki/2024_NCAA_Division_I_FBS_football_season
+2024-25,Charlotte,American,Tim Albin,2024-12-07,Ohio,MAC,head coach,fbs_hc,N,table,,https://en.wikipedia.org/wiki/2024_NCAA_Division_I_FBS_football_season
+2024-25,Tulsa,American,Tre Lamb,2024-12-08,East Tennessee State,FCS,head coach,fcs_hc,N,table,,https://en.wikipedia.org/wiki/2024_NCAA_Division_I_FBS_football_season
+2024-25,North Carolina,ACC,Bill Belichick,2024-12-11,,,not coaching (left the New England Patriots in Jan. 2024; the table gives that job),not_coaching,N,table,,https://en.wikipedia.org/wiki/2024_NCAA_Division_I_FBS_football_season
+2024-25,West Virginia,Big 12,Rich Rodriguez,2024-12-12,Jacksonville State,C-USA,head coach,fbs_hc,N,table,,https://en.wikipedia.org/wiki/2024_NCAA_Division_I_FBS_football_season
+2024-25,Sam Houston,C-USA,Phil Longo,2024-12-18,Wisconsin,Big Ten,offensive coordinator/QB,fbs_coordinator,N,table,,https://en.wikipedia.org/wiki/2024_NCAA_Division_I_FBS_football_season
+2024-25,Ohio,MAC,Brian Smith,2024-12-18,Ohio,MAC,associate head coach/offensive coordinator,fbs_coordinator,Y,checked,,"https://en.wikipedia.org/wiki/Brian_Smith_(American_football_coach,_born_1980)"
+2024-25,Marshall,Sun Belt,Tony Gibson,2024-12-08,NC State,ACC,defensive coordinator/LB,fbs_coordinator,N,table,,https://en.wikipedia.org/wiki/2024_NCAA_Division_I_FBS_football_season
+2024-25,UNLV,Mountain West,Dan Mullen,2024-12-12,,,not coaching (fired by Florida in 2021; the table gives that job),not_coaching,N,table,,https://en.wikipedia.org/wiki/2024_NCAA_Division_I_FBS_football_season
+2024-25,Jacksonville State,C-USA,Charles Kelly,2024-12-21,Auburn,SEC,co-defensive coordinator/S,fbs_coordinator,N,table,,https://en.wikipedia.org/wiki/2024_NCAA_Division_I_FBS_football_season
+2024-25,Washington State,Pac-12,Jimmy Rogers,2024-12-28,South Dakota State,FCS,head coach,fcs_hc,N,table,,https://en.wikipedia.org/wiki/2024_NCAA_Division_I_FBS_football_season
+2024-25,Wake Forest,ACC,Jake Dickert,2024-12-18,Washington State,Pac-12,head coach,fbs_hc,N,table,,https://en.wikipedia.org/wiki/2024_NCAA_Division_I_FBS_football_season
+2024-25,Central Michigan,MAC,Matt Drinkall,2024-12-09,Army,American,offensive line coach,fbs_assistant,N,table,,https://en.wikipedia.org/wiki/2024_NCAA_Division_I_FBS_football_season
+2024-25,UCF,Big 12,Scott Frost,2024-12-07,Los Angeles Rams,,NFL senior analyst,nfl,N,checked,,https://en.wikipedia.org/wiki/Scott_Frost
+2024-25,Purdue,Big Ten,Barry Odom,2024-12-08,UNLV,Mountain West,head coach,fbs_hc,N,table,,https://en.wikipedia.org/wiki/2024_NCAA_Division_I_FBS_football_season
+2024-25,FIU,C-USA,Willie Simmons,2024-12-07,Duke,ACC,running backs coach,fbs_assistant,N,table,,https://en.wikipedia.org/wiki/2024_NCAA_Division_I_FBS_football_season
+2024-25,Appalachian State,Sun Belt,Dowell Loggains,2024-12-07,South Carolina,SEC,offensive coordinator/QB,fbs_coordinator,N,table,,https://en.wikipedia.org/wiki/2024_NCAA_Division_I_FBS_football_season
+2024-25,New Mexico,Mountain West,Jason Eck,2024-12-14,Idaho,FCS,head coach,fcs_hc,N,table,,https://en.wikipedia.org/wiki/2024_NCAA_Division_I_FBS_football_season
+2024-25,Bowling Green,MAC,Eddie George,2025-03-09,Tennessee State,FCS,head coach,fcs_hc,N,checked,,https://en.wikipedia.org/wiki/Eddie_George
+2025-26,Virginia Tech,ACC,James Franklin,2025-11-17,Penn State,Big Ten,head coach (fired Oct. 12),fbs_hc_left,N,table,,https://en.wikipedia.org/wiki/2025_NCAA_Division_I_FBS_football_season
+2025-26,Oklahoma State,Big 12,Eric Morris,2025-11-25,North Texas,American,head coach,fbs_hc,N,table,,https://en.wikipedia.org/wiki/2025_NCAA_Division_I_FBS_football_season
+2025-26,North Texas,American,Neal Brown,2025-12-02,Texas,SEC,special assistant to the head coach,fbs_assistant,N,checked,2025-11-25,https://en.wikipedia.org/wiki/Neal_Brown
+2025-26,Colorado State,Mountain West,Jim Mora,2025-11-26,UConn,Independent,head coach,fbs_hc,N,table,,https://en.wikipedia.org/wiki/2025_NCAA_Division_I_FBS_football_season
+2025-26,Oregon State,Pac-12,JaMarcus Shephard,2025-11-28,Alabama,SEC,co-offensive coordinator,fbs_coordinator,N,table,,https://en.wikipedia.org/wiki/2025_NCAA_Division_I_FBS_football_season
+2025-26,Stanford,ACC,Tavita Pritchard,2025-11-28,Washington Commanders,,NFL quarterbacks coach,nfl,N,table,,https://en.wikipedia.org/wiki/2025_NCAA_Division_I_FBS_football_season
+2025-26,Auburn,SEC,Alex Golesh,2025-11-30,South Florida,American,head coach,fbs_hc,N,table,,https://en.wikipedia.org/wiki/2025_NCAA_Division_I_FBS_football_season
+2025-26,Arkansas,SEC,Ryan Silverfield,2025-11-30,Memphis,American,head coach,fbs_hc,N,table,,https://en.wikipedia.org/wiki/2025_NCAA_Division_I_FBS_football_season
+2025-26,Florida,SEC,Jon Sumrall,2025-11-30,Tulane,American,head coach,fbs_hc,N,table,,https://en.wikipedia.org/wiki/2025_NCAA_Division_I_FBS_football_season
+2025-26,Tulane,American,Will Hall,2025-12-08,Tulane,American,passing game coordinator,fbs_assistant,Y,table,,https://en.wikipedia.org/wiki/2025_NCAA_Division_I_FBS_football_season
+2025-26,LSU,SEC,Lane Kiffin,2025-11-30,Ole Miss,SEC,head coach,fbs_hc,N,table,,https://en.wikipedia.org/wiki/2025_NCAA_Division_I_FBS_football_season
+2025-26,Ole Miss,SEC,Pete Golding,2025-11-30,Ole Miss,SEC,defensive coordinator/ILB,fbs_coordinator,Y,checked,,https://en.wikipedia.org/wiki/Pete_Golding
+2025-26,Kentucky,SEC,Will Stein,2025-12-01,Oregon,Big Ten,offensive coordinator/QB,fbs_coordinator,N,checked,,https://en.wikipedia.org/wiki/Will_Stein
+2025-26,South Florida,American,Brian Hartline,2025-12-03,Ohio State,Big Ten,offensive coordinator/WR,fbs_coordinator,N,table,,https://en.wikipedia.org/wiki/2025_NCAA_Division_I_FBS_football_season
+2025-26,Kansas State,Big 12,Collin Klein,2025-12-04,Texas A&M,SEC,offensive coordinator/QB,fbs_coordinator,N,table,,https://en.wikipedia.org/wiki/2025_NCAA_Division_I_FBS_football_season
+2025-26,California,ACC,Tosh Lupoi,2025-12-05,Oregon,Big Ten,defensive coordinator/LB,fbs_coordinator,N,table,,https://en.wikipedia.org/wiki/2025_NCAA_Division_I_FBS_football_season
+2025-26,Penn State,Big Ten,Matt Campbell,2025-12-05,Iowa State,Big 12,head coach,fbs_hc,N,table,,https://en.wikipedia.org/wiki/2025_NCAA_Division_I_FBS_football_season
+2025-26,Iowa State,Big 12,Jimmy Rogers,2025-12-05,Washington State,Pac-12,head coach,fbs_hc,N,checked,,https://en.wikipedia.org/wiki/Jimmy_Rogers_(American_football_coach)
+2025-26,UConn,Independent,Jason Candle,2025-12-06,Toledo,MAC,head coach,fbs_hc,N,table,,https://en.wikipedia.org/wiki/2025_NCAA_Division_I_FBS_football_season
+2025-26,UCLA,Big Ten,Bob Chesney,2025-12-06,James Madison,Sun Belt,head coach,fbs_hc,N,table,,https://en.wikipedia.org/wiki/2025_NCAA_Division_I_FBS_football_season
+2025-26,James Madison,Sun Belt,Billy Napier,2025-12-04,Florida,SEC,head coach (fired Oct. 19),fbs_hc_left,N,checked,2025-12-06,https://en.wikipedia.org/wiki/Billy_Napier
+2025-26,Memphis,American,Charles Huff,2025-12-06,Southern Miss,Sun Belt,head coach,fbs_hc,N,table,,https://en.wikipedia.org/wiki/2025_NCAA_Division_I_FBS_football_season
+2025-26,Toledo,MAC,Mike Jacobs,2025-12-10,Mercer,FCS,head coach,fcs_hc,N,table,,https://en.wikipedia.org/wiki/2025_NCAA_Division_I_FBS_football_season
+2025-26,Coastal Carolina,Sun Belt,Ryan Beard,2025-12-11,Missouri State,C-USA,head coach,fbs_hc,N,table,,https://en.wikipedia.org/wiki/2025_NCAA_Division_I_FBS_football_season
+2025-26,Southern Miss,Sun Belt,Blake Anderson,2025-12-11,Southern Miss,Sun Belt,offensive coordinator/QB (interim for the bowl),fbs_coordinator,Y,checked,,https://en.wikipedia.org/wiki/Blake_Anderson_(American_football)
+2025-26,Washington State,Pac-12,Kirby Moore,2025-12-12,Missouri,SEC,offensive coordinator,fbs_coordinator,N,table,,https://en.wikipedia.org/wiki/2025_NCAA_Division_I_FBS_football_season
+2025-26,Utah,Big 12,Morgan Scalley,2025-12-13,Utah,Big 12,defensive coordinator/S,fbs_coordinator,Y,checked,,https://en.wikipedia.org/wiki/Morgan_Scalley
+2025-26,Michigan,Big Ten,Kyle Whittingham,2025-12-26,Utah,Big 12,head coach (stepped down Dec. 12),fbs_hc,N,table,,https://en.wikipedia.org/wiki/2025_NCAA_Division_I_FBS_football_season
+2025-26,Ohio,MAC,John Hauser,2025-12-26,Ohio,MAC,associate head coach/defensive coordinator (interim from Dec. 1),fbs_coordinator,Y,checked,,https://en.wikipedia.org/wiki/2025_Ohio_Bobcats_football_team
+2025-26,Missouri State,C-USA,Casey Woods,2025-12-19,SMU,ACC,offensive coordinator/TE,fbs_coordinator,N,table,,https://en.wikipedia.org/wiki/2025_NCAA_Division_I_FBS_football_season
+2025-26,UAB,American,Alex Mortensen,2025-12-05,UAB,American,offensive coordinator (interim from Oct. 12),fbs_coordinator,Y,checked,,https://www.uab.edu/news/campus-community/alex-mortensen-named-uab-football-head-coach
+2025-26,Michigan State,Big Ten,Pat Fitzgerald,2025-12-01,,,not coaching (high school volunteer; fired by Northwestern in 2023),not_coaching,N,checked,,https://en.wikipedia.org/wiki/Pat_Fitzgerald
+2025-26,Kent State,MAC,Mark Carney,2025-10-30,Kent State,MAC,interim head coach (offensive coordinator before),fbs_interim_hc,Y,checked,,https://en.wikipedia.org/wiki/Mark_Carney_(American_football)

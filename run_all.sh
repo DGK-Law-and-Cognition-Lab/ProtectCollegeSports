@@ -6,11 +6,11 @@
 #
 #   ./run_all.sh                     everything, in order; logs go to logs/
 #   ./run_all.sh 2_money 3_calendar  only those pieces (any of: tests 0_base 1_roster
-#                                    2_money 3_calendar analytic thread-figures)
+#                                    2_money 3_calendar analytic real_hires thread-figures)
 #   JOBS=8 ./run_all.sh              workers for the parts that run in parallel (default 4)
 #
-# Each piece reads only its own results, so pieces can run in any order, with one exception:
-# analytic reads 3_calendar/results.json, so it runs after 3_calendar.
+# Each piece reads only its own results, so pieces can run in any order, with two exceptions:
+# analytic and real_hires read 3_calendar/results.json, so they run after 3_calendar.
 # Pieces run one at a time on purpose: running them all at once filled the
 # memory of a 24 GB laptop and stretched one run to 7 hours.
 # Needs python3 with numpy, scipy and matplotlib.
@@ -40,10 +40,12 @@ step() {
     fi
 }
 
-for piece in ${@:-tests 0_base 1_roster 2_money 3_calendar analytic thread-figures}; do
+for piece in ${@:-tests 0_base 1_roster 2_money 3_calendar analytic real_hires thread-figures}; do
     case $piece in
         tests)          step tests tests/test_model_rules.py ;;
         thread-figures) step thread_figures thread-figures/thread_figures.py ;;
+        real_hires)     step real_hires_compare real_hires/compare.py    # reads 3_calendar/results.json
+                        step real_hires_figures real_hires/figures.py ;;
         analytic)       step analytic_check analytic/check.py        # reads 3_calendar/results.json
                         step analytic_figures analytic/figures.py ;;
         0_base|1_roster|2_money|3_calendar)

@@ -266,6 +266,11 @@ ends: Jan 1 at the earliest, Jan 25 if Wake reaches the final, which would be af
 window closes. That is the case the model's top school faces in almost a quarter of its hires under
 the ban (23% start after the portal opens).
 
+All 144 FBS head-coach hires from 2021-22 to 2025-26 are checked against this piece's current-rules runs
+in `../real_hires/RESULTS.md`. Real SEC, Big Ten and Notre Dame schools hire faster than the model's rich
+and top schools, and from a wider pool. Sec. 110 would have barred 65% of their hires, against the 42% the
+model implies. Schools outside the power conferences come closer to the model's poor school.
+
 ## Limits
 
 - All sizes rest on made-up settings (listed in `calendar_model.py`, `CalParams`, and the earlier

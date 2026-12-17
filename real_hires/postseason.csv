@@ -1,0 +1,525 @@
+season,team,round,game,date
+2021,Middle Tennessee,bowl,Bahamas Bowl,2021-12-17
+2021,Toledo,bowl,Bahamas Bowl,2021-12-17
+2021,Coastal Carolina,bowl,Cure Bowl,2021-12-17
+2021,Northern Illinois,bowl,Cure Bowl,2021-12-17
+2021,Western Kentucky,bowl,Boca Raton Bowl,2021-12-18
+2021,Appalachian State,bowl,Boca Raton Bowl,2021-12-18
+2021,Fresno State,bowl,New Mexico Bowl,2021-12-18
+2021,UTEP,bowl,New Mexico Bowl,2021-12-18
+2021,UAB,bowl,Independence Bowl,2021-12-18
+2021,BYU,bowl,Independence Bowl,2021-12-18
+2021,Liberty,bowl,LendingTree Bowl,2021-12-18
+2021,Eastern Michigan,bowl,LendingTree Bowl,2021-12-18
+2021,Utah State,bowl,LA Bowl,2021-12-18
+2021,Oregon State,bowl,LA Bowl,2021-12-18
+2021,Louisiana,bowl,New Orleans Bowl,2021-12-18
+2021,Marshall,bowl,New Orleans Bowl,2021-12-18
+2021,Tulsa,bowl,Myrtle Beach Bowl,2021-12-20
+2021,Old Dominion,bowl,Myrtle Beach Bowl,2021-12-20
+2021,Wyoming,bowl,Famous Idaho Potato Bowl,2021-12-21
+2021,Kent State,bowl,Famous Idaho Potato Bowl,2021-12-21
+2021,San Diego State,bowl,Frisco Bowl,2021-12-21
+2021,UTSA,bowl,Frisco Bowl,2021-12-21
+2021,Army,bowl,Armed Forces Bowl,2021-12-22
+2021,Missouri,bowl,Armed Forces Bowl,2021-12-22
+2021,Miami (OH),bowl,Frisco Football Classic,2021-12-23
+2021,North Texas,bowl,Frisco Football Classic,2021-12-23
+2021,UCF,bowl,Gasparilla Bowl,2021-12-23
+2021,Florida,bowl,Gasparilla Bowl,2021-12-23
+2021,Georgia State,bowl,Camellia Bowl,2021-12-25
+2021,Ball State,bowl,Camellia Bowl,2021-12-25
+2021,Western Michigan,bowl,Quick Lane Bowl,2021-12-27
+2021,Nevada,bowl,Quick Lane Bowl,2021-12-27
+2021,Houston,bowl,Birmingham Bowl,2021-12-28
+2021,Auburn,bowl,Birmingham Bowl,2021-12-28
+2021,Air Force,bowl,First Responder Bowl,2021-12-28
+2021,Louisville,bowl,First Responder Bowl,2021-12-28
+2021,Texas Tech,bowl,Liberty Bowl,2021-12-28
+2021,Mississippi State,bowl,Liberty Bowl,2021-12-28
+2021,Minnesota,bowl,Guaranteed Rate Bowl,2021-12-28
+2021,West Virginia,bowl,Guaranteed Rate Bowl,2021-12-28
+2021,Maryland,bowl,Pinstripe Bowl,2021-12-29
+2021,Virginia Tech,bowl,Pinstripe Bowl,2021-12-29
+2021,Clemson,bowl,Cheez-It Bowl,2021-12-29
+2021,Iowa State,bowl,Cheez-It Bowl,2021-12-29
+2021,Oklahoma,bowl,Alamo Bowl,2021-12-29
+2021,Oregon,bowl,Alamo Bowl,2021-12-29
+2021,South Carolina,bowl,Duke's Mayo Bowl,2021-12-30
+2021,North Carolina,bowl,Duke's Mayo Bowl,2021-12-30
+2021,Purdue,bowl,Music City Bowl,2021-12-30
+2021,Tennessee,bowl,Music City Bowl,2021-12-30
+2021,Wisconsin,bowl,Las Vegas Bowl,2021-12-30
+2021,Arizona State,bowl,Las Vegas Bowl,2021-12-30
+2021,Michigan State,bowl,Peach Bowl,2021-12-30
+2021,Pittsburgh,bowl,Peach Bowl,2021-12-30
+2021,Wake Forest,bowl,Gator Bowl,2021-12-31
+2021,Rutgers,bowl,Gator Bowl,2021-12-31
+2021,Central Michigan,bowl,Sun Bowl,2021-12-31
+2021,Washington State,bowl,Sun Bowl,2021-12-31
+2021,Alabama,CFP semifinal,Cotton Bowl Classic,2021-12-31
+2021,Cincinnati,CFP semifinal,Cotton Bowl Classic,2021-12-31
+2021,Georgia,CFP semifinal,Orange Bowl,2021-12-31
+2021,Michigan,CFP semifinal,Orange Bowl,2021-12-31
+2021,Arkansas,bowl,Outback Bowl,2022-01-01
+2021,Penn State,bowl,Outback Bowl,2022-01-01
+2021,Kentucky,bowl,Citrus Bowl,2022-01-01
+2021,Iowa,bowl,Citrus Bowl,2022-01-01
+2021,Oklahoma State,bowl,Fiesta Bowl,2022-01-01
+2021,Notre Dame,bowl,Fiesta Bowl,2022-01-01
+2021,Ohio State,bowl,Rose Bowl,2022-01-01
+2021,Utah,bowl,Rose Bowl,2022-01-01
+2021,Baylor,bowl,Sugar Bowl,2022-01-01
+2021,Ole Miss,bowl,Sugar Bowl,2022-01-01
+2021,Kansas State,bowl,Texas Bowl,2022-01-04
+2021,LSU,bowl,Texas Bowl,2022-01-04
+2021,Georgia,CFP final,CFP National Championship,2022-01-10
+2021,Alabama,CFP final,CFP National Championship,2022-01-10
+2021,Georgia,conference championship,SEC Championship Game,2021-12-04
+2021,Alabama,conference championship,SEC Championship Game,2021-12-04
+2021,Michigan,conference championship,Big Ten Championship Game,2021-12-04
+2021,Iowa,conference championship,Big Ten Championship Game,2021-12-04
+2021,Baylor,conference championship,Big 12 Championship Game,2021-12-04
+2021,Oklahoma State,conference championship,Big 12 Championship Game,2021-12-04
+2021,Oregon,conference championship,Pac-12 Championship Game,2021-12-03
+2021,Utah,conference championship,Pac-12 Championship Game,2021-12-03
+2021,Pittsburgh,conference championship,ACC Championship Game,2021-12-04
+2021,Wake Forest,conference championship,ACC Championship Game,2021-12-04
+2021,Houston,conference championship,American Championship Game,2021-12-04
+2021,Cincinnati,conference championship,American Championship Game,2021-12-04
+2021,Kent State,conference championship,MAC Championship Game,2021-12-04
+2021,Northern Illinois,conference championship,MAC Championship Game,2021-12-04
+2021,Utah State,conference championship,Mountain West Championship Game,2021-12-04
+2021,San Diego State,conference championship,Mountain West Championship Game,2021-12-04
+2021,Appalachian State,conference championship,Sun Belt Championship Game,2021-12-04
+2021,Louisiana,conference championship,Sun Belt Championship Game,2021-12-04
+2021,Western Kentucky,conference championship,C-USA Championship Game,2021-12-03
+2021,UTSA,conference championship,C-USA Championship Game,2021-12-03
+2022,UAB,bowl,Bahamas Bowl,2022-12-16
+2022,Miami (OH),bowl,Bahamas Bowl,2022-12-16
+2022,Troy,bowl,Cure Bowl,2022-12-16
+2022,UTSA,bowl,Cure Bowl,2022-12-16
+2022,Louisville,bowl,Fenway Bowl,2022-12-17
+2022,Cincinnati,bowl,Fenway Bowl,2022-12-17
+2022,Oregon State,bowl,Las Vegas Bowl,2022-12-17
+2022,Florida,bowl,Las Vegas Bowl,2022-12-17
+2022,Fresno State,bowl,LA Bowl,2022-12-17
+2022,Washington State,bowl,LA Bowl,2022-12-17
+2022,Southern Miss,bowl,LendingTree Bowl,2022-12-17
+2022,Rice,bowl,LendingTree Bowl,2022-12-17
+2022,BYU,bowl,New Mexico Bowl,2022-12-17
+2022,SMU,bowl,New Mexico Bowl,2022-12-17
+2022,Boise State,bowl,Frisco Bowl,2022-12-17
+2022,North Texas,bowl,Frisco Bowl,2022-12-17
+2022,Marshall,bowl,Myrtle Beach Bowl,2022-12-19
+2022,UConn,bowl,Myrtle Beach Bowl,2022-12-19
+2022,Eastern Michigan,bowl,Famous Idaho Potato Bowl,2022-12-20
+2022,San Jose State,bowl,Famous Idaho Potato Bowl,2022-12-20
+2022,Toledo,bowl,Boca Raton Bowl,2022-12-20
+2022,Liberty,bowl,Boca Raton Bowl,2022-12-20
+2022,Western Kentucky,bowl,New Orleans Bowl,2022-12-21
+2022,South Alabama,bowl,New Orleans Bowl,2022-12-21
+2022,Air Force,bowl,Armed Forces Bowl,2022-12-22
+2022,Baylor,bowl,Armed Forces Bowl,2022-12-22
+2022,Houston,bowl,Independence Bowl,2022-12-23
+2022,Louisiana,bowl,Independence Bowl,2022-12-23
+2022,Wake Forest,bowl,Gasparilla Bowl,2022-12-23
+2022,Missouri,bowl,Gasparilla Bowl,2022-12-23
+2022,Middle Tennessee,bowl,Hawaii Bowl,2022-12-24
+2022,San Diego State,bowl,Hawaii Bowl,2022-12-24
+2022,New Mexico State,bowl,Quick Lane Bowl,2022-12-26
+2022,Bowling Green,bowl,Quick Lane Bowl,2022-12-26
+2022,Buffalo,bowl,Camellia Bowl,2022-12-27
+2022,Georgia Southern,bowl,Camellia Bowl,2022-12-27
+2022,Memphis,bowl,First Responder Bowl,2022-12-27
+2022,Utah State,bowl,First Responder Bowl,2022-12-27
+2022,East Carolina,bowl,Birmingham Bowl,2022-12-27
+2022,Coastal Carolina,bowl,Birmingham Bowl,2022-12-27
+2022,Wisconsin,bowl,Guaranteed Rate Bowl,2022-12-27
+2022,Oklahoma State,bowl,Guaranteed Rate Bowl,2022-12-27
+2022,Duke,bowl,Military Bowl,2022-12-28
+2022,UCF,bowl,Military Bowl,2022-12-28
+2022,Arkansas,bowl,Liberty Bowl,2022-12-28
+2022,Kansas,bowl,Liberty Bowl,2022-12-28
+2022,Oregon,bowl,Holiday Bowl,2022-12-28
+2022,North Carolina,bowl,Holiday Bowl,2022-12-28
+2022,Texas Tech,bowl,Texas Bowl,2022-12-28
+2022,Ole Miss,bowl,Texas Bowl,2022-12-28
+2022,Minnesota,bowl,Pinstripe Bowl,2022-12-29
+2022,Syracuse,bowl,Pinstripe Bowl,2022-12-29
+2022,Florida State,bowl,Cheez-It Bowl,2022-12-29
+2022,Oklahoma,bowl,Cheez-It Bowl,2022-12-29
+2022,Washington,bowl,Alamo Bowl,2022-12-29
+2022,Texas,bowl,Alamo Bowl,2022-12-29
+2022,Maryland,bowl,Duke's Mayo Bowl,2022-12-30
+2022,NC State,bowl,Duke's Mayo Bowl,2022-12-30
+2022,Pittsburgh,bowl,Sun Bowl,2022-12-30
+2022,UCLA,bowl,Sun Bowl,2022-12-30
+2022,Notre Dame,bowl,Gator Bowl,2022-12-30
+2022,South Carolina,bowl,Gator Bowl,2022-12-30
+2022,Ohio,bowl,Arizona Bowl,2022-12-30
+2022,Wyoming,bowl,Arizona Bowl,2022-12-30
+2022,Tennessee,bowl,Orange Bowl,2022-12-30
+2022,Clemson,bowl,Orange Bowl,2022-12-30
+2022,Iowa,bowl,Music City Bowl,2022-12-31
+2022,Kentucky,bowl,Music City Bowl,2022-12-31
+2022,Alabama,bowl,Sugar Bowl,2022-12-31
+2022,Kansas State,bowl,Sugar Bowl,2022-12-31
+2022,TCU,CFP semifinal,Fiesta Bowl,2022-12-31
+2022,Michigan,CFP semifinal,Fiesta Bowl,2022-12-31
+2022,Georgia,CFP semifinal,Peach Bowl,2022-12-31
+2022,Ohio State,CFP semifinal,Peach Bowl,2022-12-31
+2022,Tulane,bowl,Cotton Bowl Classic,2023-01-02
+2022,USC,bowl,Cotton Bowl Classic,2023-01-02
+2022,Penn State,bowl,Rose Bowl,2023-01-02
+2022,Utah,bowl,Rose Bowl,2023-01-02
+2022,Mississippi State,bowl,ReliaQuest Bowl,2023-01-02
+2022,Illinois,bowl,ReliaQuest Bowl,2023-01-02
+2022,LSU,bowl,Citrus Bowl,2023-01-02
+2022,Purdue,bowl,Citrus Bowl,2023-01-02
+2022,Georgia,CFP final,CFP National Championship,2023-01-09
+2022,TCU,CFP final,CFP National Championship,2023-01-09
+2022,North Texas,conference championship,C-USA Championship Game,2022-12-02
+2022,UTSA,conference championship,C-USA Championship Game,2022-12-02
+2022,Utah,conference championship,Pac-12 Championship Game,2022-12-02
+2022,USC,conference championship,Pac-12 Championship Game,2022-12-02
+2022,LSU,conference championship,SEC Championship Game,2022-12-03
+2022,Georgia,conference championship,SEC Championship Game,2022-12-03
+2022,Purdue,conference championship,Big Ten Championship Game,2022-12-03
+2022,Michigan,conference championship,Big Ten Championship Game,2022-12-03
+2022,Kansas State,conference championship,Big 12 Championship Game,2022-12-03
+2022,TCU,conference championship,Big 12 Championship Game,2022-12-03
+2022,Clemson,conference championship,ACC Championship Game,2022-12-03
+2022,North Carolina,conference championship,ACC Championship Game,2022-12-03
+2022,UCF,conference championship,American Championship Game,2022-12-03
+2022,Tulane,conference championship,American Championship Game,2022-12-03
+2022,Fresno State,conference championship,Mountain West Championship Game,2022-12-03
+2022,Boise State,conference championship,Mountain West Championship Game,2022-12-03
+2022,Toledo,conference championship,MAC Championship Game,2022-12-03
+2022,Ohio,conference championship,MAC Championship Game,2022-12-03
+2022,Coastal Carolina,conference championship,Sun Belt Championship Game,2022-12-03
+2022,Troy,conference championship,Sun Belt Championship Game,2022-12-03
+2023,Michigan,CFP semifinal,Rose Bowl,2024-01-01
+2023,Alabama,CFP semifinal,Rose Bowl,2024-01-01
+2023,Washington,CFP semifinal,Sugar Bowl,2024-01-01
+2023,Texas,CFP semifinal,Sugar Bowl,2024-01-01
+2023,Michigan,CFP final,CFP National Championship,2024-01-08
+2023,Washington,CFP final,CFP National Championship,2024-01-08
+2023,Missouri,bowl,Cotton Bowl Classic,2023-12-29
+2023,Ohio State,bowl,Cotton Bowl Classic,2023-12-29
+2023,Ole Miss,bowl,Peach Bowl,2023-12-30
+2023,Penn State,bowl,Peach Bowl,2023-12-30
+2023,Georgia,bowl,Orange Bowl,2023-12-30
+2023,Florida State,bowl,Orange Bowl,2023-12-30
+2023,Oregon,bowl,Fiesta Bowl,2024-01-01
+2023,Liberty,bowl,Fiesta Bowl,2024-01-01
+2023,Ohio,bowl,Myrtle Beach Bowl,2023-12-16
+2023,Georgia Southern,bowl,Myrtle Beach Bowl,2023-12-16
+2023,Jacksonville State,bowl,New Orleans Bowl,2023-12-16
+2023,Louisiana,bowl,New Orleans Bowl,2023-12-16
+2023,Appalachian State,bowl,Cure Bowl,2023-12-16
+2023,Miami (OH),bowl,Cure Bowl,2023-12-16
+2023,Fresno State,bowl,New Mexico Bowl,2023-12-16
+2023,New Mexico State,bowl,New Mexico Bowl,2023-12-16
+2023,UCLA,bowl,LA Bowl,2023-12-16
+2023,Boise State,bowl,LA Bowl,2023-12-16
+2023,Texas Tech,bowl,Independence Bowl,2023-12-16
+2023,California,bowl,Independence Bowl,2023-12-16
+2023,Western Kentucky,bowl,Famous Toastery Bowl,2023-12-18
+2023,Old Dominion,bowl,Famous Toastery Bowl,2023-12-18
+2023,UTSA,bowl,Frisco Bowl,2023-12-19
+2023,Marshall,bowl,Frisco Bowl,2023-12-19
+2023,South Florida,bowl,Boca Raton Bowl,2023-12-21
+2023,Syracuse,bowl,Boca Raton Bowl,2023-12-21
+2023,Georgia Tech,bowl,Gasparilla Bowl,2023-12-22
+2023,UCF,bowl,Gasparilla Bowl,2023-12-22
+2023,Duke,bowl,Birmingham Bowl,2023-12-23
+2023,Troy,bowl,Birmingham Bowl,2023-12-23
+2023,Northern Illinois,bowl,Camellia Bowl,2023-12-23
+2023,Arkansas State,bowl,Camellia Bowl,2023-12-23
+2023,Air Force,bowl,Armed Forces Bowl,2023-12-23
+2023,James Madison,bowl,Armed Forces Bowl,2023-12-23
+2023,Georgia State,bowl,Famous Idaho Potato Bowl,2023-12-23
+2023,Utah State,bowl,Famous Idaho Potato Bowl,2023-12-23
+2023,South Alabama,bowl,68 Ventures Bowl,2023-12-23
+2023,Eastern Michigan,bowl,68 Ventures Bowl,2023-12-23
+2023,Northwestern,bowl,Las Vegas Bowl,2023-12-23
+2023,Utah,bowl,Las Vegas Bowl,2023-12-23
+2023,Coastal Carolina,bowl,Hawaii Bowl,2023-12-23
+2023,San Jose State,bowl,Hawaii Bowl,2023-12-23
+2023,Minnesota,bowl,Quick Lane Bowl,2023-12-26
+2023,Bowling Green,bowl,Quick Lane Bowl,2023-12-26
+2023,Texas State,bowl,First Responder Bowl,2023-12-26
+2023,Rice,bowl,First Responder Bowl,2023-12-26
+2023,Kansas,bowl,Guaranteed Rate Bowl,2023-12-26
+2023,UNLV,bowl,Guaranteed Rate Bowl,2023-12-26
+2023,Virginia Tech,bowl,Military Bowl,2023-12-27
+2023,Tulane,bowl,Military Bowl,2023-12-27
+2023,West Virginia,bowl,Duke's Mayo Bowl,2023-12-27
+2023,North Carolina,bowl,Duke's Mayo Bowl,2023-12-27
+2023,USC,bowl,Holiday Bowl,2023-12-27
+2023,Louisville,bowl,Holiday Bowl,2023-12-27
+2023,Oklahoma State,bowl,Texas Bowl,2023-12-27
+2023,Texas A&M,bowl,Texas Bowl,2023-12-27
+2023,Boston College,bowl,Fenway Bowl,2023-12-28
+2023,SMU,bowl,Fenway Bowl,2023-12-28
+2023,Rutgers,bowl,Pinstripe Bowl,2023-12-28
+2023,Miami (FL),bowl,Pinstripe Bowl,2023-12-28
+2023,Kansas State,bowl,Pop-Tarts Bowl,2023-12-28
+2023,NC State,bowl,Pop-Tarts Bowl,2023-12-28
+2023,Arizona,bowl,Alamo Bowl,2023-12-28
+2023,Oklahoma,bowl,Alamo Bowl,2023-12-28
+2023,Clemson,bowl,Gator Bowl,2023-12-29
+2023,Kentucky,bowl,Gator Bowl,2023-12-29
+2023,Notre Dame,bowl,Sun Bowl,2023-12-29
+2023,Oregon State,bowl,Sun Bowl,2023-12-29
+2023,Memphis,bowl,Liberty Bowl,2023-12-29
+2023,Iowa State,bowl,Liberty Bowl,2023-12-29
+2023,Maryland,bowl,Music City Bowl,2023-12-30
+2023,Auburn,bowl,Music City Bowl,2023-12-30
+2023,Wyoming,bowl,Arizona Bowl,2023-12-30
+2023,Toledo,bowl,Arizona Bowl,2023-12-30
+2023,LSU,bowl,ReliaQuest Bowl,2024-01-01
+2023,Wisconsin,bowl,ReliaQuest Bowl,2024-01-01
+2023,Tennessee,bowl,Citrus Bowl,2024-01-01
+2023,Iowa,bowl,Citrus Bowl,2024-01-01
+2023,Alabama,conference championship,SEC Championship Game,2023-12-02
+2023,Georgia,conference championship,SEC Championship Game,2023-12-02
+2023,Michigan,conference championship,Big Ten Championship Game,2023-12-02
+2023,Iowa,conference championship,Big Ten Championship Game,2023-12-02
+2023,Oregon,conference championship,Pac-12 Championship Game,2023-12-01
+2023,Washington,conference championship,Pac-12 Championship Game,2023-12-01
+2023,Oklahoma State,conference championship,Big 12 Championship Game,2023-12-02
+2023,Texas,conference championship,Big 12 Championship Game,2023-12-02
+2023,Louisville,conference championship,ACC Championship Game,2023-12-02
+2023,Florida State,conference championship,ACC Championship Game,2023-12-02
+2023,SMU,conference championship,American Championship Game,2023-12-02
+2023,Tulane,conference championship,American Championship Game,2023-12-02
+2023,Miami (OH),conference championship,MAC Championship Game,2023-12-02
+2023,Toledo,conference championship,MAC Championship Game,2023-12-02
+2023,Boise State,conference championship,Mountain West Championship Game,2023-12-02
+2023,UNLV,conference championship,Mountain West Championship Game,2023-12-02
+2023,Appalachian State,conference championship,Sun Belt Championship Game,2023-12-02
+2023,Troy,conference championship,Sun Belt Championship Game,2023-12-02
+2023,New Mexico State,conference championship,C-USA Championship Game,2023-12-01
+2023,Liberty,conference championship,C-USA Championship Game,2023-12-01
+2024,Notre Dame,CFP first round,CFP first round,2024-12-20
+2024,Indiana,CFP first round,CFP first round,2024-12-20
+2024,Penn State,CFP first round,CFP first round,2024-12-21
+2024,SMU,CFP first round,CFP first round,2024-12-21
+2024,Texas,CFP first round,CFP first round,2024-12-21
+2024,Clemson,CFP first round,CFP first round,2024-12-21
+2024,Ohio State,CFP first round,CFP first round,2024-12-21
+2024,Tennessee,CFP first round,CFP first round,2024-12-21
+2024,Penn State,CFP quarterfinal,Fiesta Bowl,2024-12-31
+2024,Boise State,CFP quarterfinal,Fiesta Bowl,2024-12-31
+2024,Texas,CFP quarterfinal,Peach Bowl,2025-01-01
+2024,Arizona State,CFP quarterfinal,Peach Bowl,2025-01-01
+2024,Ohio State,CFP quarterfinal,Rose Bowl,2025-01-01
+2024,Oregon,CFP quarterfinal,Rose Bowl,2025-01-01
+2024,Notre Dame,CFP quarterfinal,Sugar Bowl,2025-01-02
+2024,Georgia,CFP quarterfinal,Sugar Bowl,2025-01-02
+2024,Notre Dame,CFP semifinal,Orange Bowl,2025-01-09
+2024,Penn State,CFP semifinal,Orange Bowl,2025-01-09
+2024,Ohio State,CFP semifinal,Cotton Bowl Classic,2025-01-10
+2024,Texas,CFP semifinal,Cotton Bowl Classic,2025-01-10
+2024,Ohio State,CFP final,CFP National Championship,2025-01-20
+2024,Notre Dame,CFP final,CFP National Championship,2025-01-20
+2024,Georgia,conference championship,SEC Championship Game,2024-12-07
+2024,Texas,conference championship,SEC Championship Game,2024-12-07
+2024,Oregon,conference championship,Big Ten Championship Game,2024-12-07
+2024,Penn State,conference championship,Big Ten Championship Game,2024-12-07
+2024,Arizona State,conference championship,Big 12 Championship Game,2024-12-07
+2024,Iowa State,conference championship,Big 12 Championship Game,2024-12-07
+2024,Clemson,conference championship,ACC Championship Game,2024-12-07
+2024,SMU,conference championship,ACC Championship Game,2024-12-07
+2024,Boise State,conference championship,Mountain West Championship Game,2024-12-06
+2024,UNLV,conference championship,Mountain West Championship Game,2024-12-06
+2024,Army,conference championship,American Championship Game,2024-12-06
+2024,Tulane,conference championship,American Championship Game,2024-12-06
+2024,Ohio,conference championship,MAC Championship Game,2024-12-07
+2024,Miami (OH),conference championship,MAC Championship Game,2024-12-07
+2024,Marshall,conference championship,Sun Belt Championship Game,2024-12-07
+2024,Louisiana,conference championship,Sun Belt Championship Game,2024-12-07
+2024,Western Kentucky,conference championship,C-USA Championship Game,2024-12-07
+2024,Jacksonville State,conference championship,C-USA Championship Game,2024-12-07
+2024,South Alabama,bowl,Salute to Veterans Bowl,2024-12-14
+2024,Western Michigan,bowl,Salute to Veterans Bowl,2024-12-14
+2024,Memphis,bowl,Frisco Bowl,2024-12-17
+2024,West Virginia,bowl,Frisco Bowl,2024-12-17
+2024,James Madison,bowl,Boca Raton Bowl,2024-12-18
+2024,Western Kentucky,bowl,Boca Raton Bowl,2024-12-18
+2024,UNLV,bowl,LA Bowl,2024-12-18
+2024,California,bowl,LA Bowl,2024-12-18
+2024,Sam Houston,bowl,New Orleans Bowl,2024-12-19
+2024,Georgia Southern,bowl,New Orleans Bowl,2024-12-19
+2024,Ohio,bowl,Cure Bowl,2024-12-20
+2024,Jacksonville State,bowl,Cure Bowl,2024-12-20
+2024,Florida,bowl,Gasparilla Bowl,2024-12-20
+2024,Tulane,bowl,Gasparilla Bowl,2024-12-20
+2024,UTSA,bowl,Myrtle Beach Bowl,2024-12-23
+2024,Coastal Carolina,bowl,Myrtle Beach Bowl,2024-12-23
+2024,Northern Illinois,bowl,Famous Idaho Potato Bowl,2024-12-23
+2024,Fresno State,bowl,Famous Idaho Potato Bowl,2024-12-23
+2024,South Florida,bowl,Hawaii Bowl,2024-12-24
+2024,San Jose State,bowl,Hawaii Bowl,2024-12-24
+2024,Toledo,bowl,GameAbove Sports Bowl,2024-12-26
+2024,Pittsburgh,bowl,GameAbove Sports Bowl,2024-12-26
+2024,Kansas State,bowl,Rate Bowl,2024-12-26
+2024,Rutgers,bowl,Rate Bowl,2024-12-26
+2024,Arkansas State,bowl,68 Ventures Bowl,2024-12-26
+2024,Bowling Green,bowl,68 Ventures Bowl,2024-12-26
+2024,Navy,bowl,Armed Forces Bowl,2024-12-27
+2024,Oklahoma,bowl,Armed Forces Bowl,2024-12-27
+2024,Vanderbilt,bowl,Birmingham Bowl,2024-12-27
+2024,Georgia Tech,bowl,Birmingham Bowl,2024-12-27
+2024,Arkansas,bowl,Liberty Bowl,2024-12-27
+2024,Texas Tech,bowl,Liberty Bowl,2024-12-27
+2024,Syracuse,bowl,Holiday Bowl,2024-12-27
+2024,Washington State,bowl,Holiday Bowl,2024-12-27
+2024,USC,bowl,Las Vegas Bowl,2024-12-27
+2024,Texas A&M,bowl,Las Vegas Bowl,2024-12-27
+2024,UConn,bowl,Fenway Bowl,2024-12-28
+2024,North Carolina,bowl,Fenway Bowl,2024-12-28
+2024,Nebraska,bowl,Pinstripe Bowl,2024-12-28
+2024,Boston College,bowl,Pinstripe Bowl,2024-12-28
+2024,TCU,bowl,New Mexico Bowl,2024-12-28
+2024,Louisiana,bowl,New Mexico Bowl,2024-12-28
+2024,Iowa State,bowl,Pop-Tarts Bowl,2024-12-28
+2024,Miami (FL),bowl,Pop-Tarts Bowl,2024-12-28
+2024,Miami (OH),bowl,Arizona Bowl,2024-12-28
+2024,Colorado State,bowl,Arizona Bowl,2024-12-28
+2024,East Carolina,bowl,Military Bowl,2024-12-28
+2024,NC State,bowl,Military Bowl,2024-12-28
+2024,BYU,bowl,Alamo Bowl,2024-12-28
+2024,Colorado,bowl,Alamo Bowl,2024-12-28
+2024,Army,bowl,Independence Bowl,2024-12-28
+2024,Louisiana Tech,bowl,Independence Bowl,2024-12-28
+2024,Missouri,bowl,Music City Bowl,2024-12-30
+2024,Iowa,bowl,Music City Bowl,2024-12-30
+2024,Michigan,bowl,ReliaQuest Bowl,2024-12-31
+2024,Alabama,bowl,ReliaQuest Bowl,2024-12-31
+2024,Louisville,bowl,Sun Bowl,2024-12-31
+2024,Washington,bowl,Sun Bowl,2024-12-31
+2024,Illinois,bowl,Citrus Bowl,2024-12-31
+2024,South Carolina,bowl,Citrus Bowl,2024-12-31
+2024,LSU,bowl,Texas Bowl,2024-12-31
+2024,Baylor,bowl,Texas Bowl,2024-12-31
+2024,Ole Miss,bowl,Gator Bowl,2025-01-02
+2024,Duke,bowl,Gator Bowl,2025-01-02
+2024,Texas State,bowl,First Responder Bowl,2025-01-03
+2024,North Texas,bowl,First Responder Bowl,2025-01-03
+2024,Minnesota,bowl,Duke's Mayo Bowl,2025-01-03
+2024,Virginia Tech,bowl,Duke's Mayo Bowl,2025-01-03
+2024,Buffalo,bowl,Bahamas Bowl,2025-01-04
+2024,Liberty,bowl,Bahamas Bowl,2025-01-04
+2025,Alabama,CFP first round,CFP first round,2025-12-19
+2025,Oklahoma,CFP first round,CFP first round,2025-12-19
+2025,Miami (FL),CFP first round,CFP first round,2025-12-20
+2025,Texas A&M,CFP first round,CFP first round,2025-12-20
+2025,Ole Miss,CFP first round,CFP first round,2025-12-20
+2025,Tulane,CFP first round,CFP first round,2025-12-20
+2025,Oregon,CFP first round,CFP first round,2025-12-20
+2025,James Madison,CFP first round,CFP first round,2025-12-20
+2025,Miami (FL),CFP quarterfinal,Cotton Bowl Classic,2025-12-31
+2025,Ohio State,CFP quarterfinal,Cotton Bowl Classic,2025-12-31
+2025,Oregon,CFP quarterfinal,Orange Bowl,2026-01-01
+2025,Texas Tech,CFP quarterfinal,Orange Bowl,2026-01-01
+2025,Indiana,CFP quarterfinal,Rose Bowl,2026-01-01
+2025,Alabama,CFP quarterfinal,Rose Bowl,2026-01-01
+2025,Ole Miss,CFP quarterfinal,Sugar Bowl,2026-01-01
+2025,Georgia,CFP quarterfinal,Sugar Bowl,2026-01-01
+2025,Miami (FL),CFP semifinal,Fiesta Bowl,2026-01-08
+2025,Ole Miss,CFP semifinal,Fiesta Bowl,2026-01-08
+2025,Indiana,CFP semifinal,Peach Bowl,2026-01-09
+2025,Oregon,CFP semifinal,Peach Bowl,2026-01-09
+2025,Indiana,CFP final,CFP National Championship,2026-01-19
+2025,Miami (FL),CFP final,CFP National Championship,2026-01-19
+2025,Washington,bowl,LA Bowl,2025-12-13
+2025,Boise State,bowl,LA Bowl,2025-12-13
+2025,Jacksonville State,bowl,Salute to Veterans Bowl,2025-12-16
+2025,Troy,bowl,Salute to Veterans Bowl,2025-12-16
+2025,Old Dominion,bowl,Cure Bowl,2025-12-17
+2025,South Florida,bowl,Cure Bowl,2025-12-17
+2025,Delaware,bowl,68 Ventures Bowl,2025-12-17
+2025,Louisiana,bowl,68 Ventures Bowl,2025-12-17
+2025,Arkansas State,bowl,Xbox Bowl,2025-12-18
+2025,Missouri State,bowl,Xbox Bowl,2025-12-18
+2025,Western Michigan,bowl,Myrtle Beach Bowl,2025-12-19
+2025,Kennesaw State,bowl,Myrtle Beach Bowl,2025-12-19
+2025,NC State,bowl,Gasparilla Bowl,2025-12-19
+2025,Memphis,bowl,Gasparilla Bowl,2025-12-19
+2025,Washington State,bowl,Famous Idaho Potato Bowl,2025-12-22
+2025,Utah State,bowl,Famous Idaho Potato Bowl,2025-12-22
+2025,Louisville,bowl,Boca Raton Bowl,2025-12-23
+2025,Toledo,bowl,Boca Raton Bowl,2025-12-23
+2025,Western Kentucky,bowl,New Orleans Bowl,2025-12-23
+2025,Southern Miss,bowl,New Orleans Bowl,2025-12-23
+2025,Ohio,bowl,Frisco Bowl,2025-12-23
+2025,UNLV,bowl,Frisco Bowl,2025-12-23
+2025,Hawaii,bowl,Hawaii Bowl,2025-12-24
+2025,California,bowl,Hawaii Bowl,2025-12-24
+2025,Northwestern,bowl,GameAbove Sports Bowl,2025-12-26
+2025,Central Michigan,bowl,GameAbove Sports Bowl,2025-12-26
+2025,Minnesota,bowl,Rate Bowl,2025-12-26
+2025,New Mexico,bowl,Rate Bowl,2025-12-26
+2025,UTSA,bowl,First Responder Bowl,2025-12-26
+2025,FIU,bowl,First Responder Bowl,2025-12-26
+2025,East Carolina,bowl,Military Bowl,2025-12-27
+2025,Pittsburgh,bowl,Military Bowl,2025-12-27
+2025,Penn State,bowl,Pinstripe Bowl,2025-12-27
+2025,Clemson,bowl,Pinstripe Bowl,2025-12-27
+2025,Army,bowl,Fenway Bowl,2025-12-27
+2025,UConn,bowl,Fenway Bowl,2025-12-27
+2025,BYU,bowl,Pop-Tarts Bowl,2025-12-27
+2025,Georgia Tech,bowl,Pop-Tarts Bowl,2025-12-27
+2025,Fresno State,bowl,Arizona Bowl,2025-12-27
+2025,Miami (OH),bowl,Arizona Bowl,2025-12-27
+2025,North Texas,bowl,New Mexico Bowl,2025-12-27
+2025,San Diego State,bowl,New Mexico Bowl,2025-12-27
+2025,Virginia,bowl,Gator Bowl,2025-12-27
+2025,Missouri,bowl,Gator Bowl,2025-12-27
+2025,Houston,bowl,Texas Bowl,2025-12-27
+2025,LSU,bowl,Texas Bowl,2025-12-27
+2025,Georgia Southern,bowl,Birmingham Bowl,2025-12-29
+2025,Appalachian State,bowl,Birmingham Bowl,2025-12-29
+2025,Louisiana Tech,bowl,Independence Bowl,2025-12-30
+2025,Coastal Carolina,bowl,Independence Bowl,2025-12-30
+2025,Illinois,bowl,Music City Bowl,2025-12-30
+2025,Tennessee,bowl,Music City Bowl,2025-12-30
+2025,TCU,bowl,Alamo Bowl,2025-12-30
+2025,USC,bowl,Alamo Bowl,2025-12-30
+2025,Iowa,bowl,ReliaQuest Bowl,2025-12-31
+2025,Vanderbilt,bowl,ReliaQuest Bowl,2025-12-31
+2025,Duke,bowl,Sun Bowl,2025-12-31
+2025,Arizona State,bowl,Sun Bowl,2025-12-31
+2025,Texas,bowl,Citrus Bowl,2025-12-31
+2025,Michigan,bowl,Citrus Bowl,2025-12-31
+2025,Utah,bowl,Las Vegas Bowl,2025-12-31
+2025,Nebraska,bowl,Las Vegas Bowl,2025-12-31
+2025,Texas State,bowl,Armed Forces Bowl,2026-01-02
+2025,Rice,bowl,Armed Forces Bowl,2026-01-02
+2025,Navy,bowl,Liberty Bowl,2026-01-02
+2025,Cincinnati,bowl,Liberty Bowl,2026-01-02
+2025,Wake Forest,bowl,Duke's Mayo Bowl,2026-01-02
+2025,Mississippi State,bowl,Duke's Mayo Bowl,2026-01-02
+2025,SMU,bowl,Holiday Bowl,2026-01-02
+2025,Arizona,bowl,Holiday Bowl,2026-01-02
+2025,Indiana,conference championship,Big Ten Championship Game,2025-12-06
+2025,Ohio State,conference championship,Big Ten Championship Game,2025-12-06
+2025,Georgia,conference championship,SEC Championship Game,2025-12-06
+2025,Alabama,conference championship,SEC Championship Game,2025-12-06
+2025,Texas Tech,conference championship,Big 12 Championship Game,2025-12-06
+2025,BYU,conference championship,Big 12 Championship Game,2025-12-06
+2025,Duke,conference championship,ACC Championship Game,2025-12-06
+2025,Virginia,conference championship,ACC Championship Game,2025-12-06
+2025,Tulane,conference championship,American Championship Game,2025-12-05
+2025,North Texas,conference championship,American Championship Game,2025-12-05
+2025,Boise State,conference championship,Mountain West Championship Game,2025-12-05
+2025,UNLV,conference championship,Mountain West Championship Game,2025-12-05
+2025,James Madison,conference championship,Sun Belt Championship Game,2025-12-05
+2025,Troy,conference championship,Sun Belt Championship Game,2025-12-05
+2025,Western Michigan,conference championship,MAC Championship Game,2025-12-06
+2025,Miami (OH),conference championship,MAC Championship Game,2025-12-06
+2025,Kennesaw State,conference championship,C-USA Championship Game,2025-12-05
+2025,Jacksonville State,conference championship,C-USA Championship Game,2025-12-05

@@ -65,6 +65,13 @@ poor school still hires on Dec 1 in 73% of seasons, mostly a coach from a bowl t
 wait: they hire on Dec 1 in 26% of seasons and take a playoff coach in about 75%. Their offers are $2.9M
 (poor), $5.2M (middle), $12.45M (rich) and $13M (top, the model's salary ceiling).
 
+**Real schools do not wait like that.** In the five hiring seasons from 2021-22 to 2025-26, SEC, Big Ten
+and Notre Dame hires came by Dec 1 65% of the time, mostly from teams that still had a bowl or playoff
+game; only 3 of 8 came from playoff teams in the 12-team years. Schools outside the power conferences
+behave much as the model's poor school does. So Sec. 110 would have reached real rich schools more often
+than the model says (65% of their hires, against 42%) and other schools less often (40%, against 78%).
+The likely reason is rivals, which the model does not have (`real_hires/`).
+
 ### Senate version
 
 The Act works through three channels.
@@ -165,7 +172,9 @@ Bill text: [Senate-passed](https://www.govinfo.gov/content/pkg/BILLS-119s4668es/
   gains may shrink. That needs several schools competing (piece 4, not built).
 - **The athlete question.** Who gets the fund's money, and where players go through the portal, are left
   for later. The model counts players only through what the hire gains or loses.
-- **Coordinators.** Sec. 110 covers them; the model has head coaches only.
+- **Coordinators and other candidates.** Sec. 110 covers coordinators; the model has sitting FBS head
+  coaches only. Of real hires from 2021-22 to 2025-26, 28% were sitting FBS head coaches and 37% coordinators; the rest
+  were position coaches, FCS and NFL coaches, and people out of coaching (`real_hires/`).
 - **Firing.** The House buyout limit also caps what a school owes a fired coach; the model has no firing.
 
 ## What kind of model this is
@@ -191,6 +200,7 @@ The ban's cost does have one, given whom and when the school hires: see `analyti
 | 2. Money | `2_money/` | Budgets, salaries, buyouts, counteroffers, one budget for coach and players; the Act's money rules (Sec. 114) | Whom can a school afford, and what do the money rules change? |
 | 3. Calendar | `3_calendar/` | The real 2026-27 dates, day by day; the coaching ban; other calendars; both versions of the Act | **The main question** |
 | Analytic check | `analytic/` | The ban's cost as a formula, checked against piece 3 | Why the ban costs what it does |
+| Real-hire check | `real_hires/` | The 144 FBS head-coach hires of 2021-22 to 2025-26, set against piece 3 under current rules | Do the model's schools hire like real ones? How often would Sec. 110 have reached a real hire? |
 | 4. Many schools | not built | Several schools competing for the same coaches and players | What happens when rivals respond? |
 
 Each piece's model imports the one before it and changes nothing in it:
@@ -226,6 +236,8 @@ calendar sections, and splits each result into talent, roster and money (figure 
 Other folders:
 
 - `analytic/`: `ANALYTIC.md` (the formula), `check.py` → `check.json`, `figures.py` → A1.
+- `real_hires/`: the hires, postseason games and calendars as CSV files with sources; `compare.py` →
+  `compare.json` and `hire_days.csv`; `figures.py` → R1-R2; `RESULTS.md`.
 - `tests/`: checks that the models keep their own rules (see below).
 - `thread-figures/`: figures for a planned X thread, drawn from `0_base/` results.
 - `logs/` and `archive/` stay on the authors' machine and are not in this repository: the logs hold local
@@ -245,7 +257,8 @@ took about an hour on a 12-core Mac with `JOBS=6` and little else running; the c
 half of it.
 
 To run part of it, name the pieces: `./run_all.sh 3_calendar analytic`, or `./run_all.sh tests`. Pieces
-read only their own results, so any order works, except that `analytic` reads `3_calendar/results.json`.
+read only their own results, so any order works, except that `analytic` and `real_hires` read
+`3_calendar/results.json`.
 To redraw one piece's figures without rerunning it: `python3 3_calendar/figures.py`.
 
 Needs Python 3 with numpy, scipy and matplotlib.
@@ -319,6 +332,8 @@ piece's `RESULTS.md`; sweep counts are out of the settings tried.
 | Money: once money decides whom a school keeps, that discount is about zero | `2_money` M2 | `2_money` `gap` | money F1 dropped: 13 of 33 |
 | Waiting pays more the richer the school | `2_money` M4 | `2_money` `timing` | money F2: 33 of 33 |
 | Rich schools hire playoff coaches far more often | `2_money` M4 | `2_money` `timing` | money F3: 33 of 33 |
+| Real rich schools hire faster than the model's, from teams still playing, and from a wider pool | `real_hires` R1 | `real_hires/compare.json` `real[period][tier]`, `model[school]` | not a sweep: 144 real hires, 2021-22 to 2025-26 |
+| Sec. 110 would have barred 48% of real hires for a median 24 days: 65% at SEC, Big Ten and Notre Dame, 40% elsewhere, the reverse of the model's order | `real_hires` R1, R2 | `real_hires/compare.json` `real[period][tier]["barred_narrow"]`, `model[school]["still_playing"]` | not a sweep |
 
 ## Settings that shape the answers
 
@@ -351,5 +366,5 @@ what-if, not in the Act), and the House version's **buyout limit** (`money_model
 ## License
 
 The code (every `.py` and `.sh` file) is under the MIT License: see [`LICENSE`](LICENSE). The write-ups,
-figures and result files (every `.md`, `.png` and `.json` file) are under Creative Commons Attribution 4.0
-(CC BY 4.0): see [`LICENSE-CC-BY.md`](LICENSE-CC-BY.md). Both let anyone reuse the work if they credit it.
+figures, result files and data files (every `.md`, `.png`, `.json` and `.csv` file) are under Creative
+Commons Attribution 4.0 (CC BY 4.0): see [`LICENSE-CC-BY.md`](LICENSE-CC-BY.md). Both let anyone reuse the work if they credit it.

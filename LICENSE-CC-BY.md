@@ -2,8 +2,8 @@
 
 Copyright (c) 2026 David G. Kamper
 
-The write-ups, figures and result files in this repository (every `.md`, `.png` and `.json` file) are
-licensed under the Creative Commons Attribution 4.0 International License. The code (every `.py` and
+The write-ups, figures, result files and data files in this repository (every `.md`, `.png`, `.json` and
+`.csv` file) are licensed under the Creative Commons Attribution 4.0 International License. The code (every `.py` and
 `.sh` file) is under the MIT License in `LICENSE`.
 
 Anyone may share and adapt these files for any purpose, including commercial use, if they give credit,
