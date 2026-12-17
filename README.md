@@ -374,3 +374,9 @@ what-if, not in the Act), and the House version's **buyout limit** (`money_model
 Earlier versions are zipped in `archive/` (not in this repository): v2 after the Sec. 114 fix (Dec 14),
 v3 after the outside review (Dec 14), and v4 before the salary ceiling (Dec 15). From here on the
 repository's history keeps them.
+
+## License
+
+The code (every `.py` and `.sh` file) is under the MIT License: see [`LICENSE`](LICENSE). The write-ups,
+figures and result files (every `.md`, `.png` and `.json` file) are under Creative Commons Attribution 4.0
+(CC BY 4.0): see [`LICENSE-CC-BY.md`](LICENSE-CC-BY.md). Both let anyone reuse the work if they credit it.
