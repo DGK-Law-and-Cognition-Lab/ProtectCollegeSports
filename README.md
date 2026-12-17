@@ -348,33 +348,6 @@ cap** on direct pay to players (current rules, and Sec. 114(a)), the **donation 
 what-if, not in the Act), and the House version's **buyout limit** (`money_model.house_buyouts`, run in
 `3_calendar/versions.py`).
 
-## Corrections and changes
-
-| Date | What was wrong or missing | What changed |
-|---|---|---|
-| Dec 14 | The Act's limit on coach pay was applied to donations, which Sec. 114(e)(1) exempts | The Act sets no limit on donations; a donation cap is kept as a what-if, not in the Act |
-| Dec 14 | The calendar model let the school see future playoff results | Rule 4 |
-| Dec 14 | Money values started from a different point under each set of rules | One starting point |
-| Dec 14 | The availability discount mixed in lower records | Rule 2 |
-| Dec 14 | "Faster-funding schools keep more coaches" compared different coaches | Tested on the same coaches with the same history |
-| Dec 14 | The waiting rule looked only at today's best hire | Rule 3 |
-| Dec 14 | A day with nobody to hire could count as a hire | Rule 3 |
-| Dec 15 | A named coach who could not work yet still helped half as much as a working one | `named_helps` = 0 (Sec. 110(a)) |
-| Dec 15 | Each school's offer was chosen for a Dec 1 hire, then reused for the waiting plan, and the calendar piece reused the money piece's offers | Rule 5: offers re-picked under every set of rules, for the whole search |
-| Dec 15 | Files were spread across a top folder and three subfolders with different names | The layout above; every script says what it reads and writes; no script imports another |
-| Dec 15 | The ban's cost had no closed-form explanation | `analytic/` |
-| Dec 15 | The top school's best offer was about $24M a year, nearly twice any real salary | A $13M salary ceiling on offers (`offer_cap`) |
-| Dec 17 | Whether the money results depend on the $13M ceiling was untested | `2_money/ceiling.py`, figure M9 |
-| Dec 17 | "Cap" meant three things in the write-ups, and "Act as written" left out Secs. 206 and 117 without saying so | Salary ceiling, revenue-sharing cap and donation cap named apart; the Act broken down by part, Senate and House |
-| Dec 17 | The whole Act and the House version had not been run | `3_calendar/versions.py`, figure C7; the House buyout limit is `money_model.house_buyouts` |
-| Dec 17 | Whether the House's 2028 delay covers the retention fund was unsettled | Checked in the House-passed text: it delays the ban the fund is an exception to, so no fund before 2028 |
-| Dec 17 | Secs. 206 and 117 were described as moving the season and the portal | Both read in the Senate text: conditions on antitrust protection, not orders |
-| Dec 17 | The question had grown past the ban, and the fund's player money was mixed into the coaching results | The question restated around coaches and the three sets of rules; every result split into talent, roster and money; the House version also run on today's calendar |
-
-Earlier versions are zipped in `archive/` (not in this repository): v2 after the Sec. 114 fix (Dec 14),
-v3 after the outside review (Dec 14), and v4 before the salary ceiling (Dec 15). From here on the
-repository's history keeps them.
-
 ## License
 
 The code (every `.py` and `.sh` file) is under the MIT License: see [`LICENSE`](LICENSE). The write-ups,
