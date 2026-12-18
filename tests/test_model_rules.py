@@ -13,6 +13,10 @@
 10. Offers stop at the $13M salary ceiling.
 11. The House buyout limit holds buyouts under one year's salary at schools over the $80M line, touches no
     other school, and changes nothing when it is off.
+12. Piece 4 with no rivals and no outside candidates is piece 3, season by season.
+13. In piece 4 a coach goes to one school at most; each sitting head coach hired away leaves exactly one
+    opening at his old school, filled later; and the reported school never hires a coach the field took
+    before its turn.
 """
 import os
 import sys
@@ -23,6 +27,8 @@ import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "3_calendar"))
 import calendar_model as C  # noqa: E402
+sys.path.insert(0, os.path.join(HERE, "..", "4_rivals"))
+import rivals_model as V  # noqa: E402
 
 M, R, base = C.M, C.R, C.base
 p, rp, mp, cp = base.Params(), R.RosterParams(), M.MoneyParams(), C.CalParams()
@@ -222,6 +228,62 @@ def test_house_buyout_limit():
         assert np.array_equal(c0[k], c1[k])
     c2 = M.simulate(p, rp, replace(mp, bo_limit=np.inf), 300, np.random.default_rng(11))
     assert np.array_equal(c2["bo"], c0["bo"])                         # off by default
+
+
+def test_rivals_reduce_to_piece3():
+    """With no rivals and no outside candidates, piece 4's search is piece 3's, number for number."""
+    rng = np.random.default_rng(12)
+    k = "Rich (80th)"
+    for sname in ("Current rules", "Sec. 110 ban"):
+        cal = C.scenarios()[sname]
+        h = M.Hirer(V.HIRERS[k], 2.0, k)
+        ex = C.fit_expect(p, rp, mp, cal, h, rng, 1500)
+        tr, te = C.simulate(p, rp, mp, cal, 400, rng), C.simulate(p, rp, mp, cal, 400, rng)
+        Bt, _, _, St = C.daily_best(p, rp, mp, cp, cal, h, tr, ex)                       # piece 3
+        fits = base.solve_waiting(Bt, St, C.no_hire_value(p, rp, mp, cp, cal, h, cal.grid()[-1]))
+        B, pick, ap, S = C.daily_best(p, rp, mp, cp, cal, h, te, ex)
+        step, ok = base.when_to_hire(B, S, fits, "optimal")
+        want = C.realised(p, rp, mp, cp, cal, h, te, step, ok, pick, ap)["net"]
+        mk = V.MarketParams(outside=False, chains=False, field=())                         # piece 4
+        mkt = V.Market(p, rp, mp, cp, cal, mk, {kk: 2.0 for kk in V.HIRERS}, ex_seed=lambda kk: 0, n_fit=300)
+        mkt.school[k] = V.School(p, rp, mp, cp, cal, h, ex)
+        pos = {kk: np.zeros(400, int) for kk in V.HIRERS}
+        r = mkt.run(V.Season(tr, None, None, pos=pos), {}, alone=True)["focal"][k]
+        f4 = V.solve_waiting(r["now"], r["states"], r["extras"], mkt.none_value(k))
+        sea = V.Season(te, None, None, pos=pos)
+        r = mkt.run(sea, {}, alone=True)["focal"][k]
+        s4, ok4 = V.when_to_hire(r["now"], r["states"], r["extras"], f4)
+        got = mkt.realised(k, sea, 2, s4, ok4, r["pick"], r["mid"])["net"]
+        assert np.array_equal(got, want), sname
+
+
+def test_one_coach_one_job():
+    rng = np.random.default_rng(13)
+    S, N = 300, p.n_programs
+    mkt = V.Market(p, rp, mp, cp, C.REAL, V.MarketParams(), {k: 2.0 for k in V.HIRERS}, ex_seed=lambda k: 13, n_fit=1500)
+    sea = mkt.seasons(S, rng, rng, rng)
+    rules = mkt.learn(mkt.run(sea, {}, alone=True)["focal"])
+    out = mkt.run(sea, rules)
+    f = out["field"]
+    assert f["dropped"] == 0
+    for s in range(S):
+        hired = (f["pick"][s] >= 0) & (f["pick"][s] < N)
+        coaches = f["pick"][s][hired]
+        assert len(coaches) == len(set(coaches))                          # nobody hired twice
+        left = f["exists"][s] & f["chain"][0]
+        assert sorted(f["prog"][s][left]) == sorted(coaches)              # one opening per coach hired away
+        for j in np.where(left)[0]:                                       # filled after he left
+            when = f["day"][s][hired][list(coaches).index(f["prog"][s][j])]
+            assert f["day"][s][j] < 0 or f["day"][s][j] > when
+    rows = np.arange(S)
+    for k in mkt.names:                                                   # the reported school sees what is left
+        r = out["focal"][k]
+        step, ok = V.when_to_hire(r["now"], r["states"], r["extras"], rules[k])
+        who, day = r["pick"][step, rows], mkt.grid[step]
+        o = mkt.start[k] + sea.pos[k]
+        for s in np.where(ok & (who < N))[0]:
+            for j in np.where(f["pick"][s] == who[s])[0]:
+                assert f["day"][s, j] > day[s] or (f["day"][s, j] == day[s] and j >= o[s]), (k, s)
 
 
 if __name__ == "__main__":

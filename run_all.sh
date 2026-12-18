@@ -1,16 +1,17 @@
 #!/bin/bash
 # Run the whole route, one piece after another: the rule checks, then each step's
 # run (results.json), sweep (sweep.json) and figures, then the social-media figures. Before their figures,
-# the money piece also runs its salary-ceiling check (ceiling.json) and the calendar piece the bill's
-# Senate and House versions (versions.json).
+# the money piece also runs its salary-ceiling check (ceiling.json), the calendar piece the bill's
+# Senate and House versions (versions.json), and the rivals piece its one fitted setting (calibration.json).
 #
 #   ./run_all.sh                     everything, in order; logs go to logs/
 #   ./run_all.sh 2_money 3_calendar  only those pieces (any of: tests 0_base 1_roster
-#                                    2_money 3_calendar analytic real_hires thread-figures)
+#                                    2_money 3_calendar analytic real_hires 4_rivals thread-figures)
 #   JOBS=8 ./run_all.sh              workers for the parts that run in parallel (default 4)
 #
-# Each piece reads only its own results, so pieces can run in any order, with two exceptions:
-# analytic and real_hires read 3_calendar/results.json, so they run after 3_calendar.
+# Each piece reads only its own results, so pieces can run in any order, with three exceptions:
+# analytic and real_hires read 3_calendar/results.json, so they run after 3_calendar; 4_rivals reads
+# 3_calendar/results.json and versions.json (each school's offer) and real_hires/compare.json, so it runs last.
 # Pieces run one at a time on purpose: running them all at once filled the
 # memory of a 24 GB laptop and stretched one run to 7 hours.
 # Needs python3 with numpy, scipy and matplotlib.
@@ -40,7 +41,7 @@ step() {
     fi
 }
 
-for piece in ${@:-tests 0_base 1_roster 2_money 3_calendar analytic real_hires thread-figures}; do
+for piece in ${@:-tests 0_base 1_roster 2_money 3_calendar analytic real_hires 4_rivals thread-figures}; do
     case $piece in
         tests)          step tests tests/test_model_rules.py ;;
         thread-figures) step thread_figures thread-figures/thread_figures.py ;;
@@ -48,6 +49,10 @@ for piece in ${@:-tests 0_base 1_roster 2_money 3_calendar analytic real_hires t
                         step real_hires_figures real_hires/figures.py ;;
         analytic)       step analytic_check analytic/check.py        # reads 3_calendar/results.json
                         step analytic_figures analytic/figures.py ;;
+        4_rivals)       step 4_rivals_calibrate 4_rivals/calibrate.py   # reads real_hires/compare.json
+                        step 4_rivals_run 4_rivals/run.py               # reads 3_calendar results and versions
+                        step 4_rivals_sweep 4_rivals/sweep.py
+                        step 4_rivals_figures 4_rivals/figures.py ;;
         0_base|1_roster|2_money|3_calendar)
                         step "${piece}_run" "$piece/run.py"
                         step "${piece}_sweep" "$piece/sweep.py"
