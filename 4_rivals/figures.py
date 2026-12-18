@@ -207,8 +207,10 @@ def fig3_policies():
     fig.suptitle("With rivals, the calendar sections no longer pay for the ban at rich schools",
                  x=0.01, ha="left", fontweight="bold", fontsize=12)
     fig.tight_layout(rect=(0, 0.04, 1, 0.88))
-    footer(fig, "Overall value of the hire = talent + roster - money. Same seasons in every rule set; "
-                "95% margins are 0.015 SD or less, inside the markers.")
+    mx = max(RES["vs_current"][m][s][h]["net"]["margin"] for m in ("alone", "rivals") for s in scen for h in HIRERS)
+    footer(fig, "Overall value of the hire = talent + roster - money. Offers: with rivals, picked against them; "
+                "alone, piece 3's. Same seasons in every rule set;\n"
+                f"95% margins are {np.ceil(mx * 100) / 100:.2f} SD or less, inside the markers.")
     fig.savefig(os.path.join(FIG, "V3_policy_effects.png"), bbox_inches="tight")
     plt.close(fig)
 

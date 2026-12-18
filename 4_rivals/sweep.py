@@ -1,12 +1,13 @@
-"""Piece 4, rivals: robustness sweep. Writes 4_rivals/sweep.json; 4_rivals/figures.py draws V5.
+"""Piece 4, rivals: robustness sweep. Writes 4_rivals/sweep.json; 4_rivals/figures.py draws V4.
 
-    python3 4_rivals/sweep.py        # about 50 minutes with JOBS=3
+    python3 4_rivals/sweep.py        # about an hour with JOBS=3
 
 Moves each made-up setting of the rivals piece up and down, one at a time, and reruns four rule sets (current
 rules, the ban, the calendar sections, both) with and without rivals on 3,000 training and 3,000 test
 seasons. For each setting it records whether each finding in findings.py holds, and the field's hiring by
-tier, so the comparison with the real hires can be read at every setting. Offers stay at piece 3's
-picks, as in run.py.
+tier, so the comparison with the real hires can be read at every setting. Offers stay at the ones run.py
+picked against rivals at the default settings (4_rivals/results.json), so run.py must run first; picking
+them again at every setting would take about four times as long.
 """
 import json
 import os
@@ -50,20 +51,28 @@ SETTINGS = {
 }
 
 
+def offers_from_run():
+    """Each scenario's offers with rivals, as run.py picked them (type -> multiple)."""
+    info = json.load(open(os.path.join(HERE, "results.json")))["info"]
+    return {sc: {k: v["mult"] for k, v in info[sc]["offers"].items()} for sc in F.SCENARIOS}
+
+
 def one(args):
-    setting, sname = args
+    setting, sname, offers = args
     mk_ch, cp_ch = SETTINGS[setting]
     cal, years, src = V.scenarios()[sname]
     mk = replace(D, **mk_ch)
     cp = replace(C.CalParams(), **cp_ch)
-    mkt, te, rules, trace = V.build(sname, cal, years, src, mk=mk, n=N, key="rivals|sweep", log=None, modes=MODES, cp=cp)
+    mkt, te, rules, trace = V.build(sname, cal, years, src, mk=mk, n=N, key="rivals|sweep", log=None, modes=MODES, cp=cp,
+                                    offers=offers)
     fld, summ, seas = V.score(mkt, te, rules, modes=MODES)
     return setting, sname, fld["by_tier"], seas, (len(trace), trace[-1]["converged"])
 
 
 def main():
     t0 = time.time()
-    jobs = [(s, sc) for s in SETTINGS for sc in F.SCENARIOS]
+    offers = offers_from_run()
+    jobs = [(s, sc, offers[sc]) for s in SETTINGS for sc in F.SCENARIOS]
     got = {}
     with Pool(int(os.environ.get("JOBS", 3))) as pool:
         for setting, sname, tiers, seas, rounds in pool.imap_unordered(one, jobs):
@@ -71,7 +80,7 @@ def main():
             print(f"{time.time()-t0:5.0f}s  {setting[:55]:55s} {sname[:42]:42s} rounds {rounds[0]}"
                   f"{'' if rounds[1] else ' NOT SETTLED'}", flush=True)
     res = dict(settings={k: dict(market=v[0], cal_params=v[1]) for k, v in SETTINGS.items()},
-               findings=[dict(id=i, text=t) for i, t, _ in F.FINDINGS], n_seasons=N, out={})
+               findings=[dict(id=i, text=t) for i, t, _ in F.FINDINGS], n_seasons=N, offers=offers, out={})
     for setting in SETTINGS:
         v = lambda sc, h, what, mode, s=setting: got[s, sc][1][mode][h][what]       # noqa: E731
         verdicts = {}

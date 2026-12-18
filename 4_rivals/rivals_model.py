@@ -12,8 +12,9 @@ What rivals add
   to 2025-26 by conference tier (../real_hires/), less the openings a school's own head coach left by
   taking another FBS job. Those come from the model itself: a sitting head coach hired away leaves an
   opening at his old school, which joins the market the next decision day with that program's budget
-  type. (With MarketParams.chains = False, all 29 openings are there on Dec 1 instead.) Each opening posts
-  the offer its type picked in piece 3 under the same rules.
+  type. (With MarketParams.chains = False, all 29 openings are there on Dec 1 instead.) Every opening of a
+  type posts the same offer. The offers are picked against the rivals (offer_search), starting from piece
+  3's, which were picked with no rivals: a larger offer now also puts a school ahead of rivals posting less.
 * One coach, one job. Each decision day the openings act in a fixed order: those open since Dec 1 first,
   by offer and then budget, highest first; then openings left behind, in the order they opened. A coach
   hired by one school is gone for the others. The reported school's place among the openings of its type
@@ -320,16 +321,19 @@ class Season:
 
 
 class Market:
-    def __init__(self, p, rp, mp, cp, cal, mk, offers, ex_seed, n_fit=10_000):
-        """offers: type name -> offer multiple. ex_seed(name) -> seed for that type's expectation fit."""
+    def __init__(self, p, rp, mp, cp, cal, mk, offers, ex_seed, n_fit=10_000, alone_offers=None, schools=None):
+        """offers: type name -> offer multiple posted by the field's openings of that type, and by the
+        reported school when it has rivals. alone_offers: the reported school's offer when it has none
+        (default: offers). ex_seed(name) -> seed for that type's expectation fit, the same for every offer
+        size, as in piece 3's offer search. schools: a dict to share built schools between markets with the
+        same rules, seeds and n_fit."""
         self.p, self.rp, self.mp, self.cp, self.cal, self.mk = p, rp, mp, cp, cal, mk
         self.grid = cal.grid()
         self.names = list(HIRERS)
-        self.school = {}
-        for k in self.names:
-            h = M.Hirer(HIRERS[k], offers[k], k)
-            ex = C.fit_expect(p, rp, mp, cal, h, np.random.default_rng(ex_seed(k)), n_fit)
-            self.school[k] = School(p, rp, mp, cp, cal, h, ex)
+        self.ex_seed, self.n_fit = ex_seed, n_fit
+        self._schools = {} if schools is None else schools
+        self.school = {k: self.school_for(k, offers[k]) for k in self.names}
+        self.alone_school = {k: self.school_for(k, (alone_offers or offers)[k]) for k in self.names}
         # the field's slots, in the order a coach would pick them: larger offer, then richer school
         rank = sorted(self.names, key=lambda k: (-self.school[k].offer, -HIRERS[k]))
         counts = dict(mk.field)
@@ -342,6 +346,30 @@ class Market:
         by_b = sorted(self.names, key=lambda k: HIRERS[k])
         self._cuts = np.array([CUT_C, CUT_B, (HIRERS[by_b[2]] + HIRERS[by_b[3]]) / 2])
         self._code = np.array([self.names.index(k) for k in by_b])
+
+    def school_for(self, k, mult):
+        """The school of type k posting `mult` times its going salary (built once, then kept)."""
+        key = (k, float(mult))
+        if key not in self._schools:
+            h = M.Hirer(HIRERS[k], mult, k)
+            ex = C.fit_expect(self.p, self.rp, self.mp, self.cal, h, np.random.default_rng(self.ex_seed(k)), self.n_fit)
+            self._schools[key] = School(self.p, self.rp, self.mp, self.cp, self.cal, h, ex)
+        return self._schools[key]
+
+    def place(self, k, sc):
+        """Where one more Dec-1 opening of type k posting school sc's offer acts in each day's order: the
+        number of the field's Dec-1 openings ahead of it (a larger offer, or the same offer and a larger
+        budget), and whether it ties its own type's openings (the same offer), in which case its place among
+        them is drawn each season (Season.pos)."""
+        d, b = sc.offer, HIRERS[k]
+        ahead = sum(1 for s in self.slots if self.school[s].offer > d + 1e-9
+                    or (abs(self.school[s].offer - d) <= 1e-9 and HIRERS[s] > b))
+        return ahead, abs(self.school[k].offer - d) <= 1e-9
+
+    def probes(self):
+        """One more Dec-1 opening for every offer size each type could post (M.offer_sizes, which drops
+        sizes the $13M salary ceiling makes identical): (type, multiple) -> (type, school)."""
+        return {(k, m): (k, self.school_for(k, m)) for k in self.names for m in M.offer_sizes(self.mp, HIRERS[k])}
 
     def type_of(self, b):
         """Type index (into self.names) of a program with budget percentile b."""
@@ -381,7 +409,7 @@ class Market:
                 out[key] = v
         return out
 
-    def run(self, sea, rules, focal=True, alone=False, outside=None):
+    def run(self, sea, rules, focal=True, alone=False, outside=None, who=None):
         """One pass through the hiring season.
 
         rules: type name -> waiting rule (from solve_waiting), used by the field's openings of that type.
@@ -389,10 +417,14 @@ class Market:
                rule, or to score it).
         alone: the reported school has no rivals (no field, no openings left behind).
         outside: False to leave out outside candidates for this pass (default: the market's setting).
+        who: the reported schools, key -> (type name, School); default one per type, posting the field's
+               offer (alone: alone_offers). Each acts at its place in the order (Market.place) and sees
+               its own type's outside candidates.
         The field's openings act each day in a fixed order: those open since Dec 1 by offer (then budget),
         then those a hire left behind, in the order they opened; an opening left behind starts looking
         the next day of the grid. A coach taken by an earlier opening is gone for the later ones.
-        Returns the field's hires and, per type, the reported school's now / states / extras / pick / mid."""
+        Returns the field's hires and, per reported school, its now / states / extras / pick / mid, with its
+        type and School."""
         c, grid = sea.c, self.grid
         mk = self.mk if outside is None else replace(self.mk, outside=outside)
         S, N = c["record"].shape
@@ -401,8 +433,14 @@ class Market:
         J, T = len(slots), len(grid) - 1
         CJ = mk.max_chain if (mk.chains and not alone) else 0
         W = J + CJ
-        prep = {k: self.school[k].prepare(c) for k in self.names}
-        can4 = np.stack([prep[k]["can"] for k in self.names])
+        fs = {k: id(self.school[k]) for k in self.names}
+        need = {id(self.school[k]): self.school[k] for k in self.names} if W else {}   # schools to value each day
+        if focal:
+            if who is None:
+                who = {k: (k, (self.alone_school if alone else self.school)[k]) for k in self.names}
+            need.update({id(sc): sc for _, sc in who.values()})
+        prep = {i: sc.prepare(c) for i, sc in need.items()}
+        can4 = np.stack([prep[fs[k]]["can"] for k in self.names]) if W else None
         exits = self.exits_all(c) if mk.outside else None
         taken_step = np.full((S, N), BIG, np.int64)
         hire_step = np.full((S, W), BIG, np.int64)
@@ -414,20 +452,23 @@ class Market:
         f_pick, f_day, f_mid = np.full((S, W), -1), np.full((S, W), -1), np.zeros((S, W), bool)
         n_chain = np.zeros(S, int)
         dropped = 0
-        rec = {k: dict(now=[], states=[], extras=[], pick=[], mid=[]) for k in self.names} if focal else None
+        rec = {key: dict(now=[], states=[], extras=[], pick=[], mid=[]) for key in who} if focal else None
+        places = {key: self.place(k, sc) for key, (k, sc) in who.items()} if (focal and W) else None
         fq = np.arange(len(self.names))
         anyone = self.school[self.names[0]]          # options() uses only what all types share
         for t, day in enumerate(grid):
-            vals = {k: self.school[k].day_values(c, prep[k], day) for k in self.names}
-            val4 = np.stack([vals[k][0] for k in self.names])
-            alive = vals[self.names[0]][1]
+            dv = {i: sc.day_values(c, prep[i], day) for i, sc in need.items()}
+            alive = next(iter(dv.values()))[1]
+            if W:
+                vals = {k: dv[fs[k]] for k in self.names}
+                val4 = np.stack([vals[k][0] for k in self.names])
             ocv = self.oc_values(sea.oc_field, exits, day, qcol[0, :J])[:, :, :] if (J and mk.outside) else None
             for col in range(W):
                 step = t * W + col
                 if col < J:
                     act = hire_step[:, col] == BIG
                     qv = np.full(S, qcol[0, col])
-                    val, pr = vals[slots[col]][0], prep[slots[col]]
+                    val, pr = vals[slots[col]][0], prep[fs[slots[col]]]
                     oc = None if ocv is None else ocv[:, col]
                 else:
                     if not (n_chain > col - J).any():
@@ -464,10 +505,11 @@ class Market:
             if not focal:
                 continue
             ocf = self.oc_values(sea.oc_focal, exits, day, fq) if mk.outside else None
-            for q, k in enumerate(self.names):
-                sc = self.school[k]
+            for key, (k, sc) in who.items():
+                q = self.names.index(k)
                 if W:
-                    o = self.start[k] + sea.pos[k]                         # its place in today's order
+                    ahead, tie = places[key]
+                    o = ahead + (sea.pos[k] if tie else np.zeros(S, int))  # its place in today's order
                     fstep = (t * W + o)[:, None]
                     avail = taken_step >= fstep
                     open_at = (open_step < fstep) & (hire_step > fstep)
@@ -475,9 +517,9 @@ class Market:
                     extra = np.stack([(before & open_at).sum(axis=1), (~before & open_at).sum(axis=1)]).astype(float)
                 else:
                     avail, extra = np.ones((S, N), bool), None
-                best, pick, mid, state = sc.options(c, prep[k], day, vals[k][0], alive, avail,
+                best, pick, mid, state = sc.options(c, prep[id(sc)], day, dv[id(sc)][0], alive, avail,
                                                     None if ocf is None else ocf[:, q])
-                r = rec[k]
+                r = rec[key]
                 r["now"].append(best); r["states"].append(state); r["pick"].append(pick); r["mid"].append(mid)
                 r["extras"].append(extra)
         exists = open_step < BIG
@@ -487,16 +529,18 @@ class Market:
             for k, r in rec.items():
                 r["now"], r["states"], r["pick"], r["mid"] = (np.array(r[x]) for x in ("now", "states", "pick", "mid"))
                 r["extras"] = None if r["extras"][0] is None else np.array(r["extras"])
+                r["type"], r["school"] = who[k]
             out["focal"] = rec
         return out
 
-    def none_value(self, k):
-        sc = self.school[k]
+    def none_value(self, k, sc=None):
+        sc = sc or self.school[k]
         return C.no_hire_value(self.p, self.rp, self.mp, self.cp, self.cal, sc.h, self.grid[-1])
 
     def learn(self, rec):
-        """Each type's best waiting rule against what it saw (one pass of run())."""
-        return {k: solve_waiting(r["now"], r["states"], r["extras"], self.none_value(k)) for k, r in rec.items()}
+        """Each reported school's best waiting rule against what it saw (one pass of run())."""
+        return {key: solve_waiting(r["now"], r["states"], r["extras"], self.none_value(r["type"], r["school"]))
+                for key, r in rec.items()}
 
     def equilibrium(self, sea, log=print):
         """Rules for every type: start from each type's rule with no rivals; each round, every type learns its
@@ -538,11 +582,11 @@ class Market:
     # ------------------------------------------------------------------
     # What a hire really delivers
     # ------------------------------------------------------------------
-    def realised(self, k, sea, q, step, found, pick, mid, pop_fit=None):
+    def realised(self, k, sea, q, step, found, pick, mid, pop_fit=None, sc=None):
         """calendar_model.realised for the reported school of type k (column q of its outside candidates),
-        with outside hires scored on their own terms."""
+        with outside hires scored on their own terms. sc: its School (default the field's of type k)."""
         p, rp, mp, cp, cal = self.p, self.rp, self.mp, self.cp, self.cal
-        sc = self.school[k]
+        sc = sc or self.school[k]
         c = sea.c
         S, N = c["record"].shape
         rows = np.arange(S)
@@ -693,16 +737,87 @@ def _rng(key):
     return np.random.default_rng(C._crc(key))
 
 
-def build(sname, cal, years, src, mk=None, n=10_000, key="rivals", log=print, modes=MODES, cp=None):
+def money_params(cal, years):
+    """The money rules of a scenario: the House buyout limit if `years` is given, the Act's money rules if
+    the calendar says so."""
+    mp0 = M.house_buyouts(M.MoneyParams(), years) if years is not None else M.MoneyParams()
+    return M.pcsa(mp0) if cal.money_rules else mp0
+
+
+def offer_search(sname, cal, years, src, mk=None, n=3_000, key="rivals|offer", log=print, max_rounds=6, cp=None):
+    """Each type's offer against rivals. Starts from piece 3's offers, which were picked with no rivals.
+    Each round, the field posts the current offers and its waiting rules settle (Market.equilibrium). Then
+    one more opening of each type tries every offer size against that field (Market.probes): a larger
+    offer can reach coaches who cost more and puts the school ahead of rivals posting less. Each size uses
+    its best waiting rule against the field, learned on training seasons and scored on separate test
+    seasons, the same seasons for every size, as in piece 3's offer search. A type moves to the size worth
+    the most only if it beats the type's current offer by more than the 95% margin of the difference, and
+    the whole field of that type moves with it. Without that margin the poor and middle schools' offers go
+    round in a cycle: when all of a type's openings offer a lot, one does better offering less (it gives up
+    little place in the order and saves money); when all offer little, one does better offering more (it goes
+    first among them). Those swings are worth under 0.02 SD to a poor school and 0.05 to a middle one.
+    Stops when no type's offer changes. If the offers come back to ones already tried, that is a cycle
+    even with the margin: the search stops and uses the offers the cycle comes back to, and says they did
+    not settle. Seeds depend only on `key`.
+    Returns (offers, rounds, settled): rounds holds, for each round, the offers the field posted and every
+    size's value against it."""
+    p, rp, cp = base.Params(), R.RosterParams(), cp or C.CalParams()
+    mp = money_params(cal, years)
+    mk = mk or MarketParams()
+    alone = piece3_offers(src, sname)
+    offers, tried, rounds, schools = dict(alone), [], [], {}
+    tr = te = None
+    for it in range(max_rounds):
+        mkt = Market(p, rp, mp, cp, cal, mk, offers, ex_seed=lambda k: C._crc(f"{key}|ex|{k}"), n_fit=n,
+                     alone_offers=alone, schools=schools)
+        if tr is None:      # the seasons do not depend on the offers
+            tr = mkt.seasons(n, _rng(f"{key}|train"), _rng(f"{key}|train|out"), _rng(f"{key}|train|pos"))
+            te = mkt.seasons(n, _rng(f"{key}|test"), _rng(f"{key}|test|out"), _rng(f"{key}|test|pos"))
+        _, field, _, trace = mkt.equilibrium(tr, log=None)
+        who = mkt.probes()
+        prules = mkt.learn(mkt.run(tr, field, who=who)["focal"])
+        out = mkt.run(te, field, who=who)["focal"]
+        nets = {}
+        for (k, m), r in out.items():
+            step, ok = when_to_hire(r["now"], r["states"], r["extras"], prules[(k, m)])
+            nets[(k, m)] = mkt.realised(k, te, mkt.names.index(k), step, ok, r["pick"], r["mid"], sc=r["school"])["net"]
+        table = {k: {} for k in mkt.names}
+        for (k, m), x in nets.items():
+            d = x - nets[(k, offers[k])]
+            table[k][m] = dict(net=float(x.mean()), dollars=mkt.school_for(k, m).offer,
+                               vs_posted=float(d.mean()), margin=float(1.96 * d.std() / np.sqrt(len(d))))
+        new = {}
+        for k in mkt.names:
+            m = max(table[k], key=lambda m: table[k][m]["net"])
+            new[k] = m if table[k][m]["vs_posted"] > table[k][m]["margin"] else offers[k]
+        rounds.append(dict(offers=dict(offers), field_rounds=len(trace), field_settled=trace[-1]["converged"],
+                           table={k: {str(m): v for m, v in t.items()} for k, t in table.items()}, best=dict(new)))
+        if log:
+            log(f"  offers round {it}: posted " + "  ".join(f"{k[:4]} {offers[k]}" for k in mkt.names)
+                + "  best " + "  ".join(f"{k[:4]} {new[k]}" for k in mkt.names)
+                + f"  (field settled in {len(trace)}{'' if trace[-1]['converged'] else ', NOT SETTLED'})")
+        if new == offers:
+            return offers, rounds, True
+        tried.append(dict(offers))
+        if new in tried:
+            return new, rounds, False
+        offers = new
+    return offers, rounds, False
+
+
+def build(sname, cal, years, src, mk=None, n=10_000, key="rivals", log=print, modes=MODES, cp=None, offers=None):
     """The market for one scenario and its rules, learned on training seasons: with rivals (the
     equilibrium), alone, and alone with no outside candidates. Then its test seasons. Seeds depend only on
-    `key`, so every scenario sees the same seasons. Returns (market, test seasons, rules, trace): rules
-    by mode, plus "field", the rules the field's openings use with rivals."""
+    `key`, so every scenario sees the same seasons. offers: the offers posted with rivals (offer_search);
+    default piece 3's. With no rivals the school posts piece 3's offer, which was picked with none.
+    Returns (market, test seasons, rules, trace): rules by mode, plus "field", the rules the field's
+    openings use with rivals."""
     p, rp, cp = base.Params(), R.RosterParams(), cp or C.CalParams()
-    mp0 = M.house_buyouts(M.MoneyParams(), years) if years is not None else M.MoneyParams()
-    mp = M.pcsa(mp0) if cal.money_rules else mp0
+    mp = money_params(cal, years)
     mk = mk or MarketParams()
-    mkt = Market(p, rp, mp, cp, cal, mk, piece3_offers(src, sname), ex_seed=lambda k: C._crc(f"{key}|ex|{k}"), n_fit=n)
+    alone = piece3_offers(src, sname)
+    mkt = Market(p, rp, mp, cp, cal, mk, offers or alone, ex_seed=lambda k: C._crc(f"{key}|ex|{k}"), n_fit=n,
+                 alone_offers=alone)
     tr = mkt.seasons(n, _rng(f"{key}|train"), _rng(f"{key}|train|out"), _rng(f"{key}|train|pos"))
     best, field, alone_rules, trace = mkt.equilibrium(tr, log=log)
     rules = {"rivals": best, "field": field, "alone": alone_rules}
@@ -726,7 +841,7 @@ def score(mkt, te, rules, modes=MODES):
         for q, k in enumerate(mkt.names):
             r = out["focal"][k]
             step, ok = when_to_hire(r["now"], r["states"], r["extras"], rules[mode][k])
-            res = mkt.realised(k, te, q, step, ok, r["pick"], r["mid"])
+            res = mkt.realised(k, te, q, step, ok, r["pick"], r["mid"], sc=r["school"])
             summ[mode][k] = summarise(mkt.cal, res)
             seas[mode][k] = dict(net=res["net"], theta=res["theta"], money=res["money"],
                                  playing=res["still_playing"].astype(float),

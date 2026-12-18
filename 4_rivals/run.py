@@ -1,12 +1,14 @@
 """Piece 4, rivals: main runs, every scenario with and without rivals. Writes 4_rivals/results.json;
 4_rivals/figures.py draws the figures.
 
-    python3 4_rivals/run.py          # about 25 minutes with JOBS=3; each worker needs about 1.5 GB
+    python3 4_rivals/run.py          # about 1.5 hours with JOBS=3; each worker needs under 2 GB
 
-Reads 3_calendar/results.json and 3_calendar/versions.json for the offers: each school type posts the offer
-it picked in piece 3 under the same rules. Offers are not picked again against rivals.
+Reads 3_calendar/results.json and 3_calendar/versions.json for piece 3's offers, which each school type
+picked with no rivals. In each scenario the offers are first picked again against rivals
+(rivals_model.offer_search, on 3,000 training and 3,000 test seasons of their own, as piece 3 picked its
+offers on 3,000 tuning seasons); the school with no rivals keeps piece 3's offer.
 
-In each scenario, every school type's waiting rule is learned against the field on training seasons
+Then, with those offers, every school type's waiting rule is learned against the field on training seasons
 (rivals_model.Market.equilibrium), then the field and the reported school of each type are scored on test
 seasons. The reported school is also scored with no rivals ("alone"), and alone without outside candidates
 ("alone, no outside candidates": piece 3's school, on these seasons). Training and test seasons are the same
@@ -34,6 +36,7 @@ import rivals_model as V  # noqa: E402
 
 C, M, R, base = V.C, V.M, V.R, V.base
 N = int(os.environ.get("N_SEASONS", 10_000))     # training seasons and test seasons, each
+N_OFFER = int(os.environ.get("N_OFFER", 3_000))  # the same, for picking offers
 
 CUR, BAN, CAL, BCAL, ACT = V.CUR, V.BAN, V.CAL, V.BCAL, V.ACT
 HOUSE_TODAY, SENATE, HOUSE_POST, MODES = V.HOUSE_TODAY, V.SENATE, V.HOUSE_POST, V.MODES
@@ -43,9 +46,13 @@ def one(args):
     sname, (cal, years, src) = args
     t0 = time.time()
     lines = []
-    mkt, te, rules, trace = V.build(sname, cal, years, src, n=N, log=lines.append)
+    offers, orounds, osettled = V.offer_search(sname, cal, years, src, n=N_OFFER, log=lines.append)
+    mkt, te, rules, trace = V.build(sname, cal, years, src, n=N, log=lines.append, offers=offers)
     field, summ, seas = V.score(mkt, te, rules)
     info = dict(offers={k: dict(mult=mkt.school[k].h.mult, dollars=mkt.school[k].offer) for k in mkt.names},
+                piece3_offers={k: dict(mult=mkt.alone_school[k].h.mult, dollars=mkt.alone_school[k].offer)
+                               for k in mkt.names},
+                offer_search=dict(rounds=orounds, settled=osettled),
                 order=mkt.slots, rounds=len(trace), converged=trace[-1]["converged"], last_move=trace[-1]["move"], trace=trace, log=lines, runtime_s=time.time() - t0,
                 maxrss_gb=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 2**30)
     return sname, info, field, summ, seas

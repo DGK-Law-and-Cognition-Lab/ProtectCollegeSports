@@ -17,6 +17,8 @@
 13. In piece 4 a coach goes to one school at most; each sitting head coach hired away leaves exactly one
     opening at his old school, filled later; and the reported school never hires a coach the field took
     before its turn.
+14. In piece 4 a larger offer acts earlier each day (a larger budget breaks ties), and an opening posting its
+    type's offer shares that type's place in the order.
 """
 import os
 import sys
@@ -246,7 +248,7 @@ def test_rivals_reduce_to_piece3():
         want = C.realised(p, rp, mp, cp, cal, h, te, step, ok, pick, ap)["net"]
         mk = V.MarketParams(outside=False, chains=False, field=())                         # piece 4
         mkt = V.Market(p, rp, mp, cp, cal, mk, {kk: 2.0 for kk in V.HIRERS}, ex_seed=lambda kk: 0, n_fit=300)
-        mkt.school[k] = V.School(p, rp, mp, cp, cal, h, ex)
+        mkt.school[k] = mkt.alone_school[k] = V.School(p, rp, mp, cp, cal, h, ex)
         pos = {kk: np.zeros(400, int) for kk in V.HIRERS}
         r = mkt.run(V.Season(tr, None, None, pos=pos), {}, alone=True)["focal"][k]
         f4 = V.solve_waiting(r["now"], r["states"], r["extras"], mkt.none_value(k))
@@ -285,6 +287,18 @@ def test_one_coach_one_job():
             for j in np.where(f["pick"][s] == who[s])[0]:
                 assert f["day"][s, j] > day[s] or (f["day"][s, j] == day[s] and j >= o[s]), (k, s)
 
+
+
+def test_offer_sets_place():
+    offers = {"Poor (20th pct)": 2.5, "Middle (50th)": 1.5, "Rich (80th)": 1.0, "Top (97th, Michigan-like)": 1.25}
+    mkt = V.Market(p, rp, mp, cp, C.REAL, V.MarketParams(), offers, ex_seed=lambda k: 14, n_fit=300)
+    for k in mkt.names:
+        assert mkt.place(k, mkt.school[k]) == (mkt.start[k], True), k
+    mid, poor = "Middle (50th)", "Poor (20th pct)"
+    assert mkt.place(mid, mkt.school_for(mid, 2.0)) == (5, False)      # $7.0M: after top and the 4 rich ($8.3M)
+    assert mkt.place(mid, mkt.school_for(mid, 2.5)) == (1, False)      # $8.7M: ahead of the rich, after top ($13M)
+    assert mkt.place(poor, mkt.school_for(poor, 3.0)) == (10, False)   # first of the poor
+    assert mkt.place(poor, mkt.school_for(poor, 1.0)) == (21, False)   # last of all
 
 if __name__ == "__main__":
     bad = 0

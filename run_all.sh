@@ -11,7 +11,7 @@
 #
 # Each piece reads only its own results, so pieces can run in any order, with three exceptions:
 # analytic and real_hires read 3_calendar/results.json, so they run after 3_calendar; 4_rivals reads
-# 3_calendar/results.json and versions.json (each school's offer) and real_hires/compare.json, so it runs last.
+# 3_calendar/results.json and versions.json (piece 3's offers) and real_hires/compare.json, so it runs last.
 # Pieces run one at a time on purpose: running them all at once filled the
 # memory of a 24 GB laptop and stretched one run to 7 hours.
 # Needs python3 with numpy, scipy and matplotlib.
@@ -51,7 +51,7 @@ for piece in ${@:-tests 0_base 1_roster 2_money 3_calendar analytic real_hires 4
                         step analytic_figures analytic/figures.py ;;
         4_rivals)       step 4_rivals_calibrate 4_rivals/calibrate.py   # reads real_hires/compare.json
                         step 4_rivals_run 4_rivals/run.py               # reads 3_calendar results and versions
-                        step 4_rivals_sweep 4_rivals/sweep.py
+                        step 4_rivals_sweep 4_rivals/sweep.py           # reads 4_rivals/results.json (offers)
                         step 4_rivals_figures 4_rivals/figures.py ;;
         0_base|1_roster|2_money|3_calendar)
                         step "${piece}_run" "$piece/run.py"
