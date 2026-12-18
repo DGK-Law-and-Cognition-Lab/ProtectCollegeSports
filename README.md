@@ -128,7 +128,9 @@ sitting head coaches.
 - **Rich schools bid up to the $13M salary ceiling under every set of rules.** Alone, under the money
   rules, the rich school offered $8.3M; with rivals, middle schools outbid that, and offering less than
   $13M costs a rich school 0.04 to 0.12 SD. Poor and middle offers barely matter to those schools, and
-  under three sets of rules the middle school's offer never settles (`4_rivals/RESULTS.md`).
+  under three sets of rules the middle school's offer never settles (`4_rivals/RESULTS.md`). At a
+  ceiling of $15M or $20M rich and top schools bid to that instead; with no ceiling the bidding never
+  settles (`4_rivals/ceiling.py`).
 - **Rivals push schools to hire early.** A school that waits loses its coach to another. The rich school
   hires on Dec 1 in 71% of seasons, against 31% alone, and takes a playoff coach in 33%, against 70%. Its
   hires come in 0.37 SD less talented.
@@ -137,9 +139,14 @@ sitting head coaches.
   playoff and a later portal help few of their hires: +0.03 SD for the rich school, against +0.15 alone.
   With the ban, the calendar sections no longer turn its cost into a gain, except at the top school.
 - **So the whole Act lowers the coaching side at every school but the top one.** Overall value still
-  rises for rich and top schools, through the retention fund's player money.
-- **The money rules no longer cost the rich school's coaching side.** It offers $13M with or without
-  them; with piece 3's offers it dropped to $8.3M under them and lost coaches to rivals.
+  rises for rich and top schools, through the retention fund's player money. At a salary ceiling of $15M
+  the rich school's coaching side is about unchanged instead; at $20M it falls by 0 to 0.06 SD, depending
+  on where a cycle of offers is. Poor and middle schools lose at every ceiling.
+- **At the $13M ceiling, the money rules no longer cost the rich school's coaching side.** It offers $13M
+  with or without them; with piece 3's offers it dropped to $8.3M under them and lost coaches to rivals.
+  The same holds at a $15M ceiling. From $20M up its offer under them goes round in a cycle instead of
+  settling, and what they cost its coaching side depends on where the cycle is: at $20M, from about
+  nothing to 0.07 SD, as much as the ban.
 
 Change against current rules, with rivals, SD: **coaching side / overall value**.
 
@@ -202,9 +209,9 @@ the ban was coming, and the model assumes a school knows the rules from the star
 
 | Part of the bill | Senate vs House | What the model finds | Depends on the $13M salary ceiling? |
 |---|---|---|---|
-| Sec. 110, coaching ban | Same | On today's calendar, lowers every school's coaching value by 0.07 to 0.10 SD, the poor school's most. Roster, not talent: missed signing days, days without a coach, a missed portal (`3_calendar` C3; `analytic/` A1) | Barely: the top school's cost is 0.070 SD with it, 0.082 without |
-| Sec. 206 (season ends by Jan 8 "to the extent practicable") and Sec. 117 (a protected transfer window only after the last game) | Same | Conditions on antitrust protection, not orders. On their own, a gain for rich and top schools (+0.16, +0.17 SD overall with both) and little for the poor school (+0.02). With the ban, they turn its cost into a gain for middle, rich and top schools, but the poor school still loses 0.07 (C4). With rivals most of the gain goes (+0.03 rich, +0.09 top), because schools hire before the playoff ends; with the ban, only the top school still gains (`4_rivals` V3) | No |
-| Sec. 114(a)(2), retention fund | Same amounts. The House delays the Act's ban on paying players above the cap (Sec. 114(a)(1)(A)) to Jan 1, 2028 and keeps the settlement's own limit in force (new Sec. 114(d)). The fund is an exception to that ban, so it cannot be used before 2028 | Improves no school's coach. The rich school moves money from coach to players: its offer falls ($13M to $10.4M in the Senate version, $8.3M in the House's) and so does its coaching side. The gain is player money: +0.12 to +0.18 SD for the rich school, +0.25 for the top school. The model lets the fund pay any player; the bill limits it to keeping current players, so the gain is probably overstated (`2_money` M5). With rivals the rich school keeps its $13M offer, so its coach does not get worse, and its player money is about the same (+0.12 SD in the Senate version) (`4_rivals`) | The rich school's cut holds at every ceiling from $10M to none; the top school's offer falls only at $20M or more (M9) |
+| Sec. 110, coaching ban | Same | On today's calendar, lowers every school's coaching value by 0.07 to 0.10 SD, the poor school's most. Roster, not talent: missed signing days, days without a coach, a missed portal (`3_calendar` C3; `analytic/` A1) | Barely: the top school's cost is 0.070 SD with it, 0.082 without. With rivals the ban costs every school 0.05 to 0.09 SD of coaching side at every ceiling from $13M to none (`4_rivals/ceiling.json`) |
+| Sec. 206 (season ends by Jan 8 "to the extent practicable") and Sec. 117 (a protected transfer window only after the last game) | Same | Conditions on antitrust protection, not orders. On their own, a gain for rich and top schools (+0.16, +0.17 SD overall with both) and little for the poor school (+0.02). With the ban, they turn its cost into a gain for middle, rich and top schools, but the poor school still loses 0.07 (C4). With rivals most of the gain goes (+0.03 rich, +0.09 top), because schools hire before the playoff ends; with the ban, only the top school still gains (`4_rivals` V3) | Alone, no. With rivals and the ban, the top school's gain grows as the ceiling rises (+0.07 SD at $13M, +0.14 with none, where offers cycle), and from $15M up the rich school's loss is about zero; poor and middle schools lose 0.03 to 0.05 at every ceiling (`4_rivals/ceiling.json`) |
+| Sec. 114(a)(2), retention fund | Same amounts. The House delays the Act's ban on paying players above the cap (Sec. 114(a)(1)(A)) to Jan 1, 2028 and keeps the settlement's own limit in force (new Sec. 114(d)). The fund is an exception to that ban, so it cannot be used before 2028 | Improves no school's coach. The rich school moves money from coach to players: its offer falls ($13M to $10.4M in the Senate version, $8.3M in the House's) and so does its coaching side. The gain is player money: +0.12 to +0.18 SD for the rich school, +0.25 for the top school. The model lets the fund pay any player; the bill limits it to keeping current players, so the gain is probably overstated (`2_money` M5). With rivals the rich school keeps its $13M offer, so its coach does not get worse, and its player money is about the same (+0.12 SD in the Senate version) (`4_rivals`) | The rich school's cut holds at every ceiling from $10M to none; the top school's offer falls only at $20M or more (M9). With rivals, the money rules barely touch the rich school's coaching side at $13M and $15M. From $20M up its offer under them goes round in a cycle, and at $20M they cost its coaching side from about nothing to 0.07 SD, depending on where the cycle is. Its overall gain stays positive (+0.09 to +0.25 SD) (`4_rivals/ceiling.json`) |
 | Sec. 114(e)(1), $0.5M limit on coach pay from outside sources | Same | Changes nothing: donations are exempt, and the model has no other outside source | No |
 | New Sec. 114(e)(3), buyouts under a year's base salary at schools over $80M in athletics revenue | House only | Barely matters: moves any school's value by 0.012 SD or less and leaves the ban's cost where it was. Even no buyout at all at those schools moves value by 0.021 SD or less. Helps the poor school most (`3_calendar` C7, finding 9) | Not tested (run at $13M only) |
 
@@ -297,7 +304,8 @@ Other folders:
   `compare.json` and `hire_days.csv`; `figures.py` → R1-R2; `RESULTS.md`.
 - `4_rivals/` has the usual files plus `calibrate.py` → `calibration.json`, which fits its one setting
   (how good the candidates who are not sitting head coaches are) to the real share of sitting head
-  coaches, and `findings.py`, the findings its sweep checks.
+  coaches; `findings.py`, the findings its sweep checks; and `ceiling.py` → `ceiling.json`, which picks
+  offers again and reruns five sets of rules at salary ceilings of $15M, $20M and none.
 - `tests/`: checks that the models keep their own rules (see below).
 - `thread-figures/`: figures for a planned X thread, drawn from `0_base/` results.
 - `logs/` and `archive/` stay on the authors' machine and are not in this repository: the logs hold local
@@ -314,8 +322,8 @@ thread figures, one piece at a time. Logs go to `logs/`; `JOBS` sets the workers
 (default 4). Each worker uses one math thread (numpy would otherwise start about 12 per worker);
 `run_all.sh` sets this, and so does every script that starts workers, when run on its own. The full run
 took about an hour on a 12-core Mac with `JOBS=6` and little else running; the calendar sweep is about
-half of it. Piece 4 adds about three hours with `JOBS=3` (its calibration, run and sweep); each of its
-workers needs under 2 GB.
+half of it. Piece 4 adds about six hours with `JOBS=3` (its calibration, run, sweep and salary-ceiling
+check); each of its workers needs under 2 GB.
 
 To run part of it, name the pieces: `./run_all.sh 3_calendar analytic`, or `./run_all.sh tests`. Pieces
 read only their own results, so any order works, except that `analytic` and `real_hires` read
@@ -409,6 +417,7 @@ piece's `RESULTS.md`; sweep counts are out of the settings tried.
 | With rivals the ban still costs every school 0.06-0.08 SD on today's calendar | `4_rivals` V3 | `ban_effect["Today's calendar"][school]["rivals"]` | rivals finding 4: 14 of 15 (too close to call if every coordinator's team is done by Dec 1) |
 | With rivals the calendar sections are worth little, and no longer pay for the ban at rich and middle schools | `4_rivals` V3 | `calendar_effect`, `ban_effect["Calendar sections"]`, `vs_current["rivals"]` | rivals findings 5-6: 15 and 14 of 15 (finding 6 too close to call with less at stake on signing days) |
 | With rivals, rich schools offer the $13M salary ceiling under every set of rules; poor and middle offers barely matter and do not always settle | not drawn | `4_rivals/results.json` `info[rules]["offers"]`, `["offer_search"]` | not swept: the sweep holds offers at these |
+| With rivals, rich and top schools bid to a salary ceiling of $15M or $20M too, and with none the bidding never settles; the money rules barely touch the rich school's coaching side at $13M and $15M, but at $20M its offer under them cycles and they cost it 0 to 0.07 SD, depending on where the cycle is | not drawn | `4_rivals/ceiling.json` `info[ceiling][rules]["offers"]`, `money_rules[ceiling][school]`, `cycle["points"]` | four ceilings, $13M to none (not a sweep of made-up settings) |
 
 ## Settings that shape the answers
 
@@ -430,13 +439,21 @@ share's 95% interval (21% to 36%) allows 0.5 to 1.0; the rivals sweep runs both 
 (`4_rivals/calibration.json`).
 
 **A salary ceiling of $13M a year** (`offer_cap`): no school offers a head coach more than the top of the
-USA Today 2026 salary database, which also sets the model's going salaries. It is our assumption about the
-coaching market, not a rule in either version of the Act. Without it the top school's best offer was about
-$24M, which no school pays; the ceiling stands in for limits the model leaves out (pay norms, boards,
-public pressure). It binds only for rich and top schools: the top school can offer $12.2M (its going
-salary) or $13M, the rich school $8.3M to $13M. `2_money/ceiling.py` (figure M9) moves the ceiling from
-$10M to none: the Act lowers the rich school's offer at every ceiling, and the top school's only at $20M or
-more. The "money no object" benchmark in `2_money` has no ceiling, so it stays an upper bound.
+USA Today 2026 salary database, which also sets the model's going salaries: Curt Cignetti's $13.025M a
+year (Dec 1, 2026). It is our assumption about the coaching market, not a rule in either version of the
+Act. Without it the top school's best offer was about $24M, which no school pays; the ceiling stands in
+for limits the model leaves out (pay norms, boards, public pressure). It binds only for rich and top
+schools: the top school can offer $12.2M (its going salary) or $13M, the rich school $8.3M to $13M.
+`2_money/ceiling.py` (figure M9) moves the ceiling from $10M to none: the Act lowers the rich school's
+offer at every ceiling, and the top school's only at $20M or more. The "money no object" benchmark in
+`2_money` has no ceiling, so it stays an upper bound. `4_rivals/ceiling.py` moves the ceiling to $15M,
+$20M and none with rivals: rich and top schools bid to it at $15M and $20M, and with none the bidding
+never settles (the top school reaches the largest offer the model tries, $36.6M). At $15M the piece's
+findings hold, except that the whole Act leaves the rich school's coaching side about unchanged. At $20M
+the rich school's offer under the money rules goes round in a cycle, and what they cost its coaching side
+depends on where the cycle is: from about nothing to 0.07 SD. A higher ceiling costs the rich school value
+for about the same coaches: 0.11 SD under current rules with no ceiling (`4_rivals/RESULTS.md`, The salary
+ceiling).
 
 Three other limits are called caps elsewhere, and none of them is this ceiling: the **revenue-sharing
 cap** on direct pay to players (current rules, and Sec. 114(a)), the **donation cap** on coach pay (a

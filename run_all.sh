@@ -2,7 +2,8 @@
 # Run the whole route, one piece after another: the rule checks, then each step's
 # run (results.json), sweep (sweep.json) and figures, then the social-media figures. Before their figures,
 # the money piece also runs its salary-ceiling check (ceiling.json), the calendar piece the bill's
-# Senate and House versions (versions.json), and the rivals piece its one fitted setting (calibration.json).
+# Senate and House versions (versions.json), and the rivals piece its one fitted setting (calibration.json)
+# and its own salary-ceiling check (ceiling.json).
 #
 #   ./run_all.sh                     everything, in order; logs go to logs/
 #   ./run_all.sh 2_money 3_calendar  only those pieces (any of: tests 0_base 1_roster
@@ -52,6 +53,7 @@ for piece in ${@:-tests 0_base 1_roster 2_money 3_calendar analytic real_hires 4
         4_rivals)       step 4_rivals_calibrate 4_rivals/calibrate.py   # reads real_hires/compare.json
                         step 4_rivals_run 4_rivals/run.py               # reads 3_calendar results and versions
                         step 4_rivals_sweep 4_rivals/sweep.py           # reads 4_rivals/results.json (offers)
+                        step 4_rivals_ceiling 4_rivals/ceiling.py       # reads 4_rivals/results.json (offers)
                         step 4_rivals_figures 4_rivals/figures.py ;;
         0_base|1_roster|2_money|3_calendar)
                         step "${piece}_run" "$piece/run.py"

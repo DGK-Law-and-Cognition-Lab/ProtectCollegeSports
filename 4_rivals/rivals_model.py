@@ -737,14 +737,17 @@ def _rng(key):
     return np.random.default_rng(C._crc(key))
 
 
-def money_params(cal, years):
+def money_params(cal, years, offer_cap=None):
     """The money rules of a scenario: the House buyout limit if `years` is given, the Act's money rules if
-    the calendar says so."""
-    mp0 = M.house_buyouts(M.MoneyParams(), years) if years is not None else M.MoneyParams()
+    the calendar says so. offer_cap: the salary ceiling in $M a year (np.inf for none); default the $13M
+    of M.MoneyParams."""
+    mp0 = M.MoneyParams() if offer_cap is None else replace(M.MoneyParams(), offer_cap=offer_cap)
+    mp0 = M.house_buyouts(mp0, years) if years is not None else mp0
     return M.pcsa(mp0) if cal.money_rules else mp0
 
 
-def offer_search(sname, cal, years, src, mk=None, n=3_000, key="rivals|offer", log=print, max_rounds=6, cp=None):
+def offer_search(sname, cal, years, src, mk=None, n=3_000, key="rivals|offer", log=print, max_rounds=6, cp=None,
+                 offer_cap=None):
     """Each type's offer against rivals. Starts from piece 3's offers, which were picked with no rivals.
     Each round, the field posts the current offers and its waiting rules settle (Market.equilibrium). Then
     one more opening of each type tries every offer size against that field (Market.probes): a larger
@@ -758,11 +761,11 @@ def offer_search(sname, cal, years, src, mk=None, n=3_000, key="rivals|offer", l
     first among them). Those swings are worth under 0.02 SD to a poor school and 0.05 to a middle one.
     Stops when no type's offer changes. If the offers come back to ones already tried, that is a cycle
     even with the margin: the search stops and uses the offers the cycle comes back to, and says they did
-    not settle. Seeds depend only on `key`.
+    not settle. Seeds depend only on `key`. offer_cap: the salary ceiling (money_params).
     Returns (offers, rounds, settled): rounds holds, for each round, the offers the field posted and every
     size's value against it."""
     p, rp, cp = base.Params(), R.RosterParams(), cp or C.CalParams()
-    mp = money_params(cal, years)
+    mp = money_params(cal, years, offer_cap)
     mk = mk or MarketParams()
     alone = piece3_offers(src, sname)
     offers, tried, rounds, schools = dict(alone), [], [], {}
@@ -805,15 +808,17 @@ def offer_search(sname, cal, years, src, mk=None, n=3_000, key="rivals|offer", l
     return offers, rounds, False
 
 
-def build(sname, cal, years, src, mk=None, n=10_000, key="rivals", log=print, modes=MODES, cp=None, offers=None):
+def build(sname, cal, years, src, mk=None, n=10_000, key="rivals", log=print, modes=MODES, cp=None, offers=None,
+          offer_cap=None):
     """The market for one scenario and its rules, learned on training seasons: with rivals (the
     equilibrium), alone, and alone with no outside candidates. Then its test seasons. Seeds depend only on
     `key`, so every scenario sees the same seasons. offers: the offers posted with rivals (offer_search);
     default piece 3's. With no rivals the school posts piece 3's offer, which was picked with none.
+    offer_cap: the salary ceiling (money_params).
     Returns (market, test seasons, rules, trace): rules by mode, plus "field", the rules the field's
     openings use with rivals."""
     p, rp, cp = base.Params(), R.RosterParams(), cp or C.CalParams()
-    mp = money_params(cal, years)
+    mp = money_params(cal, years, offer_cap)
     mk = mk or MarketParams()
     alone = piece3_offers(src, sname)
     mkt = Market(p, rp, mp, cp, cal, mk, offers or alone, ex_seed=lambda k: C._crc(f"{key}|ex|{k}"), n_fit=n,
