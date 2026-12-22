@@ -59,6 +59,9 @@ for piece in ${@:-tests 0_base 1_roster 2_money 3_calendar analytic real_hires 4
                         step 4_rivals_run 4_rivals/run.py               # reads 3_calendar results and versions
                         step 4_rivals_sweep 4_rivals/sweep.py           # reads 4_rivals/results.json (offers)
                         step 4_rivals_ceiling 4_rivals/ceiling.py       # reads 4_rivals/results.json (offers)
+                        step 4_rivals_who 4_rivals/who.py               # reads 4_rivals/results.json (offers)
+                        step 4_rivals_fix 4_rivals/fix.py
+                        step 4_rivals_prices 4_rivals/prices.py         # reads 4_rivals/fix.json (offers)
                         step 4_rivals_figures 4_rivals/figures.py ;;
         5_firing)       step 5_firing_calibrate 5_firing/calibrate.py   # reads 4_rivals/results.json (offers)
                         step 5_firing_run 5_firing/run.py               # reads 5_firing/calibration.json
@@ -69,7 +72,8 @@ for piece in ${@:-tests 0_base 1_roster 2_money 3_calendar analytic real_hires 4
         0_base|1_roster|2_money|3_calendar)
                         step "${piece}_run" "$piece/run.py"
                         step "${piece}_sweep" "$piece/sweep.py"
-                        if [ "$piece" = 2_money ]; then step 2_money_ceiling 2_money/ceiling.py; fi
+                        if [ "$piece" = 2_money ]; then step 2_money_ceiling 2_money/ceiling.py
+                                                       step 2_money_available 2_money/available.py; fi   # reads 2_money/results.json (offers)
                         if [ "$piece" = 3_calendar ]; then step 3_calendar_versions 3_calendar/versions.py; fi
                         step "${piece}_figures" "$piece/figures.py" ;;
         *)              echo "unknown piece: $piece"; exit 1 ;;

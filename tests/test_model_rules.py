@@ -29,6 +29,8 @@
 18. In piece 5 every firing opens exactly one job, on its date, and no job is filled before its school is ready;
     no coach is hired twice; coaches who retired are never hired; only a sitting coach leaves an opening behind.
 19. Piece 5's market, given piece 4's openings and nobody fired, is piece 4's market, hire by hire.
+20. Letting a barred coach do some work (Calendar.wait_sign, wait_talk, wait_staff) saves only the cost that work
+    goes with, changes nothing without the ban, and never makes a hire worth more than it is with no ban.
 """
 import os
 import sys
@@ -208,6 +210,30 @@ def test_named_coach_cannot_work():
     helped = replace(cp, named_helps=0.5)
     c = C.value_terms(p, rp, mp, helped, cal, M.Hirer(0.5, 1.5), named, start, 0.5, 0.5, np.int64(2), np.int64(44), False)[1]
     assert float(c["steady"]) > float(a["steady"])     # the old default let him save some of it
+
+
+def test_limited_work():
+    ban = replace(C.REAL, sec110=True)
+    named, start = np.int64(2), np.int64(38)          # named Dec 3, may work from Jan 8, inside the portal window
+    v = lambda cal, st, alive=True: C.value_terms(p, rp, mp, cp, cal, M.Hirer(0.5, 1.5), named, st, 0.5, 0.5,  # noqa: E731
+                                                  np.int64(2), start - 1, alive)
+    base_t, base_p = v(ban, start)
+    free_t, free_p = v(C.REAL, named)
+    for switch, part in (("wait_sign", "esp"), ("wait_talk", "blind"), ("wait_staff", "steady")):
+        for w in (0.5, 1.0):
+            t, q = v(replace(ban, **{switch: w}), start)
+            for key in q:
+                if key == part:                       # saves that share of what the wait costs
+                    want = float(base_p[key]) + w * (float(free_p[key]) - float(base_p[key]))
+                    assert float(q[key]) > float(base_p[key]) and abs(float(q[key]) - want) < 1e-12, (switch, w)
+                elif key == "early":                  # his attention is split again
+                    assert float(base_p[key]) == -cp.early_cost_110 and float(q[key]) == -p.early_cost
+                else:
+                    assert float(q[key]) == float(base_p[key]), (switch, key)
+        assert float(v(replace(C.REAL, **{switch: 1.0}), named)[0]) == float(free_t), switch
+    everything = replace(ban, wait_sign=1.0, wait_talk=1.0, wait_staff=1.0)
+    assert float(v(everything, start)[0]) <= float(free_t) + 1e-12
+    assert float(v(everything, start, False)[0]) > float(v(ban, start, False)[0])
 
 
 def test_offer_from_tuning_seasons():

@@ -3,7 +3,8 @@
 Part of the route in `../README.md` (start there). Builds on piece 3 (`../3_calendar/`) and the real-hire
 check (`../real_hires/`). Files here: `rivals_model.py` (the model); `calibrate.py` → `calibration.json`
 (the one fitted setting); `run.py` → `results.json`; `findings.py` and `sweep.py` → `sweep.json`;
-`ceiling.py` → `ceiling.json` (the salary ceiling); `figures.py` → `figures/` (V1-V4).
+`ceiling.py` → `ceiling.json` (the salary ceiling); `who.py` → `who.json` (hires against their records);
+`fix.py` → `fix.json` and `prices.py` → `prices.json` (a change to the ban, and other prices of lost time); `figures.py` → `figures/` (V1-V4).
 
 ## In one paragraph
 
@@ -247,6 +248,22 @@ Act falls by anywhere from about nothing to 0.06 SD, depending on where the cycl
 school and +0.02 to the rich and top schools. Piece 3's poor school, which could hire only sitting head
 coaches, understated what a poor school can get.
 
+**9. A coach a school can hire is about as good as his record and budget say, and the Act does not change
+that** (`who.py`, 6,000 seasons). This is the project's first question (`../0_base/RESULTS.md`) asked of the
+full model. Each sitting head coach hired is compared with the average talent of all coaches at his own record
+and his old school's budget.
+
+| Sitting head coaches hired | Current rules | Sec. 110 ban | Final Act from 2028, today's calendar |
+|---|---|---|---|
+| Talent minus what record and budget predict | +0.026 ± 0.006 | +0.023 ± 0.006 | +0.019 ± 0.006 |
+| ... hired by a poor school | -0.019 ± 0.014 | -0.022 ± 0.014 | -0.012 ± 0.014 |
+| ... hired by a rich school | +0.040 ± 0.010 | +0.039 ± 0.010 | +0.032 ± 0.011 |
+| How far the record, taken at its word, overstates him | +0.44 | +0.47 | +0.51 |
+
+So being available is not bad news here, and the ban does not push schools toward coaches their old schools
+were glad to lose. This is at the default settings. How much of a record is luck decides the sign
+(`../2_money/RESULTS.md`, finding 4).
+
 ## Robustness (V4)
 
 `sweep.py` moves each made-up setting of this piece up and down, one at a time: 15 settings in all,
@@ -281,6 +298,44 @@ sitting head coaches moves with `out_mu`, from 22% to 35%, as the calibration sa
 estimate, which is right on average either way. One of the 60 runs (outside candidates more alike, ban
 plus calendar sections) used all 12 learning rounds without settling under the 1-point limit; its
 findings hold all the same.
+
+## A change to the ban: let a waiting coach do limited work
+
+The ban's cost is lost time, so the change that goes straight at it lets a barred coach do some work for his
+new school while he waits. In `fix.py` he may recruit in the December signing period, talk to his new team's
+players and hire staff. He still may not run the team, call players at other schools or coach games. In the
+main version he gets all of the first two done and half of the third.
+
+Coaching value against current rules, with rivals, SD:
+
+| Rules | Poor | Middle | Rich | Top |
+|---|---|---|---|---|
+| Sec. 110 ban as written | -0.066 | -0.067 | -0.073 | -0.081 |
+| Signing period only | -0.039 | -0.031 | -0.053 | -0.076 |
+| New team only (players and staff) | -0.045 | -0.050 | -0.056 | -0.071 |
+| **Limited work (both)** | -0.020 | -0.024 | -0.031 | -0.036 |
+| *Share of the ban's cost it saves* | 69% | 65% | 57% | 56% |
+| Limited work at half strength | -0.038 | -0.036 | -0.059 | -0.076 |
+| Limited work, all staff work done too | -0.005 | -0.007 | -0.011 | -0.014 |
+| Limited work + calendar sections | -0.018 | -0.017 | +0.009 | +0.077 |
+| Final Act from 2028 with limited work, today's calendar | -0.015 | -0.015 | -0.024 | -0.036 |
+
+95% margins 0.003 to 0.014. Offers were picked again under each version, and every search settled. "Current
+rules" and the ban repeat `run.py` exactly.
+
+- **Limited work saves more than half of the ban's cost at every school.** What is left, 0.02 to 0.04 SD, is
+  mostly staff work a coach cannot finish from his old job.
+- **It takes both halves.** The signing period alone saves 41% and 54% at poor and middle schools, 27% at the
+  rich school and 6% at the top. Under the ban a coach hired in the middle of the playoff does nothing for his
+  new school, so he is not split between two teams. That is worth 0.03 SD to the top school. Any limited work
+  brings the split back, and the model charges all of it however little he does. A small change barely covers
+  that charge at the top.
+- **It works only if he really can do the work.** At half strength it saves 43% and 46% at poor and middle
+  schools, 19% at the rich school and 6% at the top.
+- **Talent hardly moves:** by about 0.01 SD or less from the ban in every version on today's calendar.
+
+The model puts no value on what the ban does for players on teams still playing. So this shows what the
+change saves the new school, not whether the change is right.
 
 ## The salary ceiling
 
@@ -424,4 +479,6 @@ measured season by season. Rules are learned on the training seasons and scored 
 Offers are picked first, on 3,000 training and 3,000 test seasons of their own, as piece 3 picked its
 offers on 3,000 tuning seasons. `run.py` takes about an hour and a half with three workers (under 2 GB
 each); `calibrate.py` 20 minutes; `sweep.py` about an hour (3,000 seasons per setting); `ceiling.py`
-about 2 hours 45 minutes (offers picked again at each ceiling, then 10,000 seasons per rule set).
+about 2 hours 45 minutes (offers picked again at each ceiling, then 10,000 seasons per rule set); `fix.py`
+about an hour and a quarter, on `run.py`'s seasons; `prices.py` about 45 minutes; `who.py` about 20 minutes
+with one worker (6,000 seasons).

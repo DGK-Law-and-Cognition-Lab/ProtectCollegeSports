@@ -148,7 +148,7 @@ class School:
         self.p, self.rp, self.mp, self.cp, self.cal, self.h, self.ex = p, rp, mp, cp, cal, h, ex
         self.offer = h.offer(mp)
         self.salary_cost = float(M.money_cost(mp, h.b, M.salary(mp, h.b)))   # outside candidate's pay
-        self.fee = cp.early_cost_110 if cal.sec110 else p.early_cost
+        self.fee = C.early_fee(p, cp, cal)
 
     def prepare(self, c):
         """Per season set: who this school could pay, and what each would cost in players."""
@@ -638,7 +638,7 @@ def summarise(cal, r):
     barred = r["still_playing"] & (r["kind"] >= 0) & (r["kind"] <= 1)     # covered, old team still playing
     s.update(share_hc=m(hc), share_coordinator=m(r["kind"] == 1), share_other=m(r["kind"] == 2),
              still_playing=m(r["still_playing"]), barred=m(barred),
-             misses_signing=m(barred & (np.maximum(r["day"], r["last"] + 1) > C.ESP[1])),
+             misses_signing=m(barred & (np.maximum(r["day"], r["last"] + 1) > C.ESP[1]) & (cal.wait_sign == 0)),
              hc_playoff=float((r["round"][hc] > 0).mean()) if hc.any() else None,
              hc_old_tier_c=float((r["b_old"][hc] < CUT_C).mean()) if hc.any() else None,
              coach=float((r["net"] + r["money"]).mean()))
@@ -686,7 +686,7 @@ def field_summary(mkt, sea, fld):
             timing={b: float(((d >= lo) & (d <= hi)).mean()) for b, lo, hi in TIMING},
             mean_day=float(d.mean()), before_signing=float((d < C.ESP[0]).mean()),
             hc_still_playing=share(playing, h), barred=share(barred, m),
-            misses_signing=share(barred & (np.maximum(day, last + 1) > C.ESP[1]), m),
+            misses_signing=share(barred & (np.maximum(day, last + 1) > C.ESP[1]) & (mkt.cal.wait_sign == 0), m),
             delay_median=float(np.median(delay[barred & m])) if (barred & m).any() else None,
             hc_playoff=share(rnd > 0, h),
             hc_old_tier={"C": share(b_old < CUT_C, h), "B": share((b_old >= CUT_C) & (b_old < CUT_B), h),
@@ -810,15 +810,15 @@ def offer_search(sname, cal, years, src, mk=None, n=3_000, key="rivals|offer", l
 
 
 def build(sname, cal, years, src, mk=None, n=10_000, key="rivals", log=print, modes=MODES, cp=None, offers=None,
-          offer_cap=None):
+          offer_cap=None, rp=None):
     """The market for one scenario and its rules, learned on training seasons: with rivals (the
     equilibrium), alone, and alone with no outside candidates. Then its test seasons. Seeds depend only on
     `key`, so every scenario sees the same seasons. offers: the offers posted with rivals (offer_search);
     default piece 3's. With no rivals the school posts piece 3's offer, which was picked with none.
-    offer_cap: the salary ceiling (money_params).
+    offer_cap: the salary ceiling (money_params). rp: the roster settings, for runs that move them.
     Returns (market, test seasons, rules, trace): rules by mode, plus "field", the rules the field's
     openings use with rivals."""
-    p, rp, cp = base.Params(), R.RosterParams(), cp or C.CalParams()
+    p, rp, cp = base.Params(), rp or R.RosterParams(), cp or C.CalParams()
     mp = money_params(cal, years, offer_cap)
     mk = mk or MarketParams()
     alone = piece3_offers(src, sname)

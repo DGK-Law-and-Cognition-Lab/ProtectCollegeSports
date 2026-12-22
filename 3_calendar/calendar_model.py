@@ -88,6 +88,15 @@ class Calendar:
     hirer_last: int = -1          # last game of the hiring school's own season (-1 = already over)
     money_rules: bool = False     # the Act's money rules (Sec. 114: retention fund; the coach-pay
                                   #   limit exempts donations, so it does not bind here)
+    # A change to Sec. 110 that lets a barred coach do some work for his new school while he waits. Each is
+    # the share of that work he gets done, from 0 (barred, as the Act has it) to 1 (as if he had started).
+    wait_sign: float = 0.0        # recruit high school players in the December signing period
+    wait_talk: float = 0.0        # talk to his new team's players, so fewer leave in the transfer window
+    wait_staff: float = 0.0       # hire staff and plan: the steady cost of days without a coach
+
+    @property
+    def limited_work(self):
+        return self.sec110 and max(self.wait_sign, self.wait_talk, self.wait_staff) > 0
 
     @property
     def portal_close(self):
@@ -207,6 +216,13 @@ def start_day(cal, day, last):
     return np.maximum(day, np.maximum(last, cal.hirer_last) + 1)
 
 
+def early_fee(p, cp, cal):
+    """Extra cost of naming a coach whose team is still in the playoff. Sec. 110 removes it, since he does
+    nothing for his new school yet. If he may do some of the work, his attention is split again and the whole
+    cost comes back, however little he does."""
+    return cp.early_cost_110 if cal.sec110 and not cal.limited_work else p.early_cost
+
+
 def overlap(a0, a1, b0, b1):
     """Days in [a0, a1) that fall in [b0, b1]."""
     return np.clip(np.minimum(a1, b1 + 1) - np.maximum(a0, b0), 0, None)
@@ -216,9 +232,9 @@ def value_terms(p, rp, mp, cp, cal, h, day, start, pa, res_pct, rnd, last, alive
     """Roster, recruiting and timing terms (talent SD) for a hire named on `day`
     who starts work on `start`. Linear in pa, so the hirer can plug in E[pa]."""
     o, L = cal.portal_open, cal.portal_len
-    nh = cp.named_helps
+    nh_talk, nh_staff = max(cp.named_helps, cal.wait_talk), max(cp.named_helps, cal.wait_staff)
     # players who leave in the regular window without a working coach
-    u = (overlap(0, day, o, cal.portal_close) + (1 - nh) * overlap(day, start, o, cal.portal_close)) / L
+    u = (overlap(0, day, o, cal.portal_close) + (1 - nh_talk) * overlap(day, start, o, cal.portal_close)) / L
     blind = -rp.loss_blind * u
     dislike = -rp.loss_coach * (1 - pa)
     M_left = np.where(start <= o, 1.0, np.exp(-(start - o) / rp.market_tau))
@@ -229,11 +245,11 @@ def value_terms(p, rp, mp, cp, cal, h, day, start, pa, res_pct, rnd, last, alive
     follow = rp.follow * pa * res_pct * np.where(late, 1 - rp.follow_late, 1.0) * M.gap_factor(mp, h.b, res_pct)
     roster = rp.roster_scale * (blind + dislike + inbound + follow)
     # recruiting: share of the early signing period missed
-    esp_miss = np.clip((start - ESP[0]) / (ESP[1] - ESP[0] + 1), 0, 1)
-    esp = -cp.esp_loss * esp_miss
+    miss = lambda x: np.clip((x - ESP[0]) / (ESP[1] - ESP[0] + 1), 0, 1)        # noqa: E731
+    esp = -cp.esp_loss * ((1 - cal.wait_sign) * miss(start) + cal.wait_sign * miss(day))
     # steady cost of days with no coach (staff, recruiting), less once he is named
-    steady = -(rp.cost_per_week / 7) * (day + (1 - nh) * (start - day))
-    early = -np.where(alive, cp.early_cost_110 if cal.sec110 else p.early_cost, 0.0)
+    steady = -(rp.cost_per_week / 7) * (day + (1 - nh_staff) * (start - day))
+    early = -np.where(alive, early_fee(p, cp, cal), 0.0)
     parts = dict(blind=rp.roster_scale * blind, dislike=rp.roster_scale * dislike,
                  inbound=rp.roster_scale * inbound, follow=rp.roster_scale * follow,
                  esp=esp, steady=steady, early=early)
@@ -276,7 +292,7 @@ def daily_best(p, rp, mp, cp, cal, h, c, ex):
         val = et + tv - bill                        # any mid-playoff cost is already taken off
         free = can & (c["free"] <= day)
         playing = can & alive
-        fee = cp.early_cost_110 if cal.sec110 else p.early_cost
+        fee = early_fee(p, cp, cal)
         states.append(base.wait_state(val + fee * alive, free, playing))
         score = np.where(free | (playing & c["willing_early"]), val, -np.inf)
         i = score.argmax(axis=1)

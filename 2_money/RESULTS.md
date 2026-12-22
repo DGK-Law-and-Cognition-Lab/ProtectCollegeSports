@@ -176,6 +176,12 @@ hirers, much less for poor ones.
   worse than bigger jumps. The first version put this at 0.05 to 0.11 SD and called it the place where the
   lemons problem sits. That came from comparing group averages, which mixes in that gettable coaches
   have lower records; the sweep confirms it does not hold up (F1, 13 of 33 runs).
+- In other settings it stays small but does not always stay zero (`available.py`, 33 settings, offers held at
+  the main run's). It runs from 0.14 SD worse than the record and budget say to 0.11 better, and is within 0.05
+  for every school in 23 of the 33. It is bad news when luck matters more than here (0.03 SD at a luck SD of
+  1.0, 0.09 to 0.14 at 1.5) or fit matters less, and good news in the reverse cases. That is the same rule as
+  the base model's (`../0_base/RESULTS.md`, result 1). Money settings move it by 0.07 or less, unless schools
+  can nearly always match, when it is up to 0.09 worse at rich and top hirers.
 - So the earlier advice, "discount an available coach whose school could have afforded to keep them",
   is not supported once records and budgets are compared exactly. A budget-adjusted reading of the
   record is enough (finding 5).

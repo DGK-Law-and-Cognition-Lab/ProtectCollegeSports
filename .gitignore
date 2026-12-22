@@ -7,3 +7,7 @@ __pycache__/
 *.pyc
 .pytest_cache/
 .DS_Store
+
+# Recruiting and team-strength data whose owners state no license to republish. real_hires/class_check.py reads
+# them; its docstring says where they come from.
+real_hires/local_data/

@@ -54,12 +54,20 @@ and top (97th). The first three parts below are for one hiring school whose riva
 ### Now: current rules
 
 Each day a school with an opening decides whether to hire the best coach it can get or wait for coaches
-still in the playoff. Two forces drive the choice:
+still in the playoff. Three things drive the choice:
 
 - **The better coaches are still coaching.** Coaches whose teams reach the playoff tend to be better, and
-  they come free later. A coach who is free early is often one his school chose not to keep, and a record
-  mixes talent, the school's budget and luck: the coaches schools hire come in 0.04 to 0.08 SD below what
-  their records suggest.
+  they come free later.
+- **A record overstates the coach, but being available says little about him.** A record mixes talent, the
+  school's budget and luck. A school that picks the best record and takes it at its word overrates its hire
+  by about 0.4 SD (poor school) to 1.0 SD (rich and top; `2_money/RESULTS.md`, finding 5). Allow for the
+  budget and the luck and the gap is gone: the coaches schools hire are 0.04 to 0.08 SD better than their
+  records and budgets predict. In the simplest model, where a school can always match an offer, a coach it lets go is
+  0.15 SD worse than others with the same record (`0_base/`). Once money decides who can be kept, that
+  difference is about zero. Across 33 settings it runs from 0.14 SD worse to 0.11 better, and it is bad news
+  when records are mostly luck (`2_money/available.json`).
+  With rivals the sitting head coaches schools hire are 0.02 to 0.03 SD better than their records and budgets
+  predict, and the Act does not change that (`4_rivals/who.json`).
 - **Waiting costs time.** Today a coach hired mid-playoff can start the new job at once. But the later the
   hire, the more the school risks missing the Dec 2-4 signing period and the portal, which opens Jan 4.
 
@@ -154,6 +162,11 @@ sitting head coaches.
   The same holds at a $15M ceiling. From $20M up its offer under them goes round in a cycle instead of
   settling, and what they cost its coaching side depends on where the cycle is: at $20M, from about
   nothing to 0.07 SD, as much as the ban.
+
+- **Letting a waiting coach do limited work would save more than half of the ban's cost:** 56% (top school)
+  to 69% (poor), leaving 0.02 to 0.04 SD. He would recruit in the December signing period, talk to his new
+  team's players and hire staff, but not run the team. It saves far less if he can do only half of that work,
+  above all at rich and top schools (`4_rivals/fix.py`).
 
 Change against current rules, with rivals, SD: **coaching side / overall value**.
 
@@ -354,8 +367,10 @@ Other folders:
   `contracts.json`, what 50 coaches' contracts say about being fired; `figures.py` → R1-R3; `RESULTS.md`.
 - `4_rivals/` has the usual files plus `calibrate.py` → `calibration.json`, which fits its one setting
   (how good the candidates who are not sitting head coaches are) to the real share of sitting head
-  coaches; `findings.py`, the findings its sweep checks; and `ceiling.py` → `ceiling.json`, which picks
-  offers again and reruns five sets of rules at salary ceilings of $15M, $20M and none.
+  coaches; `findings.py`, the findings its sweep checks; `ceiling.py` → `ceiling.json`, which picks
+  offers again and reruns five sets of rules at salary ceilings of $15M, $20M and none; `who.py` →
+  `who.json`, which compares the coaches hired with their records; `fix.py` → `fix.json`, a change to the
+  ban; and `prices.py` → `prices.json`, the ban and that change at other prices of lost time.
 - `5_firing/` has the usual files plus `calibrate.py` → `calibration.json`, which fits how often and when
   schools fire to the real firings of five seasons; `payout_check.py` → `payout_check.json`, which asks how
   hard buyouts bite, given the buyouts of coaches really fired; `steps.py` → `steps.json`, which reruns the
@@ -377,8 +392,8 @@ thread figures, one piece at a time. Logs go to `logs/`; `JOBS` sets the workers
 (default 4). Each worker uses one math thread (numpy would otherwise start about 12 per worker);
 `run_all.sh` sets this, and so does every script that starts workers, when run on its own. The full run
 took about an hour on a 12-core Mac with `JOBS=6` and little else running; the calendar sweep is about
-half of it. Piece 4 adds about six hours with `JOBS=3` (its calibration, run, sweep and salary-ceiling
-check); each of its workers needs under 2 GB. Piece 5 adds about an hour and a half with `JOBS=3`.
+half of it. Piece 4 adds about eight and a half hours with `JOBS=3` (its calibration, run, sweep, salary-
+ceiling check, and the runs on hired coaches, the change to the ban and prices); each of its workers needs under 2 GB. Piece 5 adds about an hour and a half with `JOBS=3`.
 
 To run part of it, name the pieces: `./run_all.sh 3_calendar analytic`, or `./run_all.sh tests`. Pieces
 read only their own results, so any order works, with these exceptions: `analytic` and `real_hires` read
@@ -478,6 +493,8 @@ piece's `RESULTS.md`; sweep counts are out of the settings tried.
 | Rivals make rich and top schools hire on Dec 1 more often, and take coaches still playing more often | `4_rivals` V2 | `rival_effect["Current rules"][school]["dec1"]`, `["playing"]` | rivals findings 1-2: 15 of 15 |
 | Rivals cost every school value, most of it talent | not drawn | `rival_effect["Current rules"][school]["net"]`, `["theta"]` | rivals finding 3: 15 of 15 |
 | With rivals the ban still costs every school 0.06-0.08 SD on today's calendar | `4_rivals` V3 | `ban_effect["Today's calendar"][school]["rivals"]` | rivals finding 4: 14 of 15 (too close to call if every coordinator's team is done by Dec 1) |
+| Limited work for a waiting coach saves 56% to 69% of the ban's cost; half as much work saves 6% to 46% | not drawn | `4_rivals/fix.json` `vs_ban[version][school]["coach"]` | nine versions, each with its offers picked again |
+| Hired head coaches are 0.02-0.03 SD better than their records and budgets predict, with or without the Act | not drawn | `4_rivals/who.json` `rules[rule set]["hired"]` | `2_money/available.py`: the sign turns if records are mostly luck |
 | With rivals the calendar sections are worth little, and no longer pay for the ban at rich and middle schools | `4_rivals` V3 | `calendar_effect`, `ban_effect["Calendar sections"]`, `vs_current["rivals"]` | rivals findings 5-6: 15 and 14 of 15 (finding 6 too close to call with less at stake on signing days) |
 | With rivals, rich schools offer the $13M salary ceiling under every set of rules; poor and middle offers barely matter and do not always settle | not drawn | `4_rivals/results.json` `info[rules]["offers"]`, `["offer_search"]` | not swept: the sweep holds offers at these |
 | With rivals, rich and top schools bid to a salary ceiling of $15M or $20M too, and with none the bidding never settles; the money rules barely touch the rich school's coaching side at $13M and $15M, but at $20M its offer under them cycles and they cost it 0 to 0.07 SD, depending on where the cycle is | not drawn | `4_rivals/ceiling.json` `info[ceiling][rules]["offers"]`, `money_rules[ceiling][school]`, `cycle["points"]` | four ceilings, $13M to none (not a sweep of made-up settings) |

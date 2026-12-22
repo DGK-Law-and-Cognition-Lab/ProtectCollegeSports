@@ -161,6 +161,45 @@ schools owed $673M on Dec 1, 2026. A year of all their pay is $172M. A year of t
 does not define the term, so which of the last two is the limit is a legal question, and parties to future
 contracts can choose the label.
 
+## What lost time is worth
+
+The rivals model puts two prices on the time the ban takes. A week without a working coach costs 0.02 SD of
+coaching talent, and missing the whole December signing period costs 0.06 SD. Both were my assumptions. No study
+measures either one, so this section says what indirect evidence allows.
+
+**Turning places into SD.** One SD of coaching talent is worth about 3.5 points of team rating a season, from
+Berry and Fowler (2021), who find that coaches explain 0.294 of the variation in scoring margin. The model's own
+settings imply 6.2 points. Pifer and Huml (2019) find that each national place a recruiting class loses costs
+0.039 to 0.045 points once that class are juniors. That link is no longer significant when they control for teams
+drifting back to average.
+
+**The signing period.** `class_check.py` compares each new coach's first high school class with the school's
+previous two, for 139 of the 144 hires.
+
+| Comparison | Places lost | 95% range |
+|---|---|---|
+| New coach, against teams that kept theirs | 12.4 | 8.0 to 16.8 |
+| Hired before signing opened (85) | 9.2 | 3.4 to 15.0 |
+| Hired on or after the first day (54) | 17.6 | 11.5 to 23.6 |
+| The gap between those two | 8.4 | 0.2 to 16.6 |
+| The same gap among hires only, with the school's tier controlled | 5.6 | -4.5 to 15.7 |
+
+A gap of 5.6 to 8.4 places is worth about 0.04 to 0.11 SD in that class's junior season. Freshmen play less, so
+the cost next season is probably lower. The average drop in Pifer and Huml (3.7 places, before the December
+period existed) gives 0.02 to 0.05. So 0.06 is within the evidence but not pinned down by it, and zero cannot be
+ruled out. Schools that hire late may also differ in ways this does not control for.
+
+**The week.** Here there are only bounds. Pifer and Huml find that a change of coach has no clear average effect
+in the first season (0.93 points up, with a standard error of 0.69). If the low end of that range came entirely
+from three weeks with no coach, a week would cost 0.02 to 0.04 SD. The data here cannot settle it: next
+season's rating is 3.3 points lower after a late hire, with a standard error of 2.8.
+
+**What follows.** `../4_rivals/prices.py` reruns the ban with the week at 0, 0.02 and 0.05, and the signing period
+at 0, 0.02, 0.06 and 0.10.
+
+Sources: [Berry and Fowler 2021](https://doi.org/10.1126/sciadv.abe3404);
+[Pifer and Huml 2019](https://doi.org/10.3233/jsa-190362), Tables 5, 6, 9 and 10.
+
 ## What this means for the model's answers
 
 - **The ban's cost to rich and top schools is probably understated.** The model puts it at about 0.07 SD,
@@ -228,6 +267,8 @@ contracts can choose the label.
   bar and delay).
 - `contracts.py` → `contracts.json` (the counts and medians in findings 6-8). It takes a second and needs no
   model run.
+- `class_check.py` → `class_check.json` (hire dates against first recruiting classes). Its two input files are
+  not in the repository, because their owners state no license to republish; the script says where to get them.
 - `figures.py` → `figures/R1_model_vs_real.png` (seven measures by tier, real against model),
   `figures/R2_sec110_delays.png` (each 2024-25 and 2025-26 hire Sec. 110 would have barred) and
   `figures/R3_base_salary.png` (owed if fired, one year of all pay and one year of base, 21 coaches).
