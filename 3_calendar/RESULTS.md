@@ -1,6 +1,6 @@
 # Piece 3, calendar: the real 2026-27 dates and the coaching ban
 
-Part of the route in `../README.md` (start there). Built on the money piece (`../2_money/`). Files here: `calendar_model.py` (the model and the 11 scenarios), `findings.py` (the findings the sweep tests), `run.py` → `results.json`, `sweep.py` → `sweep.json`, `versions.py` → `versions.json` (the whole Act, Senate and House versions), `figures.py` → `figures/` (C1-C7). Why the ban costs what it does, as a formula: `../analytic/ANALYTIC.md`.
+Part of the route in `../README.md` (start there). Built on the money piece (`../2_money/`). Files here: `calendar_model.py` (the model and the 11 scenarios), `findings.py` (the findings the sweep tests), `run.py` → `results.json`, `sweep.py` → `sweep.json`, `versions.py` → `versions.json` (the whole Act: the Senate's first version, and the House version, which became the final Act), `figures.py` → `figures/` (C1-C7). Why the ban costs what it does, as a formula: `../analytic/ANALYTIC.md`.
 All sizes come from **made-up settings**. Read the directions and rough sizes, not the exact numbers.
 
 ## In one paragraph
@@ -14,8 +14,8 @@ does. Poor schools' coaches mostly come from bowl teams, and under the ban a bow
 Dec 2-4 signing period whatever the playoff schedule. So the gap memo's claim holds only for schools that
 hire playoff coaches: a binding calendar removes the part of the ban's cost that comes from the playoff,
 and nothing else. Counting the whole Act (the ban, the bill's own calendar sections and its money rules),
-the rich and top schools gain 0.24 and 0.41 SD and the poor school still loses 0.07; the House version
-gives nearly the same answer (finding 9).
+the rich and top schools gain 0.24 and 0.41 SD and the poor school still loses 0.07; the House version,
+which both chambers have now passed, gives nearly the same answer (finding 9).
 
 **Changed Dec 15, 2026.** Two changes, both approved by David:
 (1) a coach who is named but cannot work yet now gives no help (`named_helps` = 0, was 0.5), because
@@ -166,14 +166,15 @@ in every other scenario but the Act, where it offers $8.3M (1.0); top $13M every
    every school uses the fund needs several schools competing (piece 4). The fund is modeled as money
    for any player; Sec. 114(a)(2) limits it to keeping current players, so the gain is probably
    overstated. "The Act as written" here is the ban plus the money rules on today's calendar: it leaves
-   out the bill's own calendar sections (Secs. 206 and 117). Finding 9 runs the whole Act, Senate and
-   House versions.
+   out the bill's own calendar sections (Secs. 206 and 117). Finding 9 runs the whole Act, in the
+   Senate's first version and in the House version, which is the final Act.
 8. **Waiting is worth a lot, and more under the ban.** The best plan beats hiring on Dec 1 by 0.08
    (poor) to 0.14 SD (rich and top) under current rules, and by 0.11 to 0.21 under the ban. Rich and top
    schools hire after the portal closes (after Jan 13) in about a sixth of searches (17% and 18%),
    taking a semifinal or final loser and giving up some roster value for talent.
-9. **The whole Act, Senate and House versions** (figure c7; `versions.py` → `versions.json`, added Dec 17).
-   The House passed the bill with changes on Dec 15, 2026: a buyout limit (new Sec. 114(e)(3): under one
+9. **The whole Act: the Senate's first version and the final Act** (figure c7; `versions.py` →
+   `versions.json`). The House passed the bill with changes on Dec 15, 2026, and the Senate accepted them on
+   Dec 19-20, so "House" below means the final Act. The changes: a buyout limit (new Sec. 114(e)(3): under one
    year's base salary at schools with over $80M in athletics revenue) and a delay of the pay rules to
    Jan 1, 2028. `versions.py` runs the whole Act in each version on the same seasons as `run.py`; the
    four scenarios both scripts run match exactly. Net value against current rules, SD:
@@ -193,7 +194,7 @@ in every other scenario but the Act, where it offers $8.3M (1.0); top $13M every
    - The poor school still loses 0.06 to 0.07 SD, and the middle school gains a little (+0.03 to +0.04).
      The calendar sections cannot move the Dec 2-4 signing period past the bowls, and the fund adds room
      above the revenue-sharing cap, which poor and middle schools' budgets do not reach.
-   - The House buyout limit barely matters. It changes any school's value by 0.012 SD or less in every
+   - The buyout limit, on what a coach owes when he leaves, barely matters. It changes any school's value by 0.012 SD or less in every
      combination, and the ban's cost by -0.006 to +0.005 (within the margins). It helps the poor school
      most (+0.006 to +0.012): coaches leaving $80M+ schools get cheaper to hire. The model reads the limit
      generously, as one year of the coach's whole pay; the bill says base salary, often only part of it.
@@ -208,8 +209,8 @@ in every other scenario but the Act, where it offers $8.3M (1.0); top $13M every
      ban alone. These rows have no fund: the House delays the Act's ban on paying above the cap,
      which the fund is an exception to, and keeps the settlement's limit in force (see Limits). In
      practice the only hiring season before 2028 is this winter's, whose playoff and portal dates are
-     set, and the buyout limit does not reach contracts already signed. So for this winter the House
-     version is the ban alone (-0.105, -0.071, -0.069, -0.070).
+     set, and the buyout limit does not reach contracts already signed. So for this winter the final
+     Act is the ban alone (-0.105, -0.071, -0.069, -0.070).
    - **The coaching side and the money, apart** (`split` in `versions.json`, added Dec 17). Each change
      against current rules splits exactly into the hire's talent, its roster effect (recruits and players
      gained or lost, mostly by when the coach starts; the key is `timing`) and money (the coach's pay,
@@ -290,11 +291,11 @@ model implies. Schools outside the power conferences come closer to the model's 
   of 2 to 5 weeks that starts after the sport's last game, and Sec. 118 shields such rules from antitrust
   suits. The "Jan 8 end" and "portal after final" calendars are what happens if the conferences take them
   up.
-- The House buyout limit is modeled as one year of the coach's whole salary at schools above the 50th
+- The final Act's buyout limit is modeled as one year of the coach's whole salary at schools above the 50th
   budget percentile (the model's stand-in for $80M in athletics revenue), applied to every contract as if
   all had been rewritten. The bill says base salary and reaches new contracts; finding 9's bound (no
-  buyouts at all) covers any tighter reading. Its limit on what a school owes a fired coach is not
-  modeled: the model has no firing.
+  buyouts at all) covers any tighter reading. The same rule also limits what a school owes a fired
+  coach. This piece has no firing; piece 5 (`../5_firing/`) adds it.
 - The House's 2028 delay (new Sec. 114(d), read in the House-passed text on Dec 17) names only the Act's
   ban on paying players above the cap (114(a)(1)(A)) and the third-party certifications (114(c)), and says
   nothing in it affects the settlement's Benefits Pool Limit. It does not name the fund, but the fund is an
@@ -311,8 +312,8 @@ model implies. Schools outside the power conferences come closer to the model's 
 - `run.py` → `results.json`: main runs (10,000 seasons per cell, the same seasons in every scenario; each
   school's offer picked on 3,000 separate tuning seasons).
 - `sweep.py` → `sweep.json`: the sweep.
-- `versions.py` → `versions.json`: both versions of the Act, on today's calendar and with the calendar
-  sections, with the House buyout limit and its bound, and each result split into talent, roster and
+- `versions.py` → `versions.json`: the Senate's first version and the final Act (the House version), on
+  today's calendar and with the calendar sections, with the leaving-buyout limit and its bound, and each result split into talent, roster and
   money (finding 9).
 - `findings.py`: the findings tested in the sweep.
 - `figures.py` → `figures/`:
@@ -322,4 +323,4 @@ model implies. Schools outside the power conferences come closer to the model's 
   - c4: the ban's cost under the real calendar vs binding calendars
   - c5: share of playoff coaches hired and share who must wait to start
   - c6: which findings hold across made-up settings
-  - c7: the whole Act, Senate and House versions, and what the House buyout limit adds
+  - c7: the whole Act, the Senate's first version and the final Act, and what the leaving-buyout limit adds

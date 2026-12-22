@@ -82,7 +82,7 @@ class MoneyParams:
                                     #   "donations also capped", which is not in the bill
     limit_b: float = 0.5            # budget percentile above which a school counts as having over $80M in
                                     #   athletics revenue (made up). Used by the donation what-if and the
-                                    #   House version's buyout limit
+                                    #   final Act's buyout limit
     # --- the current school's counteroffer ---
     keep_lo: float = 2.0            # $M it adds per unit of its value estimate, poorest school
     keep_hi: float = 8.0            #   ... richest school
@@ -100,8 +100,8 @@ class MoneyParams:
     bo_sd: float = 0.4              # spread of buyouts (log scale)
     bo_years: float = 2.0           # years over which the buyout hits the budget
     bo_limit: float = np.inf        # most a buyout can be, in years of the coach's salary, for a coach leaving a
-                                    #   school above limit_b. No limit under current rules or the Senate text;
-                                    #   house_buyouts() sets the House version's limit
+                                    #   school above limit_b. No limit under current rules or the Senate's first
+                                    #   version; house_buyouts() sets the final Act's limit
     # --- what player money buys ---
     v_a: float = 0.6
     v_x0: float = 4.0
@@ -188,7 +188,7 @@ def add_money(p, mp, c, rng):
     noise = rng.normal(0, mp.bo_sd, b.shape)
     load = np.where(exo, 0.0, mp.bo_load * est / sd_est)
     bo = mp.bo_mult * S_o * np.exp(load + noise - 0.5 * mp.bo_sd**2)
-    # House version only: buyouts at schools over the $80M line held to bo_limit years of salary (no effect at inf)
+    # final Act only: buyouts at schools over the $80M line held to bo_limit years of salary (no effect at inf)
     bo = np.where(b >= mp.limit_b, np.minimum(bo, mp.bo_limit * S_o), bo)
     c.update(est=est, exo=exo, S_o=S_o, counter=counter, need=need, bo=bo, lbo=np.log1p(bo))
     return c
@@ -554,13 +554,13 @@ def offer_sizes(mp, b):
 
 
 def house_buyouts(mp, years=1.0):
-    """The House version's buyout limit (new Sec. 114(e)(3), in the House manager's amendment passed Dec 15,
-    2026; not in the Senate text). At a school with over $80M in athletics revenue (here: budget percentile
+    """The final Act's limit on leaving buyouts (new Sec. 114(e)(3)(B)(i), added by the House on Dec 15, 2026,
+    and accepted by the Senate on Dec 19-20; not in the Senate's first version). At a school with over $80M in athletics revenue (here: budget percentile
     limit_b or more), a coach's contract may not carry a buyout unless it is less than his average annual
     base salary. The model has one salary per coach, so the limit is `years` times that salary: the
     generous reading, since base salary is often only part of a coach's pay. It applies to every contract,
     as if all had been rewritten; the rule reaches new contracts, so it would take years to get there. The
-    rule also limits what a school owes a coach it fires; the model has no firing, so that is left out."""
+    rule also limits what a school owes a coach it fires: that is in piece 5 (../5_firing/), which adds firing."""
     return replace(mp, bo_limit=years)
 
 

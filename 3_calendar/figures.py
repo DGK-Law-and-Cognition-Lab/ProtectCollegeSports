@@ -275,7 +275,7 @@ def fig6_robustness(findings):
 
 # ----------------------------------------------------------------------------
 def fig7_versions():
-    """The whole Act in its Senate and House versions (versions.json), and what the House buyout limit adds."""
+    """The Senate's first version and the final Act (versions.json), and what the leaving-buyout limit adds."""
     path = os.path.join(HERE, "versions.json")
     if not os.path.exists(path):
         return
@@ -283,9 +283,9 @@ def fig7_versions():
     nm = V["names"]
     ban, senate, h_pre, h_post = nm["ban"], nm["senate"], nm["house_pre"], nm["house_post"]
     A = [(ban, "Ban alone (Sec. 110)"),
-         (senate, "Senate version: ban + Jan 8 end + portal after final + money rules"),
-         (h_pre, "House version before 2028: ban + calendar sections + buyout limit, no money rules"),
-         (h_post, "House version from 2028: all of it + buyout limit")]
+         (senate, "Senate's first version: ban + Jan 8 end + portal after final + money rules"),
+         (h_pre, "Final Act before 2028: ban + calendar sections + buyout limit, no money rules"),
+         (h_post, "Final Act from 2028: all of it + buyout limit")]
     B = [("Current rules", "On its own"), ("Sec. 110 ban", "With the ban"),
          ("Ban + calendar sections", "With the ban and the calendar sections"), ("Whole Act", "With the whole Act")]
     fig, axes = plt.subplots(1, 2, figsize=(13, 4.8))
@@ -295,7 +295,7 @@ def fig7_versions():
             (axes[0], A, lambda k, h: V["vs_current"][k][h]["net"], SER[:4],
              "A. Each version of the bill against current rules", "Value of the hire, change vs current rules (SD)"),
             (axes[1], B, lambda k, h: V["buyout_effect"][k][h]["net"], [SER[4], SER[5], SER[6], SER[7]],
-             "B. What the House buyout limit adds (note the much smaller scale)",
+             "B. What the limit on leaving buyouts adds (note the much smaller scale)",
              "Value of the hire, with minus without the limit (SD)")):
         for j, ((k, lab), col) in enumerate(zip(rows, cols)):
             d = [get(k, h) for h in HIRERS]
@@ -315,12 +315,12 @@ def fig7_versions():
     axes[0].set_ylim(lo * 1.1, max(0.6, axes[0].get_ylim()[1]) * 1.05)
     axes[1].set_ylim(-0.034, 0.026)           # room below zero for the legend
     axes[1].legend(fontsize=7.5, loc="lower left", ncol=1)
-    fig.suptitle("The whole Act, Senate and House versions, for one hiring school whose rivals do not respond",
+    fig.suptitle("The whole Act, first and final versions, for one hiring school whose rivals do not respond",
                  x=0.01, ha="left", fontweight="bold")
     fig.tight_layout(rect=(0, 0.06, 1, 0.95))
-    footer(fig, "Bars: 95% margins, same simulated seasons in every scenario. Buyout limit (House only): under one "
-                "year's salary at schools over $80M in athletics revenue,\napplied to every contract. House before 2028 "
-                "has no retention fund: the House delays the ban on pay above the cap, which the fund is an exception to.")
+    footer(fig, "Bars: 95% margins, same simulated seasons in every scenario. Buyout limit (final Act): what a "
+                "coach owes when he leaves,\nunder one year's salary at schools over $80M, applied to every contract. The "
+                "final Act has no retention fund before 2028: it delays the ban on pay above the cap, which the fund is an exception to.")
     fig.savefig(os.path.join(FIG, "c7_senate_and_house_versions.png"))
     plt.close(fig)
 

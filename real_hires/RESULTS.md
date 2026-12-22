@@ -2,6 +2,7 @@
 
 Part of the route in `../README.md` (start there). Checks piece 3 (`../3_calendar/`) under current rules.
 Files here: `hires.csv`, `postseason.csv` and `calendar.csv` (the data, each row with its source);
+`departures.csv` and `fire_buyouts.csv` (when jobs opened and what fired coaches were owed, used by piece 5);
 `compare.py` → `compare.json` and `hire_days.csv`; `figures.py` → `figures/` (R1-R2).
 
 ## In one paragraph
@@ -34,6 +35,15 @@ losing its coach to another school. The model's school has no one to lose him to
 - **Postseason (`postseason.csv`).** Every bowl, College Football Playoff game and conference
   championship game, 2021 to 2025 seasons, from Wikipedia's season and bowl articles. The five 2021 bowls
   that were canceled are left out.
+- **Departures (`departures.csv`).** Every FBS head coach who left a job, for the 2021 season through
+  Dec 19, 2026: 170 rows with the date, the reason as Wikipedia's season pages give it, and the coach
+  who followed. Each is coded as fired (95), hired as a head coach by another FBS school (46) or other (29:
+  retired, resigned, died, or left for another kind of job). The four listed only as "parted ways" are
+  coded as fired.
+- **Firing buyouts (`fire_buyouts.csv`).** What 26 coaches fired in the 2025 and 2026 seasons were owed, with
+  pay, payment terms and whether a new job reduces it, where the reports give them. From news reports, one
+  source per row. It is not a random sample: large buyouts get reported and small ones often do not (one row
+  is a school outside the power conferences with both numbers known).
 - **Calendar (`calendar.csv`).** Each cycle's early signing period (with a source), the last Saturday of
   the regular season, and the Army-Navy date. The signing period moved from Dec 15-23 (2021 to 2023) to
   Dec 3-6 (2024 and 2025), close to the model's Dec 2-4.
@@ -135,8 +145,8 @@ would have lasted.
 - How good the hires turned out to be.
 - The ban itself: no hire in the data was made under it.
 - When each job opened. The model's search starts on Dec 1 for every school. Real openings range from
-  October firings to February departures, and one hire can open another job. A vacancy-date column
-  would separate how fast schools search from when their jobs open.
+  September firings to February departures, and one hire can open another job. The dates are in
+  `departures.csv`; piece 5 (`../5_firing/`) uses them, and this check does not.
 
 ## Limits
 
@@ -163,6 +173,7 @@ would have lasted.
 - `hires.csv`: one row per hire. Columns: the hiring school and conference, the hire date, the previous
   job (team, conference, title, and a code in `prev_kind`), `internal`, `date_check` (`checked` against
   the coach's article or a release; `table` = the table's own date), and the source.
+- `departures.csv`: one row per departure. `fire_buyouts.csv`: one row per fired coach with a reported buyout.
 - `postseason.csv`: every bowl, playoff and conference title game, 2021 to 2025 seasons.
 - `calendar.csv`: signing periods (with sources), regular-season ends, Army-Navy dates.
 - `compare.py` → `compare.json` (real and model measures; real shares with 95% Wilson intervals) and

@@ -1,16 +1,18 @@
 # Coaching-search models of the Protect College Sports Act
 
-Simulations of how a college football program hires a head coach under three sets of rules: the rules in
-force today, the Protect College Sports Act of 2026 (S. 4668) as the Senate passed it, and the Act as the
-House passed it on Dec 15, 2026. Built for an economics and law-review piece. Every number comes from
-made-up settings: read directions and rough sizes, not forecasts.
+Simulations of how a college football program hires, and fires, a head coach under three sets of rules: the
+rules in force today, the Protect College Sports Act of 2026 (S. 4668) as the Senate first passed it, and
+the final Act. The final Act is the House version of Dec 15, 2026, which the Senate accepted on Dec 19-20;
+it awaits the President's signature. In the results files it is called "House version". Built for an
+economics and law-review piece. Every number comes from made-up settings: read directions and rough sizes,
+not forecasts.
 
 Start here. This page gives the question, the answer under each set of rules, which answer applies when,
 and where each number lives.
 
 ## The question
 
-**How does each version of the Act change the head coach a school ends up with, by school budget? And does
+**How does the Act change the head coach a school ends up with, by school budget? And does
 it work through when the coach can start (Secs. 110, 206 and 117) or through what the school can pay
 (Sec. 114)?**
 
@@ -74,9 +76,9 @@ than the model says (65% of their hires, against 42%) and other schools less oft
 The likely reason is rivals (`real_hires/`). With them, the model's rich schools hire on Dec 1 as real
 ones do, and Sec. 110 would bar 47% of all hires, against 48% in the real seasons (`4_rivals/`).
 
-### Senate version
+### The Senate's first version
 
-The Act works through three channels.
+Superseded, but it shows the Act's three channels at full strength from the first day.
 
 1. **The ban (Sec. 110) turns waiting into delay.** A coach still coaching his old team may not do
    head-coach work for the new school until the later of the two schools' seasons ends. On today's
@@ -96,20 +98,22 @@ The Act works through three channels.
    without the fund, and its coaching side falls 0.04 SD. The top school keeps its $13M offer. The fund's
    whole gain is player money: +0.12 SD for the rich school, +0.25 for the top school.
 
-### House version
+### The final Act (the House version)
 
 The same ban and calendar sections, plus two changes.
 
-- **A buyout limit (new Sec. 114(e)(3)).** At schools with over $80M in athletics revenue, a coach's
-  contract may not carry a buyout of a year's base salary or more. It barely matters: 0.02 SD or less for
-  any school. It helps the poor school most, because coaches leaving big schools get cheaper to hire. It
-  reaches only contracts signed after the Act.
-- **The pay rules wait until Jan 1, 2028 (new Sec. 114(d)).** The House delays the Act's ban on paying
+- **Limits on two buyouts (new Sec. 114(e)(3)).** At schools with over $80M in athletics revenue, a new
+  contract may not make a coach who leaves early owe a year's base salary or more, or promise a fired coach
+  that much. The limit on leaving barely matters: 0.02 SD or less for any school. It helps the poor school
+  most, because coaches leaving big schools get cheaper to hire. The limit on firing is under **With
+  firing** below. Both reach only contracts signed after the Act, which gives them no start date of their
+  own.
+- **The pay rules wait until Jan 1, 2028 (new Sec. 114(d)).** The final Act delays its ban on paying
   players above the cap and keeps the settlement's own limit in force. The fund is an exception to that
   ban, so it cannot be used before 2028; the House Rules Committee describes the amendment the same way.
-  The fund's nine years still count from enactment, so in the House version it runs about eight.
+  The fund's nine years still count from enactment, so it runs about eight.
 
-From 2028 the House version matches the Senate's, with one difference. The rich school cuts its offer
+From 2028 the final Act matches the Senate's first version, with one difference. The rich school cuts its offer
 further, to $8.3M, so its coaching side is lower (+0.06 against +0.11) and its player money higher. That
 pick rests on a near tie: the rich school's offers are within about 0.02 SD of each other in overall
 value, and with no buyouts at all it picks $13M again. So the rich school's split between coach and
@@ -154,9 +158,9 @@ Change against current rules, with rivals, SD: **coaching side / overall value**
 |---|---|---|---|---|
 | Ban alone | -0.066 / -0.061 | -0.067 / -0.066 | -0.073 / -0.073 | -0.081 / -0.081 |
 | Ban + money rules, today's calendar | -0.069 / -0.068 | -0.069 / -0.069 | -0.075 / +0.055 | -0.078 / +0.177 |
-| Ban + money rules + buyout limit, today's calendar | -0.059 / -0.063 | -0.050 / -0.073 | -0.075 / +0.063 | -0.081 / +0.177 |
-| Whole Act (Senate version) | -0.045 / -0.043 | -0.039 / -0.063 | -0.029 / +0.093 | +0.073 / +0.324 |
-| Whole Act + buyout limit (House version from 2028) | -0.049 / -0.042 | -0.036 / -0.062 | -0.029 / +0.104 | +0.066 / +0.324 |
+| **Final Act from 2028, today's calendar** (ban + money rules + leaving-buyout limit) | -0.059 / -0.063 | -0.050 / -0.073 | -0.075 / +0.063 | -0.081 / +0.177 |
+| Senate's first version, with the calendar sections | -0.045 / -0.043 | -0.039 / -0.063 | -0.029 / +0.093 | +0.073 / +0.324 |
+| **Final Act from 2028, with the calendar sections** | -0.049 / -0.042 | -0.036 / -0.062 | -0.029 / +0.104 | +0.066 / +0.324 |
 | For reference: ban + calendar sections, no money rules | -0.047 / -0.045 | -0.044 / -0.066 | -0.027 / -0.030 | +0.072 / +0.072 |
 
 95% margins 0.003 to 0.015. Keys: `vs_current["rivals"][...][school]["coach"]` and `["net"]` in
@@ -165,16 +169,45 @@ next section are piece 3's, one school searching alone: read the two together. O
 agree on the ban's cost. They part where the calendar sections apply, and on what the money rules do to
 the rich school's coaching side.
 
+### With firing
+
+Piece 5 makes the openings themselves a choice. Each Sunday from Sep 13 to the season's end every school
+weighs its coach against what an opening is worth, net of the firing buyout. How often schools fire is
+set to the real rate; the model asks what changes when firing gets cheaper. The final Act caps the firing
+buyout at under a year's base salary at schools with over $80M in athletics revenue (new Sec.
+114(e)(3)(B)(ii)).
+
+- **Cheaper firing opens more jobs, but only a few.** In the main case, +0.7 firings and +0.9 openings a
+  season, on 15 and 26. The size depends on how hard buyouts bite: from +0.2 to +1.8 firings at $80M+
+  schools across the cases that fit the buyouts of coaches really fired.
+- **Whether jobs open earlier depends on the contracts.** With a buyout that is the same all season, the
+  average firing at $80M+ schools comes 0.7 days earlier. If buyouts drop at the season's end, schools
+  have a reason to wait and the cap removes it: 5 days earlier with a 15% drop, 12 with a 40% drop.
+- **The ban lowers firings, by about one a season**, because a December hire is worth less under it. In
+  the main case the ban and the cap together leave slightly fewer openings than today (-0.4); if buyouts
+  bite harder, more (+1.0).
+- **The calendar answers above stand.** In the main case the cap leaves the ban's cost to a school
+  unchanged (within 0.02 SD) and moves the share of hires Sec. 110 reaches by less than a point.
+- **Fired coaches are bad news, and hirers can see it.** They are 0.24 SD less talented than other
+  coaches with the same record and budget. No school in the model hires one (3 of 144 real hires were),
+  so more firings do not worsen the pool of coaches still in jobs.
+- **The cap's largest effect is on money.** Coaches fired in a season are owed about $79M instead of
+  $209M, once every contract at those schools is signed under it. The Act seems to spare contracts
+  already signed.
+
+Details, margins and limits: `5_firing/RESULTS.md`. The tables below hold openings fixed, as pieces 3 and
+4 do.
+
 ## Which numbers apply when
 
 Sec. 110 has no delayed start, so it applies as soon as the Act becomes law. The calendar sections apply
 only if the conferences take them up, and this season's playoff and portal dates are already set.
 
-| Hiring season | Senate version | House version |
+| Hiring season | Final Act | Senate's first version (superseded) |
 |---|---|---|
-| This winter (for the 2027 season), hires made after the Act becomes law | Ban + money rules, today's calendar | Ban alone: no fund for the 2027 roster, and the buyout limit does not reach contracts already signed |
-| Later seasons, if the conferences do not take up Secs. 206 and 117 | Ban + money rules, today's calendar | Ban + money rules + buyout limit, today's calendar |
-| Later seasons, if they do | Whole Act | Whole Act + buyout limit |
+| This winter (for the 2027 season), hires made after the Act becomes law | Ban alone: no fund for the 2027 roster, and the buyout limits do not reach contracts already signed | Ban + money rules, today's calendar |
+| Later seasons, if the conferences do not take up Secs. 206 and 117 | Final Act from 2028, today's calendar; the buyout limits phase in as contracts are signed | Ban + money rules, today's calendar |
+| Later seasons, if they do | Final Act from 2028, with the calendar sections | Whole Act |
 
 Change against current rules, SD: **coaching side / overall value**.
 
@@ -182,42 +215,44 @@ Change against current rules, SD: **coaching side / overall value**.
 |---|---|---|---|---|
 | Ban alone | -0.104 / -0.105 | -0.071 / -0.071 | -0.069 / -0.069 | -0.070 / -0.070 |
 | Ban + money rules, today's calendar | -0.104 / -0.105 | -0.071 / -0.071 | -0.111 / +0.064 | -0.071 / +0.184 |
-| Ban + money rules + buyout limit, today's calendar | -0.095 / -0.097 | -0.070 / -0.068 | -0.114 / +0.064 | -0.069 / +0.189 |
-| Whole Act (Senate version) | -0.072 / -0.073 | +0.037 / +0.030 | +0.114 / +0.238 | +0.156 / +0.408 |
-| Whole Act + buyout limit (House version from 2028) | -0.058 / -0.061 | +0.040 / +0.038 | +0.062 / +0.237 | +0.157 / +0.415 |
+| **Final Act from 2028, today's calendar** (ban + money rules + leaving-buyout limit) | -0.095 / -0.097 | -0.070 / -0.068 | -0.114 / +0.064 | -0.069 / +0.189 |
+| Senate's first version, with the calendar sections | -0.072 / -0.073 | +0.037 / +0.030 | +0.114 / +0.238 | +0.156 / +0.408 |
+| **Final Act from 2028, with the calendar sections** | -0.058 / -0.061 | +0.040 / +0.038 | +0.062 / +0.237 | +0.157 / +0.415 |
 | For reference: ban + calendar sections, no money rules | -0.072 / -0.073 | +0.037 / +0.030 | +0.155 / +0.149 | +0.157 / +0.157 |
 
-95% margins 0.004 to 0.013. Each school re-picks its offer under every set of rules. Keys: `split[...][school]["coach"]` and `vs_current[...][school]["net"]` in `3_calendar/versions.json`. With rivals,
-the rows with the calendar sections fall for every school but the top one, and the rich school's coaching
-side loses no more under the money rules than under the ban alone (see **With rivals** above).
+95% margins 0.004 to 0.013. Each school re-picks its offer under every set of rules. Keys:
+`split[...][school]["coach"]` and `vs_current[...][school]["net"]` in `3_calendar/versions.json`. With
+rivals, the rows with the calendar sections fall for every school but the top one, and the rich school's
+coaching side loses no more under the money rules than under the ban alone (see **With rivals** above).
 
 What this says about coaches:
 
 - **On today's calendar the Act lowers every school's coaching value, in both versions.** The fund cannot
   offset that on the coaching side. It only adds player money for rich and top schools.
 - **The calendar sections decide whether the Act helps or hurts coaching** at middle, rich and top
-  schools. They matter more than which version passes. With rivals they decide much less: schools hire
+  schools. They matter more than the House's changes did. With rivals they decide much less: schools hire
   before the playoff ends, and the Act lowers the coaching side at every school but the top one.
 - **The poor school loses in every row.**
-- **The versions differ most in the first season.** The Senate version gives rich and top schools the fund
-  at once: more overall value, but a worse coach at the rich school. The House version does not.
+- **The House's changes matter most in the first season.** The Senate's first version gave rich and top
+  schools the fund at once: more overall value, but a worse coach at the rich school. The final Act does not.
 
 One caution on the first-season row: schools hiring this winter started their searches without knowing
 the ban was coming, and the model assumes a school knows the rules from the start. Read that row as rough.
 
-## What the model says about each part of the bill
+## What the model says about each part of the Act
 
-| Part of the bill | Senate vs House | What the model finds | Depends on the $13M salary ceiling? |
+| Part of the Act | What the House changed | What the model finds | Depends on the $13M salary ceiling? |
 |---|---|---|---|
-| Sec. 110, coaching ban | Same | On today's calendar, lowers every school's coaching value by 0.07 to 0.10 SD, the poor school's most. Roster, not talent: missed signing days, days without a coach, a missed portal (`3_calendar` C3; `analytic/` A1) | Barely: the top school's cost is 0.070 SD with it, 0.082 without. With rivals the ban costs every school 0.05 to 0.09 SD of coaching side at every ceiling from $13M to none (`4_rivals/ceiling.json`) |
-| Sec. 206 (season ends by Jan 8 "to the extent practicable") and Sec. 117 (a protected transfer window only after the last game) | Same | Conditions on antitrust protection, not orders. On their own, a gain for rich and top schools (+0.16, +0.17 SD overall with both) and little for the poor school (+0.02). With the ban, they turn its cost into a gain for middle, rich and top schools, but the poor school still loses 0.07 (C4). With rivals most of the gain goes (+0.03 rich, +0.09 top), because schools hire before the playoff ends; with the ban, only the top school still gains (`4_rivals` V3) | Alone, no. With rivals and the ban, the top school's gain grows as the ceiling rises (+0.07 SD at $13M, +0.14 with none, where offers cycle), and from $15M up the rich school's loss is about zero; poor and middle schools lose 0.03 to 0.05 at every ceiling (`4_rivals/ceiling.json`) |
-| Sec. 114(a)(2), retention fund | Same amounts. The House delays the Act's ban on paying players above the cap (Sec. 114(a)(1)(A)) to Jan 1, 2028 and keeps the settlement's own limit in force (new Sec. 114(d)). The fund is an exception to that ban, so it cannot be used before 2028 | Improves no school's coach. The rich school moves money from coach to players: its offer falls ($13M to $10.4M in the Senate version, $8.3M in the House's) and so does its coaching side. The gain is player money: +0.12 to +0.18 SD for the rich school, +0.25 for the top school. The model lets the fund pay any player; the bill limits it to keeping current players, so the gain is probably overstated (`2_money` M5). With rivals the rich school keeps its $13M offer, so its coach does not get worse, and its player money is about the same (+0.12 SD in the Senate version) (`4_rivals`) | The rich school's cut holds at every ceiling from $10M to none; the top school's offer falls only at $20M or more (M9). With rivals, the money rules barely touch the rich school's coaching side at $13M and $15M. From $20M up its offer under them goes round in a cycle, and at $20M they cost its coaching side from about nothing to 0.07 SD, depending on where the cycle is. Its overall gain stays positive (+0.09 to +0.25 SD) (`4_rivals/ceiling.json`) |
-| Sec. 114(e)(1), $0.5M limit on coach pay from outside sources | Same | Changes nothing: donations are exempt, and the model has no other outside source | No |
-| New Sec. 114(e)(3), buyouts under a year's base salary at schools over $80M in athletics revenue | House only | Barely matters: moves any school's value by 0.012 SD or less and leaves the ban's cost where it was. Even no buyout at all at those schools moves value by 0.021 SD or less. Helps the poor school most (`3_calendar` C7, finding 9) | Not tested (run at $13M only) |
+| Sec. 110, coaching ban | Nothing | On today's calendar, lowers every school's coaching value by 0.07 to 0.10 SD, the poor school's most. Roster, not talent: missed signing days, days without a coach, a missed portal (`3_calendar` C3; `analytic/` A1) | Barely: the top school's cost is 0.070 SD with it, 0.082 without. With rivals the ban costs every school 0.05 to 0.09 SD of coaching side at every ceiling from $13M to none (`4_rivals/ceiling.json`) |
+| Sec. 206 (season ends by Jan 8 "to the extent practicable") and Sec. 117 (a protected transfer window only after the last game) | Nothing | Conditions on antitrust protection, not orders. On their own, a gain for rich and top schools (+0.16, +0.17 SD overall with both) and little for the poor school (+0.02). With the ban, they turn its cost into a gain for middle, rich and top schools, but the poor school still loses 0.07 (C4). With rivals most of the gain goes (+0.03 rich, +0.09 top), because schools hire before the playoff ends; with the ban, only the top school still gains (`4_rivals` V3) | Alone, no. With rivals and the ban, the top school's gain grows as the ceiling rises (+0.07 SD at $13M, +0.14 with none, where offers cycle), and from $15M up the rich school's loss is about zero; poor and middle schools lose 0.03 to 0.05 at every ceiling (`4_rivals/ceiling.json`) |
+| Sec. 114(a)(2), retention fund | Not the amounts, but the start: it delayed the Act's ban on paying players above the cap (Sec. 114(a)(1)(A)) to Jan 1, 2028 and kept the settlement's own limit in force (new Sec. 114(d)). The fund is an exception to that ban, so it cannot be used before 2028 | Improves no school's coach. The rich school moves money from coach to players: its offer falls ($13M to $10.4M in the Senate's first version, $8.3M in the final Act) and so does its coaching side. The gain is player money: +0.12 to +0.18 SD for the rich school, +0.25 for the top school. The model lets the fund pay any player; the bill limits it to keeping current players, so the gain is probably overstated (`2_money` M5). With rivals the rich school keeps its $13M offer, so its coach does not get worse, and its player money is about the same (+0.12 SD in the Senate's first version) (`4_rivals`) | The rich school's cut holds at every ceiling from $10M to none; the top school's offer falls only at $20M or more (M9). With rivals, the money rules barely touch the rich school's coaching side at $13M and $15M. From $20M up its offer under them goes round in a cycle, and at $20M they cost its coaching side from about nothing to 0.07 SD, depending on where the cycle is. Its overall gain stays positive (+0.09 to +0.25 SD) (`4_rivals/ceiling.json`) |
+| Sec. 114(e)(1), $0.5M limit on coach pay from outside sources | Nothing | Changes nothing: donations are exempt, and the model has no other outside source | No |
+| New Sec. 114(e)(3)(B)(i), what a coach owes when he **leaves**: under a year's base salary at schools over $80M in athletics revenue | Added it | Barely matters: moves any school's value by 0.012 SD or less and leaves the ban's cost where it was. Even no buyout at all at those schools moves value by 0.021 SD or less. Helps the poor school most (`3_calendar` C7, finding 9) | Not tested (run at $13M only) |
+| New Sec. 114(e)(3)(B)(ii), what a school owes when it **fires** a coach: same limit, same schools | Added it | Opens a few more jobs (+0.9 a season in the main case, +2.3 if every buyout dollar comes from players). Opens them earlier only if contracts let the buyout drop at the season's end. Cuts what fired coaches are owed by 62%. Leaves the ban's cost where it was (`5_firing` F2-F5) | Not tested (run at $13M only) |
 
-The $13M salary ceiling is the model's assumption about the coaching market, not part of either version.
-Bill text: [Senate-passed](https://www.govinfo.gov/content/pkg/BILLS-119s4668es/html/BILLS-119s4668es.htm),
-[House amendments](https://www.govinfo.gov/content/pkg/BILLS-119s4668eah/html/BILLS-119s4668eah.htm),
+The $13M salary ceiling is the model's assumption about the coaching market, not part of the Act.
+Bill text: [Senate's first version](https://www.govinfo.gov/content/pkg/BILLS-119s4668es/html/BILLS-119s4668es.htm),
+[House amendments, now the final Act's text](https://www.govinfo.gov/content/pkg/BILLS-119s4668eah/html/BILLS-119s4668eah.htm),
 [House Rules Committee page](https://rules.house.gov/bill/119/s-4668).
 
 ## What the model leaves out
@@ -226,16 +261,18 @@ Bill text: [Senate-passed](https://www.govinfo.gov/content/pkg/BILLS-119s4668es/
   offers can go round in a cycle (one school gains by outbidding the rest, or by undercutting them once
   all bid high), where real schools would settle into a spread of offers; the model picks one. Those
   offers are worth little to the schools posting them (`4_rivals/`).
-- **When openings appear.** Piece 4 opens every search on Dec 1 (plus openings left behind). Real
-  openings come over several weeks, which is the likely reason its middle and poor schools hire on Dec 1
-  too often (`4_rivals/`).
+- **Hires before December.** Openings come at their own dates in piece 5, but the hiring calendar starts on
+  Dec 1 in every piece, so no school can hire in November. Of 141 real hires with a known opening date, 11
+  came before Nov 26.
 - **The athlete question.** Who gets the fund's money, and where players go through the portal, are left
   for later. The model counts players only through what the hire gains or loses.
 - **Coordinators and other candidates, before piece 4.** Sec. 110 covers coordinators; pieces 0-3 have
   sitting FBS head coaches only. Of real hires from 2021-22 to 2025-26, 28% were sitting FBS head coaches
   and 37% coordinators; the rest were position coaches, FCS and NFL coaches, and people out of coaching
   (`real_hires/`). Piece 4 adds two such candidates per opening and matches both shares (`4_rivals/`).
-- **Firing.** The House buyout limit also caps what a school owes a fired coach; the model has no firing.
+- **Why schools fire as often as they do.** Piece 5 sets how often each type of school fires to the real
+  rate and asks what changes when firing gets cheaper. It also leaves out what coaches might ask for in
+  return for a smaller guarantee, such as higher pay (`5_firing/`).
 
 ## What kind of model this is
 
@@ -250,28 +287,33 @@ agent: each school's waiting rule is its best answer to the others' rules, found
 type's hiring moves (an equilibrium in waiting rules). Offers are then picked by turns too: each type
 moves to a better offer size if one is clearly better against the field, and the field settles again.
 
-Neither part has a closed form once players, money and a real calendar are added, so the models simulate.
+Piece 5 adds a second decision, at every school: whether and when to fire its coach. That is an
+optimal-stopping problem too, solved exactly, and it settles together with the hiring market: firings make
+the openings, and what an opening is worth decides who gets fired.
+
+None of this has a closed form once players, money and a real calendar are added, so the models simulate.
 The ban's cost does have one, given whom and when the school hires: see `analytic/`.
 
-## The route: five pieces, each adding one thing
+## The route: six pieces, each adding one thing
 
 | Piece | Folder | Adds | Answers |
 |---|---|---|---|
 | 0. Base | `0_base/` | Hidden talent, fit and luck; current schools keep the coaches they value; a 12-team playoff; a rule for when to stop waiting | What does "available" say about a coach? When does waiting pay? |
 | 1. Roster | `1_roster/` | Players who stay, leave or follow the coach, with the real portal window | What does hiring later cost in players? |
 | 2. Money | `2_money/` | Budgets, salaries, buyouts, counteroffers, one budget for coach and players; the Act's money rules (Sec. 114) | Whom can a school afford, and what do the money rules change? |
-| 3. Calendar | `3_calendar/` | The real 2026-27 dates, day by day; the coaching ban; other calendars; both versions of the Act | **The main question** |
+| 3. Calendar | `3_calendar/` | The real 2026-27 dates, day by day; the coaching ban; other calendars; the Senate's first version and the final Act | **The main question** |
 | Analytic check | `analytic/` | The ban's cost as a formula, checked against piece 3 | Why the ban costs what it does |
 | Real-hire check | `real_hires/` | The 144 FBS head-coach hires of 2021-22 to 2025-26, set against piece 3 under current rules | Do the model's schools hire like real ones? How often would Sec. 110 have reached a real hire? |
 | 4. Rivals | `4_rivals/` | Every opening of a season searching at once for the same coaches; openings left behind by coaches hired away; candidates who are not sitting head coaches; offers picked against rivals | What happens when rivals respond? Does the model now hire like real schools? |
+| 5. Firing | `5_firing/` | A firing decision at every school, on twelve Sundays from September to the season's end; a firing buyout; openings at their own dates; fired coaches in the pool | Does the Act's cap on firing buyouts open more jobs, and open them earlier? |
 
-Each piece's model imports the one before it and changes nothing in it:
-`base_model.py` ← `roster_model.py` ← `money_model.py` ← `calendar_model.py` ← `rivals_model.py`. When two pieces answer the
-same question, **use the later one**, because it has more of the world in it. For example, base finds a
-0.15 SD "available coaches are worse" discount; money finds it is about zero once a school's money, not
-just its view of the coach, decides whom it keeps. For the Act, **The answer** gives piece 3's tables
-and piece 4's beside them (**With rivals**); where they differ (the calendar sections, and what the money
-rules do to the rich school's coach), piece 4 has more of the world in it.
+Each piece's model imports the one before it and changes nothing in it: `base_model.py` ←
+`roster_model.py` ← `money_model.py` ← `calendar_model.py` ← `rivals_model.py` ← `firing_model.py`. When
+two pieces answer the same question, **use the later one**, because it has more of the world in it. For
+example, base finds a 0.15 SD "available coaches are worse" discount; money finds it is about zero once a
+school's money, not just its view of the coach, decides whom it keeps. For the Act, **The answer** gives
+piece 3's tables and piece 4's beside them (**With rivals**); where they differ (the calendar sections,
+and what the money rules do to the rich school's coach), piece 4 has more of the world in it.
 
 ## How each piece is built
 
@@ -291,21 +333,26 @@ Every piece folder has the same files, and data flows one way:
 | `figures.py` | Draws every figure from the JSON files; simulates nothing |
 | `RESULTS.md` | The findings in plain words, with numbers, figures and caveats |
 
-Scripts import model files, never other scripts. Each script says at the top what it reads, what it writes
-and how long it takes. Two pieces have one extra script each: `2_money/ceiling.py` → `ceiling.json`
-repeats the money piece's Act comparison at five salary ceilings (figure M9), and
-`3_calendar/versions.py` → `versions.json` runs both versions of the Act, on today's calendar and with the
-calendar sections, and splits each result into talent, roster and money (figure C7).
+Scripts import model files; from piece 4 on, some also share functions with their piece's other scripts.
+Each script says at the top what it reads, what it writes and how long it takes. Two pieces have one extra
+script each: `2_money/ceiling.py` → `ceiling.json` repeats the money piece's Act comparison at five salary
+ceilings (figure M9), and `3_calendar/versions.py` → `versions.json` runs the Senate's first version and
+the final Act, on today's calendar and with the calendar sections, and splits each result into talent,
+roster and money (figure C7).
 
 Other folders:
 
 - `analytic/`: `ANALYTIC.md` (the formula), `check.py` → `check.json`, `figures.py` → A1.
-- `real_hires/`: the hires, postseason games and calendars as CSV files with sources; `compare.py` →
-  `compare.json` and `hire_days.csv`; `figures.py` → R1-R2; `RESULTS.md`.
+- `real_hires/`: the hires, departures, firing buyouts, postseason games and calendars as CSV files with
+  sources; `compare.py` → `compare.json` and `hire_days.csv`; `figures.py` → R1-R2; `RESULTS.md`.
 - `4_rivals/` has the usual files plus `calibrate.py` → `calibration.json`, which fits its one setting
   (how good the candidates who are not sitting head coaches are) to the real share of sitting head
   coaches; `findings.py`, the findings its sweep checks; and `ceiling.py` → `ceiling.json`, which picks
   offers again and reruns five sets of rules at salary ceilings of $15M, $20M and none.
+- `5_firing/` has the usual files plus `calibrate.py` → `calibration.json`, which fits how often and when
+  schools fire to the real firings of five seasons; `payout_check.py` → `payout_check.json`, which asks how
+  hard buyouts bite, given the buyouts of coaches really fired; and `findings.py`, the findings its sweep
+  checks.
 - `tests/`: checks that the models keep their own rules (see below).
 - `thread-figures/`: figures for a planned X thread, drawn from `0_base/` results.
 - `logs/` and `archive/` stay on the authors' machine and are not in this repository: the logs hold local
@@ -323,12 +370,13 @@ thread figures, one piece at a time. Logs go to `logs/`; `JOBS` sets the workers
 `run_all.sh` sets this, and so does every script that starts workers, when run on its own. The full run
 took about an hour on a 12-core Mac with `JOBS=6` and little else running; the calendar sweep is about
 half of it. Piece 4 adds about six hours with `JOBS=3` (its calibration, run, sweep and salary-ceiling
-check); each of its workers needs under 2 GB.
+check); each of its workers needs under 2 GB. Piece 5 adds about an hour with `JOBS=3`.
 
 To run part of it, name the pieces: `./run_all.sh 3_calendar analytic`, or `./run_all.sh tests`. Pieces
-read only their own results, so any order works, except that `analytic` and `real_hires` read
-`3_calendar/results.json`, and `4_rivals` reads `3_calendar/results.json`, `3_calendar/versions.json`
-(piece 3's offers, where its offer search starts) and `real_hires/compare.json`.
+read only their own results, so any order works, with these exceptions: `analytic` and `real_hires` read
+`3_calendar/results.json`, `4_rivals` reads `3_calendar/results.json`, `3_calendar/versions.json`
+(piece 3's offers, where its offer search starts) and `real_hires/compare.json`, and `5_firing` reads
+`4_rivals/results.json` (piece 4's offers) and `real_hires/departures.csv`.
 To redraw one piece's figures without rerunning it: `python3 3_calendar/figures.py`.
 
 Needs Python 3 with numpy, scipy and matplotlib.
@@ -370,6 +418,13 @@ and so is its offer: starting from piece 3's, each school type moves to the offe
 against the field if it beats the current one by more than its 95% margin. With no rivals and no outside
 candidates, piece 4 gives piece 3's numbers exactly.
 
+**7. Firing (piece 5).** Each Sunday from Sep 13 to the end of the regular season, a school compares three
+things: firing its coach now, waiting another week to see more games, and keeping him. Firing is worth what
+an opening like its own is worth on the hiring market, less what the buyout takes from its players. The
+school's view of its coach starts out rough and firms up with each game. The best rule is solved backward
+from the last date. How much a school prefers to keep the coach it has is set so that each type of school
+fires as often as real ones do under current rules; every other set of rules keeps that setting.
+
 `tests/test_model_rules.py` checks each rule (about 5-10 minutes).
 
 ## How scenarios are compared
@@ -402,7 +457,7 @@ piece's `RESULTS.md`; sweep counts are out of the settings tried.
 | The ban moves schools slightly toward playoff coaches | C5 | `vs_current[...]["playoff"]` | calendar finding 7: 17 of 17 (1-3 points) |
 | The ban makes waiting worth more | not drawn | `out[scenario][school]["value_of_waiting"]` | calendar finding 6: 17 of 17 |
 | The fund improves no school's coach; its gain is player money | not drawn | `3_calendar/versions.json` `split` (talent, roster as `timing`, money, `coach`) | not swept |
-| Each version, on today's calendar and with the calendar sections; the House buyout limit barely matters | `3_calendar` C7 | `3_calendar/versions.json` `vs_current`, `split`, `buyout_effect` | not swept; the buyout limit also run at its bound |
+| Each version, on today's calendar and with the calendar sections; the limit on leaving buyouts barely matters | `3_calendar` C7 | `3_calendar/versions.json` `vs_current`, `split`, `buyout_effect` | not swept; the buyout limit also run at its bound |
 | The Act on today's calendar is an overall gain for rich and top schools, if rivals do not respond | C3; `2_money` M5 | `vs_current["Act as written (Sec. 110 + money rules)"]`; `2_money` `act_effect` | money F8 (rich school's offer falls): 29 of 33; F4 (top school's) no longer holds, 0 of 33 |
 | The Act lowers the rich school's offer at every salary ceiling, the top school's only at $20M or more | `2_money` M9 | `2_money/ceiling.json` | five ceilings, $10M to none (not a sweep of made-up settings) |
 | Base: an available coach is about 0.15 SD worse than his record says | `0_base` fig1 | `0_base` `t04_same_record` | base H1: 37 of 40 (fails where rule 1 says it should) |
@@ -418,6 +473,12 @@ piece's `RESULTS.md`; sweep counts are out of the settings tried.
 | With rivals the calendar sections are worth little, and no longer pay for the ban at rich and middle schools | `4_rivals` V3 | `calendar_effect`, `ban_effect["Calendar sections"]`, `vs_current["rivals"]` | rivals findings 5-6: 15 and 14 of 15 (finding 6 too close to call with less at stake on signing days) |
 | With rivals, rich schools offer the $13M salary ceiling under every set of rules; poor and middle offers barely matter and do not always settle | not drawn | `4_rivals/results.json` `info[rules]["offers"]`, `["offer_search"]` | not swept: the sweep holds offers at these |
 | With rivals, rich and top schools bid to a salary ceiling of $15M or $20M too, and with none the bidding never settles; the money rules barely touch the rich school's coaching side at $13M and $15M, but at $20M its offer under them cycles and they cost it 0 to 0.07 SD, depending on where the cycle is | not drawn | `4_rivals/ceiling.json` `info[ceiling][rules]["offers"]`, `money_rules[ceiling][school]`, `cycle["points"]` | four ceilings, $13M to none (not a sweep of made-up settings) |
+| The cap on firing buyouts makes $80M+ schools fire more coaches, and opens more jobs | `5_firing` F2, F3 | `change[case]["Firing cap, current rules"]` | firing findings 1-2: 24 and 24 of 24 |
+| With a steady buyout the cap moves the average firing by less than three days | `5_firing` F2, F3 | `...["$80M+ schools"]["mean firing day"]` | firing finding 4: 21 of 24; fails if buyouts drop at the season's end |
+| The ban lowers firings | `5_firing` F3 | `change[case]["Ban, current buyouts"]` | firing finding 5: 24 of 24 |
+| The cap does not change the ban's cost to a school | none | `worth_change[case]["Ban's cost: change from the firing cap"]` | firing finding 7: 4 of 24, the rest unclear (too few seasons) |
+| The cap cuts what fired coaches are owed by more than half | `5_firing` F4 | `out[case][rules]["firing"]["All"]["owed_per_year"]` | not tested |
+| Buyouts do not bite so hard that they must be found in one year | `5_firing` F5 | `5_firing/payout_check.json` `cases` | not tested |
 
 ## Settings that shape the answers
 
@@ -438,27 +499,33 @@ made up: 0.8, where 28% of the market's hires are sitting head coaches, as in th
 share's 95% interval (21% to 36%) allows 0.5 to 1.0; the rivals sweep runs both ends
 (`4_rivals/calibration.json`).
 
+**What a firing buyout costs the school** (piece 5 only) is not known. The main case has boosters and
+money the school has no room to spend on players pay first, over 3 years; a harsher case takes every
+dollar from players. The buyouts of coaches really fired rule out only that schools must find the whole
+sum in one year (`5_firing/payout_check.py`). How often schools fire is fitted, through `keep_extra`, so
+the model does not explain it.
+
 **A salary ceiling of $13M a year** (`offer_cap`): no school offers a head coach more than the top of the
 USA Today 2026 salary database, which also sets the model's going salaries: Curt Cignetti's $13.025M a
-year (Dec 1, 2026). It is our assumption about the coaching market, not a rule in either version of the
-Act. Without it the top school's best offer was about $24M, which no school pays; the ceiling stands in
-for limits the model leaves out (pay norms, boards, public pressure). It binds only for rich and top
-schools: the top school can offer $12.2M (its going salary) or $13M, the rich school $8.3M to $13M.
-`2_money/ceiling.py` (figure M9) moves the ceiling from $10M to none: the Act lowers the rich school's
-offer at every ceiling, and the top school's only at $20M or more. The "money no object" benchmark in
-`2_money` has no ceiling, so it stays an upper bound. `4_rivals/ceiling.py` moves the ceiling to $15M,
-$20M and none with rivals: rich and top schools bid to it at $15M and $20M, and with none the bidding
-never settles (the top school reaches the largest offer the model tries, $36.6M). At $15M the piece's
-findings hold, except that the whole Act leaves the rich school's coaching side about unchanged. At $20M
-the rich school's offer under the money rules goes round in a cycle, and what they cost its coaching side
-depends on where the cycle is: from about nothing to 0.07 SD. A higher ceiling costs the rich school value
-for about the same coaches: 0.11 SD under current rules with no ceiling (`4_rivals/RESULTS.md`, The salary
-ceiling).
+year (Dec 1, 2026). It is our assumption about the coaching market, not a rule in the Act. Without it the
+top school's best offer was about $24M, which no school pays; the ceiling stands in for limits the model
+leaves out (pay norms, boards, public pressure). It binds only for rich and top schools: the top school
+can offer $12.2M (its going salary) or $13M, the rich school $8.3M to $13M. `2_money/ceiling.py` (figure
+M9) moves the ceiling from $10M to none: the Act lowers the rich school's offer at every ceiling, and the
+top school's only at $20M or more. The "money no object" benchmark in `2_money` has no ceiling, so it
+stays an upper bound. `4_rivals/ceiling.py` moves the ceiling to $15M, $20M and none with rivals: rich
+and top schools bid to it at $15M and $20M, and with none the bidding never settles (the top school
+reaches the largest offer the model tries, $36.6M). At $15M the piece's findings hold, except that the
+whole Act leaves the rich school's coaching side about unchanged. At $20M the rich school's offer under
+the money rules goes round in a cycle, and what they cost its coaching side depends on where the cycle
+is: from about nothing to 0.07 SD. A higher ceiling costs the rich school value for about the same
+coaches: 0.11 SD under current rules with no ceiling (`4_rivals/RESULTS.md`, The salary ceiling).
 
 Three other limits are called caps elsewhere, and none of them is this ceiling: the **revenue-sharing
 cap** on direct pay to players (current rules, and Sec. 114(a)), the **donation cap** on coach pay (a
-what-if, not in the Act), and the House version's **buyout limit** (`money_model.house_buyouts`, run in
-`3_calendar/versions.py`).
+what-if, not in the Act), and the Act's two **buyout limits**: on what a leaving coach owes
+(`money_model.house_buyouts`, run in `3_calendar/versions.py`) and on what a fired coach is owed
+(`fire_limit` in `5_firing/firing_model.py`).
 
 ## License
 

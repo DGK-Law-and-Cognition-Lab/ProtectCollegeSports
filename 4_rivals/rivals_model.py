@@ -716,8 +716,9 @@ MODES = ("rivals", "alone", "alone, no outside candidates")
 
 
 def scenarios():
-    """name -> (calendar, House buyout limit in years of salary or None, piece 3 file holding the offers).
-    The same rule sets as ../3_calendar/run.py and versions.py, under the same names."""
+    """name -> (calendar, limit on leaving buyouts in years of salary or None, piece 3 file holding the offers).
+    The same rule sets as ../3_calendar/run.py and versions.py, under the same names. The "House version" is
+    the final Act: the Senate accepted it on Dec 19-20, 2026."""
     sc = C.scenarios()
     full = replace(sc[BCAL], money_rules=True)
     S = {CUR: (sc[CUR], None, "results"), BAN: (sc[BAN], None, "results"), CAL: (sc[CAL], None, "results"),
@@ -738,7 +739,7 @@ def _rng(key):
 
 
 def money_params(cal, years, offer_cap=None):
-    """The money rules of a scenario: the House buyout limit if `years` is given, the Act's money rules if
+    """The money rules of a scenario: the final Act's limit on leaving buyouts if `years` is given, the Act's money rules if
     the calendar says so. offer_cap: the salary ceiling in $M a year (np.inf for none); default the $13M
     of M.MoneyParams."""
     mp0 = M.MoneyParams() if offer_cap is None else replace(M.MoneyParams(), offer_cap=offer_cap)

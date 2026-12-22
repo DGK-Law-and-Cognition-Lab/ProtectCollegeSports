@@ -178,9 +178,9 @@ def fig2_timing():
 # ----------------------------------------------------------------------------
 SHORT = {NM["ban"]: "Sec. 110 ban", NM["calendar"]: "Calendar sections only\n(Jan 8 end + portal after final)",
          NM["ban_calendar"]: "Ban + calendar sections", NM["act_today"]: "Act as written, today's calendar\n(ban + money rules)",
-         NM["house_today"]: "House version, today's calendar\n(+ buyout limit)",
-         NM["senate"]: "Senate version\n(ban + calendar + money rules)",
-         NM["house_post"]: "House version from 2028\n(Senate + buyout limit)"}
+         NM["house_today"]: "Final Act, today's calendar\n(+ buyout limit)",
+         NM["senate"]: "Senate's first version\n(ban + calendar + money rules)",
+         NM["house_post"]: "Final Act from 2028\n(Senate's + buyout limit)"}
 
 
 def fig3_policies():

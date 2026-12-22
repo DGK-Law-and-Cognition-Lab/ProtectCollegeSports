@@ -6,7 +6,7 @@ coaching market. It is not in either version of the Act. With rivals, rich schoo
 set of rules (RESULTS.md), so here it moves: $15M, $20M and none. At each ceiling, five rule sets re-pick
 their offers against rivals (rivals_model.offer_search) and are rerun with rivals on run.py's seasons:
 current rules, the ban, the ban with the calendar sections, the ban with the money rules on today's
-calendar, and the whole Act (Senate version).
+calendar, and the whole Act (the Senate's first version).
 
 The $13M rows rerun the same five rule sets with run.py's offers, so they repeat results.json exactly; that
 is the check that this script measures the same thing. Every ceiling uses the same seasons, so differences
@@ -16,7 +16,7 @@ At $20M the ban's rule sets settle, but under the money rules the rich and middl
 cycle, so the money rules' effect is measured at the one point where the search stops. cycle() scores
 every offer set of the cycle against the same rule set without the money rules, and adds them as "cycle".
 
-Left out: the calendar sections without the ban, the House versions (the buyout limit barely matters), and
+Left out: the calendar sections without the ban, the final Act's own runs (its limit on leaving buyouts barely matters), and
 the school with no rivals (it keeps piece 3's offers, picked at $13M). out_mu stays at 0.8, fitted at $13M.
 
     python3 4_rivals/ceiling.py         # about 2 hours 45 minutes with JOBS=3; each worker needs under 2 GB

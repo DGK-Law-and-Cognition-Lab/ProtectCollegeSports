@@ -70,7 +70,7 @@ Read the numbers as directions and rough sizes, not forecasts.
   changes nothing here. (2) A $22.5M retention fund above the revenue-sharing cap to keep current players who have
   spent a full season at the school, Sec. 114(a)(2) (modeled as 75% of it, about $16.9M, of extra
   room to pay football players). It cannot pay a coach. The House passed the bill with changes, 218-205, on
-  Dec 15, 2026; the Senate must agree to them before it can become law (see `../README.md`).
+  Dec 15, 2026, and the Senate accepted them on Dec 19-20 (see `../README.md`).
 
 ## Real figures used (with sources)
 
@@ -295,9 +295,10 @@ What this means:
 - "$80M+ athletics revenue" is approximated as "above the 50th budget percentile" (used only in the what-if).
 - The fund is treated as money for any player. Sec. 114(a)(2) limits it to keeping current players who
   have spent a full season at the school, so its value to a hirer is probably overstated.
-- The PCSA is a policy scenario, not law. The House passed it with changes on Dec 15, 2026; this piece
-  models the Senate text. The House version's buyout limit and later start for the pay rules are run in
-  the calendar piece (`../3_calendar/RESULTS.md`, finding 9).
+- This piece models the PCSA's money rules as the Senate first passed them. The final Act (the House
+  version, which the Senate accepted on Dec 19-20, 2026) adds limits on buyouts and starts the pay rules in
+  2028. The later start and the limit on what a leaving coach owes are run in the calendar piece
+  (`../3_calendar/RESULTS.md`, finding 9); the limit on what a fired coach is owed, in piece 5 (`../5_firing/`).
 - The salary ceiling is $13M, the top of today's salaries. A school willing to pay more cannot, and the
   ceiling is a fixed number: if top salaries rise, it should rise with them. Figure M9 shows which
   results depend on it.

@@ -1,12 +1,14 @@
-"""Piece 3, calendar: the bill's two versions. Writes 3_calendar/versions.json; 3_calendar/figures.py draws C7.
+"""Piece 3, calendar: the Act's two versions. Writes 3_calendar/versions.json; 3_calendar/figures.py draws C7.
 
-The House passed S. 4668 with changes on Dec 15, 2026. This script runs the whole Act in each version:
+The House passed S. 4668 with changes on Dec 15, 2026, and the Senate accepted them on Dec 19-20: the House version
+is the final Act. This script runs the whole Act in each version (the names below are keys in the results files):
 
 - Senate version: the coaching ban (Sec. 110), the season ending by Jan 8 (Sec. 206), the portal opening
   after the final (Sec. 117) and the money rules (Sec. 114). run.py's "Act as written" leaves out Secs. 206
   and 117; this is the full set.
-- House version from 2028: the same, plus the House's buyout limit (new Sec. 114(e)(3); money_model.
-  house_buyouts): at schools over $80M in athletics revenue, a buyout must be under one year's salary.
+- House version from 2028: the same, plus the limit on what a coach owes when he leaves (new Sec. 114(e)(3)(B)(i);
+  money_model.house_buyouts): at schools over $80M in athletics revenue, it must be under one year's salary.
+  The limit on what a school owes a coach it fires is in piece 5 (../5_firing/).
 - House version before 2028: the ban, the calendar sections and the buyout limit, without the money rules.
   The House delays the Act's ban on paying players above the cap (Sec. 114(a)(1)(A)) to Jan 1, 2028 and
   keeps the settlement's own limit in force (new Sec. 114(d)). The retention fund is an exception to that

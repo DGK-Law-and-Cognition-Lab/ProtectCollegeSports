@@ -11,7 +11,7 @@
    where it would be had it hired him the day he starts.
 9. A school's offer is the best one on its tuning seasons, and those are not the seasons it is scored on.
 10. Offers stop at the $13M salary ceiling.
-11. The House buyout limit holds buyouts under one year's salary at schools over the $80M line, touches no
+11. The final Act's limit holds leaving buyouts under one year's salary at schools over the $80M line, touches no
     other school, and changes nothing when it is off.
 12. Piece 4 with no rivals and no outside candidates is piece 3, season by season.
 13. In piece 4 a coach goes to one school at most; each sitting head coach hired away leaves exactly one
@@ -19,6 +19,16 @@
     before its turn.
 14. In piece 4 a larger offer acts earlier each day (a larger budget breaks ties), and an opening posting its
     type's offer shares that type's place in the order.
+15. In piece 5 the firing cap holds what a school owes a fired coach to the limit at schools over the $80M line,
+    touches no other school and no leaving buyout, and changes nothing when it is off.
+16. The firing rule is the best one: no nearby rule does better on simulated coaches; with nothing gained by an
+    early start nobody is fired before the season ends; and with the market held fixed, a cheaper buyout
+    never saves a coach or delays his firing.
+17. A school's early view of its coach does not lean on what it cannot know yet: next week's view is, on
+    average, this week's.
+18. In piece 5 every firing opens exactly one job, on its date, and no job is filled before its school is ready;
+    no coach is hired twice; coaches who retired are never hired; only a sitting coach leaves an opening behind.
+19. Piece 5's market, given piece 4's openings and nobody fired, is piece 4's market, hire by hire.
 """
 import os
 import sys
@@ -31,6 +41,8 @@ sys.path.insert(0, os.path.join(HERE, "..", "3_calendar"))
 import calendar_model as C  # noqa: E402
 sys.path.insert(0, os.path.join(HERE, "..", "4_rivals"))
 import rivals_model as V  # noqa: E402
+sys.path.insert(0, os.path.join(HERE, "..", "5_firing"))
+import firing_model as F  # noqa: E402
 
 M, R, base = C.M, C.R, C.base
 p, rp, mp, cp = base.Params(), R.RosterParams(), M.MoneyParams(), C.CalParams()
@@ -218,7 +230,7 @@ def test_offer_cap():
 
 
 def test_house_buyout_limit():
-    """House version (new Sec. 114(e)(3)): buyouts under one year's salary at schools above limit_b only."""
+    """Final Act (new Sec. 114(e)(3)(B)(i)): leaving buyouts under one year's salary at schools above limit_b only."""
     c0 = M.simulate(p, rp, mp, 300, np.random.default_rng(11))
     c1 = M.simulate(p, rp, M.house_buyouts(mp), 300, np.random.default_rng(11))
     big = c0["res_pct"] >= mp.limit_b
@@ -300,9 +312,129 @@ def test_offer_sets_place():
     assert mkt.place(poor, mkt.school_for(poor, 3.0)) == (10, False)   # first of the poor
     assert mkt.place(poor, mkt.school_for(poor, 1.0)) == (21, False)   # last of all
 
+
+OFFERS = {"Poor (20th pct)": 2.5, "Middle (50th)": 1.5, "Rich (80th)": 1.0, "Top (97th, Michigan-like)": 1.25}
+FP = F.FireParams(keep_extra=(2.7, 2.9, 3.2, 3.4), lead=(0.004, 0.02, 0.02, 0.02))
+
+
+def firing_season(fp=FP, n=60, seed=31, mp_=mp):
+    mkt = F.Market(p, rp, mp_, cp, C.REAL, V.MarketParams(), fp, OFFERS)
+    sea = mkt.seasons(n, *(np.random.default_rng(seed + j) for j in range(3)))
+    return mkt, sea, mkt.fire(sea, mkt.first_rule())
+
+
+def test_firing_cap():
+    mkt, sea, c = firing_season()
+    over = c["res_pct"] >= mp.limit_b
+    for limit in (1.0, 0.0):
+        _, _, k = firing_season(replace(FP, fire_limit=limit))
+        assert (k["fire_owed"][over] <= limit * k["S_o"][over] + 1e-9).all()
+        assert np.array_equal(k["fire_owed"][~over], c["fire_owed"][~over])
+        sit = ~(c["fired"] | k["fired"])
+        assert np.array_equal(k["bo"][sit], c["bo"][sit])                  # leaving buyouts untouched
+    assert (c["fire_owed"][over] > c["S_o"][over]).mean() > 0.9             # it bites
+    _, _, k = firing_season(replace(FP, fire_limit=99.0))                   # a limit nobody reaches
+    assert all(np.array_equal(k[x], c[x]) for x in ("fired", "left_day", "fire_owed", "need", "bo"))
+    _, _, k = firing_season(mp_=M.house_buyouts(mp, 1.0))                   # the leaving cap does not cap firing buyouts
+    assert np.array_equal(k["fire_owed"], c["fire_owed"])
+
+
+def test_firing_rule_is_best():
+    fp = replace(FP, lead=(0.0,) * 4)
+    rng = np.random.default_rng(5)
+    for g in np.r_[1.2, rng.uniform(0.8, 2.0, 40)]:                        # nothing to gain early: always wait
+        assert np.isneginf(F.thresholds(p, fp, np.full(12, g))[:-1]).all(), g
+    G = 1.2 + 0.03 * np.maximum(0, (-4 - F.DATES) / 7)
+    cut = F.thresholds(p, fp, G)
+    n, v = 400_000, F.var_est(p) * F.shrink(p, fp)
+    z = -0.2 + np.sqrt(v[0]) * rng.normal(size=n)
+    path = [z]
+    for j in range(1, 12):
+        path.append(path[-1] + np.sqrt(v[j] - v[j - 1]) * rng.normal(size=n))
+    path = np.array(path)
+
+    def value(cut):
+        out, live = path[-1].copy(), np.ones(n, bool)
+        for j in range(12):
+            go = live & (path[j] < cut[j])
+            out[go] = G[j]
+            live &= ~go
+        return out
+    best = value(cut)
+    for d in (-0.4, -0.15, 0.15, 0.4):
+        for j in (slice(None), slice(0, 4), slice(8, 11), slice(11, 12)):
+            other = cut.copy()
+            other[j] += d
+            diff = best - value(other)
+            assert diff.mean() > -2.5 * diff.std() / np.sqrt(n), (d, j, diff.mean())
+    for step in (0.0, 0.3):                                                # cheaper: fired whenever he was, and no later
+        a = firing_season(replace(FP, fire_step=step))[2]
+        b = firing_season(replace(FP, fire_step=step, fire_limit=1.0))[2]
+        fired = a["fired"] & ~b["gone"]
+        assert step > 0 or (b["fired"][fired].all() and (b["left_day"][fired] <= a["left_day"][fired]).all())
+        assert b["fired"].sum() >= a["fired"].sum()
+
+
+def test_early_view_is_honest():
+    mkt, sea, c = firing_season(n=600)
+    rho = F.shrink(p, FP)
+    view = rho * (c["est"][..., None] + FP.sd_learn * sea.draws["walk"])
+    for j in (0, 4, 9):
+        x, y = view[..., j].ravel(), view[..., j + 1].ravel()
+        slope = np.cov(x, y)[0, 1] / x.var()
+        assert abs(slope - 1) < 0.02, (j, slope)
+    assert np.allclose(view[..., -1], c["est"], atol=1e-5)                  # by the last game: the money piece's view
+
+
+def test_firing_openings():
+    mkt, sea, c = firing_season(n=80)
+    mkt.learn_values(c)
+    alone = mkt.run(sea, {}, who=mkt.probes())["focal"]
+    rules = {k: V.solve_waiting(alone[(k, 0)]["now"], alone[(k, 0)]["states"], None, mkt.none_value(k)) for k in mkt.names}
+    f = mkt.run(sea, rules)["field"]
+    N = c["record"].shape[1]
+    for s in range(len(f["pick"])):
+        e = f["exists"][s]
+        first, chain = e & (f["kind"][s] < 2), e & (f["kind"][s] == 2)
+        assert sorted(f["prog"][s][first]) == sorted(np.where(c["fired"][s] | c["gone"][s])[0])
+        assert np.array_equal(f["left"][s][first], c["left_day"][s][f["prog"][s][first]])
+        filled = e & (f["day"][s] >= 0)
+        assert (f["day"][s][filled] >= f["ready"][s][filled]).all()
+        hired = f["pick"][s][filled & (f["pick"][s] < N)]
+        assert len(hired) == len(set(hired)) and not c["gone"][s][hired].any()
+        assert sorted(f["prog"][s][chain]) == sorted(hired[~c["fired"][s][hired]])
+
+
+def test_firing_market_is_piece4():
+    n = 80
+    mk = V.MarketParams()
+    m4 = V.Market(p, rp, mp, cp, C.REAL, mk, OFFERS, ex_seed=lambda k: 14, n_fit=1_500)
+    s4 = m4.seasons(n, *(np.random.default_rng(50 + j) for j in range(3)))
+    J = len(m4.slots)
+    for key, v in s4.oc_field.items():                       # programs 0..20 stand in for piece 4's openings
+        if isinstance(v, np.ndarray) and v.ndim >= 2:
+            s4.oc_prog[key][:, :J] = v
+    rules = m4.learn(m4.run(s4, {}, alone=True)["focal"])
+    a = m4.run(s4, rules, focal=False)["field"]
+    m5 = F.Market(p, rp, mp, cp, C.REAL, mk, replace(FP, search_days=(0,) * 4), OFFERS)
+    for k in m5.names:
+        m5.school[k].ex = m4.school[k].ex
+    c = dict(s4.c, fired=np.zeros(s4.c["record"].shape, bool), out=np.zeros(s4.c["record"].shape, bool))
+    sea = F.Season(s4.c, {}, s4.oc_prog, s4.oc_focal, {}, m5.type_of(s4.c["res_pct"]), c)
+    tile = lambda x: np.tile(np.asarray(x), (n, 1))                          # noqa: E731
+    m5.openings = lambda sea: dict(prog=tile(np.arange(J)), ready=tile(np.zeros(J, int)), left=tile(np.full(J, -30)),
+                                   q=tile([m5.names.index(k) for k in m4.slots]), kind=tile(np.ones(J, int)),
+                                   key=tile(np.arange(J, dtype=float)))
+    b = m5.run(sea, rules)["field"]
+    for key in ("pick", "day", "mid"):
+        assert np.array_equal(a[key], b[key]), (key, (a[key] != b[key]).mean())
+    assert a["chain"].sum() == b["chain"].sum() and (a["exists"] & a["chain"]).any()
+
+
 if __name__ == "__main__":
     bad = 0
-    for name, f in [(k, v) for k, v in list(globals().items()) if k.startswith("test_")]:
+    only = sys.argv[1:]                                                     # names to run (default all)
+    for name, f in [(k, v) for k, v in list(globals().items()) if k.startswith("test_") and (not only or k in only)]:
         try:
             f(); print("pass", name, flush=True)
         except AssertionError as e:

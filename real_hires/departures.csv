@@ -1,0 +1,171 @@
+cycle,school,conference,coach,left,reason,kind,hire_date,new_coach,source
+2021-22,Ohio,MAC,Frank Solich,2021-07-14,Retired,other,,,https://en.wikipedia.org/wiki/2021_NCAA_Division_I_FBS_football_season
+2021-22,UConn,Independent,Randy Edsall,2021-09-06,Resigned,other,2021-11-11,Jim Mora,https://en.wikipedia.org/wiki/2021_NCAA_Division_I_FBS_football_season
+2021-22,USC,Pac-12,Clay Helton,2021-09-13,Fired,fired,2021-11-28,Lincoln Riley,https://en.wikipedia.org/wiki/2021_NCAA_Division_I_FBS_football_season
+2021-22,Georgia Southern,Sun Belt,Chad Lunsford,2021-09-26,Fired,fired,2021-11-02,Clay Helton,https://en.wikipedia.org/wiki/2021_NCAA_Division_I_FBS_football_season
+2021-22,Washington State,Pac-12,Nick Rolovich,2021-10-18,Fired,fired,2021-11-27,Jake Dickert,https://en.wikipedia.org/wiki/2021_NCAA_Division_I_FBS_football_season
+2021-22,Texas Tech,Big 12,Matt Wells,2021-10-25,Fired,fired,2021-11-08,Joey McGuire,https://en.wikipedia.org/wiki/2021_NCAA_Division_I_FBS_football_season
+2021-22,TCU,Big 12,Gary Patterson,2021-10-31,Parted ways,fired,2021-11-29,Sonny Dykes,https://en.wikipedia.org/wiki/2021_NCAA_Division_I_FBS_football_season
+2021-22,Akron,MAC,Tom Arth,2021-11-04,Fired,fired,2021-12-04,Joe Moorhead,https://en.wikipedia.org/wiki/2021_NCAA_Division_I_FBS_football_season
+2021-22,UMass,Independent,Walt Bell,2021-11-07,Fired,fired,2021-11-21,Don Brown,https://en.wikipedia.org/wiki/2021_NCAA_Division_I_FBS_football_season
+2021-22,Washington,Pac-12,Jimmy Lake,2021-11-14,Fired,fired,2021-11-29,Kalen DeBoer,https://en.wikipedia.org/wiki/2021_NCAA_Division_I_FBS_football_season
+2021-22,Virginia Tech,ACC,Justin Fuente,2021-11-16,Parted ways,fired,2021-11-30,Brent Pry,https://en.wikipedia.org/wiki/2021_NCAA_Division_I_FBS_football_season
+2021-22,Florida,SEC,Dan Mullen,2021-11-21,Fired,fired,2021-11-28,Billy Napier,https://en.wikipedia.org/wiki/2021_NCAA_Division_I_FBS_football_season
+2021-22,Troy,Sun Belt,Chip Lindsey,2021-11-21,Fired,fired,2021-12-02,Jon Sumrall,https://en.wikipedia.org/wiki/2021_NCAA_Division_I_FBS_football_season
+2021-22,SMU,American,Sonny Dykes,2021-11-26,Hired by TCU,fbs_hc_job,,,https://en.wikipedia.org/wiki/2021_NCAA_Division_I_FBS_football_season
+2021-22,Oklahoma,Big 12,Lincoln Riley,2021-11-28,Hired by USC,fbs_hc_job,2021-12-05,Brent Venables,https://en.wikipedia.org/wiki/2021_NCAA_Division_I_FBS_football_season
+2021-22,LSU,SEC,Ed Orgeron,2021-11-28,Parted ways,fired,2021-11-29,Brian Kelly,https://en.wikipedia.org/wiki/2021_NCAA_Division_I_FBS_football_season
+2021-22,Notre Dame,Independent,Brian Kelly,2021-11-29,Hired by LSU,fbs_hc_job,2021-12-03,Marcus Freeman,https://en.wikipedia.org/wiki/2021_NCAA_Division_I_FBS_football_season
+2021-22,Fresno State,Mountain West,Kalen DeBoer,2021-11-29,Hired by Washington,fbs_hc_job,2021-12-08,Jeff Tedford,https://en.wikipedia.org/wiki/2021_NCAA_Division_I_FBS_football_season
+2021-22,Louisiana,Sun Belt,Billy Napier,2021-12-05,Hired by Florida,fbs_hc_job,2021-12-05,Michael Desormeaux,https://en.wikipedia.org/wiki/2021_NCAA_Division_I_FBS_football_season
+2021-22,Nevada,Mountain West,Jay Norvell,2021-12-06,Hired by Colorado State,fbs_hc_job,2021-12-10,Ken Wilson,https://en.wikipedia.org/wiki/2021_NCAA_Division_I_FBS_football_season
+2021-22,Oregon,Pac-12,Mario Cristobal,2021-12-06,Hired by Miami (FL),fbs_hc_job,2021-12-11,Dan Lanning,https://en.wikipedia.org/wiki/2021_NCAA_Division_I_FBS_football_season
+2021-22,Miami (FL),ACC,Manny Diaz,2021-12-06,Fired,fired,2021-12-06,Mario Cristobal,https://en.wikipedia.org/wiki/2021_NCAA_Division_I_FBS_football_season
+2021-22,FIU,C-USA,Butch Davis,2021-11-10,Will not return after the 2021 season,fired,2021-12-09,Mike MacIntyre,https://en.wikipedia.org/wiki/2021_NCAA_Division_I_FBS_football_season
+2021-22,Louisiana Tech,C-USA,Skip Holtz,2021-11-26,Fired,fired,2021-11-30,Sonny Cumbie,https://en.wikipedia.org/wiki/2021_NCAA_Division_I_FBS_football_season
+2021-22,New Mexico State,Independent,Doug Martin,2021-11-27,Fired,fired,2021-11-24,Jerry Kill,https://en.wikipedia.org/wiki/2021_NCAA_Division_I_FBS_football_season
+2021-22,Duke,ACC,David Cutcliffe,2021-11-28,Parted ways,fired,2021-12-13,Mike Elko,https://en.wikipedia.org/wiki/2021_NCAA_Division_I_FBS_football_season
+2021-22,Temple,American,Rod Carey,2021-11-29,Fired,fired,2021-12-15,Stan Drayton,https://en.wikipedia.org/wiki/2021_NCAA_Division_I_FBS_football_season
+2021-22,Colorado State,Mountain West,Steve Addazio,2021-12-02,Fired,fired,2021-12-06,Jay Norvell,https://en.wikipedia.org/wiki/2021_NCAA_Division_I_FBS_football_season
+2021-22,Virginia,ACC,Bronco Mendenhall,2021-12-02,Resigned,other,2021-12-10,Tony Elliott,https://en.wikipedia.org/wiki/2021_NCAA_Division_I_FBS_football_season
+2021-22,Hawaii,Mountain West,Todd Graham,2022-01-14,Resigned,other,2022-01-22,Timmy Chang,https://en.wikipedia.org/wiki/2021_NCAA_Division_I_FBS_football_season
+2022-23,UAB,C-USA,Bill Clark,2022-06-24,Retired (effective August 1),other,2022-11-30,Trent Dilfer,https://en.wikipedia.org/wiki/2022_NCAA_Division_I_FBS_football_season
+2022-23,Nebraska,Big Ten,Scott Frost,2022-09-11,Fired,fired,2022-11-26,Matt Rhule,https://en.wikipedia.org/wiki/2022_NCAA_Division_I_FBS_football_season
+2022-23,Arizona State,Pac-12,Herm Edwards,2022-09-18,Fired,fired,2022-11-27,Kenny Dillingham,https://en.wikipedia.org/wiki/2022_NCAA_Division_I_FBS_football_season
+2022-23,Georgia Tech,ACC,Geoff Collins,2022-09-25,Fired,fired,2022-11-29,Brent Key,https://en.wikipedia.org/wiki/2022_NCAA_Division_I_FBS_football_season
+2022-23,Colorado,Pac-12,Karl Dorrell,2022-10-02,Fired,fired,2022-12-03,Deion Sanders,https://en.wikipedia.org/wiki/2022_NCAA_Division_I_FBS_football_season
+2022-23,Wisconsin,Big Ten,Paul Chryst,2022-10-02,Fired,fired,2022-11-27,Luke Fickell,https://en.wikipedia.org/wiki/2022_NCAA_Division_I_FBS_football_season
+2022-23,Charlotte,C-USA,Will Healy,2022-10-23,Fired,fired,2022-11-15,Biff Poggi,https://en.wikipedia.org/wiki/2022_NCAA_Division_I_FBS_football_season
+2022-23,Auburn,SEC,Bryan Harsin,2022-10-31,Fired,fired,2022-11-28,Hugh Freeze,https://en.wikipedia.org/wiki/2022_NCAA_Division_I_FBS_football_season
+2022-23,South Florida,American,Jeff Scott,2022-11-06,Fired,fired,2022-12-03,Alex Golesh,https://en.wikipedia.org/wiki/2022_NCAA_Division_I_FBS_football_season
+2022-23,Cincinnati,American,Luke Fickell,2022-11-27,Hired as head coach by Wisconsin,fbs_hc_job,2022-12-05,Scott Satterfield,https://en.wikipedia.org/wiki/2022_NCAA_Division_I_FBS_football_season
+2022-23,Liberty,Independent,Hugh Freeze,2022-11-28,Hired as head coach by Auburn,fbs_hc_job,2022-12-04,Jamey Chadwell,https://en.wikipedia.org/wiki/2022_NCAA_Division_I_FBS_football_season
+2022-23,Coastal Carolina,Sun Belt,Jamey Chadwell,2022-12-04,Hired as head coach by Liberty,fbs_hc_job,2022-12-04,Tim Beck,https://en.wikipedia.org/wiki/2022_NCAA_Division_I_FBS_football_season
+2022-23,North Texas,C-USA,Seth Littrell,2022-12-04,Fired,fired,2022-12-13,Eric Morris,https://en.wikipedia.org/wiki/2022_NCAA_Division_I_FBS_football_season
+2022-23,Louisville,ACC,Scott Satterfield,2022-12-05,Hired as head coach by Cincinnati,fbs_hc_job,2022-12-07,Jeff Brohm,https://en.wikipedia.org/wiki/2022_NCAA_Division_I_FBS_football_season
+2022-23,Purdue,Big Ten,Jeff Brohm,2022-12-07,Hired as head coach by Louisville,fbs_hc_job,2022-12-13,Ryan Walters,https://en.wikipedia.org/wiki/2022_NCAA_Division_I_FBS_football_season
+2022-23,Mississippi State,SEC,Mike Leach,2022-12-12,Died,other,2022-12-15,Zach Arnett,https://en.wikipedia.org/wiki/2022_NCAA_Division_I_FBS_football_season
+2022-23,Florida Atlantic,C-USA,Willie Taggart,2022-11-26,Fired,fired,2022-12-01,Tom Herman,https://en.wikipedia.org/wiki/2022_NCAA_Division_I_FBS_football_season
+2022-23,Stanford,Pac-12,David Shaw,2022-11-27,Resigned,other,2022-12-10,Troy Taylor,https://en.wikipedia.org/wiki/2022_NCAA_Division_I_FBS_football_season
+2022-23,Tulsa,American,Philip Montgomery,2022-11-27,Fired,fired,2022-12-05,Kevin Wilson,https://en.wikipedia.org/wiki/2022_NCAA_Division_I_FBS_football_season
+2022-23,Texas State,Sun Belt,Jake Spavital,2022-11-27,Fired,fired,2022-12-02,G. J. Kinne,https://en.wikipedia.org/wiki/2022_NCAA_Division_I_FBS_football_season
+2022-23,Western Michigan,MAC,Tim Lester,2022-11-28,Fired,fired,2022-12-08,Lance Taylor,https://en.wikipedia.org/wiki/2022_NCAA_Division_I_FBS_football_season
+2022-23,UNLV,Mountain West,Marcus Arroyo,2022-11-28,Fired,fired,2022-12-06,Barry Odom,https://en.wikipedia.org/wiki/2022_NCAA_Division_I_FBS_football_season
+2022-23,Kent State,MAC,Sean Lewis,2022-12-05,Hired as offensive coordinator by Colorado,other,2022-12-14,Kenni Burns,https://en.wikipedia.org/wiki/2022_NCAA_Division_I_FBS_football_season
+2022-23,Navy,American,Ken Niumatalolo,2022-12-11,Fired,fired,2022-12-19,Brian Newberry,https://en.wikipedia.org/wiki/2022_NCAA_Division_I_FBS_football_season
+2023-24,Northwestern,Big Ten,Pat Fitzgerald,2023-07-10,Fired,fired,2023-11-15,David Braun,https://en.wikipedia.org/wiki/2023_NCAA_Division_I_FBS_football_season
+2023-24,Michigan State,Big Ten,Mel Tucker,2023-09-27,Fired,fired,2023-11-25,Jonathan Smith,https://en.wikipedia.org/wiki/2023_NCAA_Division_I_FBS_football_season
+2023-24,Texas A&M,SEC,Jimbo Fisher,2023-11-12,Fired,fired,2023-11-27,Mike Elko,https://en.wikipedia.org/wiki/2023_NCAA_Division_I_FBS_football_season
+2023-24,Boise State,Mountain West,Andy Avalos,2023-11-12,Fired,fired,2023-12-03,Spencer Danielson,https://en.wikipedia.org/wiki/2023_NCAA_Division_I_FBS_football_season
+2023-24,Mississippi State,SEC,Zach Arnett,2023-11-13,Fired,fired,2023-11-26,Jeff Lebby,https://en.wikipedia.org/wiki/2023_NCAA_Division_I_FBS_football_season
+2023-24,Syracuse,ACC,Dino Babers,2023-11-19,Fired,fired,2023-11-28,Fran Brown,https://en.wikipedia.org/wiki/2023_NCAA_Division_I_FBS_football_season
+2023-24,Oregon State,Pac-12,Jonathan Smith,2023-11-25,Hired by Michigan State,fbs_hc_job,2023-11-28,Trent Bray,https://en.wikipedia.org/wiki/2023_NCAA_Division_I_FBS_football_season
+2023-24,Duke,ACC,Mike Elko,2023-11-27,Hired by Texas A&M,fbs_hc_job,2023-12-07,Manny Diaz,https://en.wikipedia.org/wiki/2023_NCAA_Division_I_FBS_football_season
+2023-24,James Madison,Sun Belt,Curt Cignetti,2023-11-30,Hired by Indiana,fbs_hc_job,2023-12-07,Bob Chesney,https://en.wikipedia.org/wiki/2023_NCAA_Division_I_FBS_football_season
+2023-24,Tulane,American,Willie Fritz,2023-12-03,Hired by Houston,fbs_hc_job,2023-12-08,Jon Sumrall,https://en.wikipedia.org/wiki/2023_NCAA_Division_I_FBS_football_season
+2023-24,Troy,Sun Belt,Jon Sumrall,2023-12-08,Hired by Tulane,fbs_hc_job,2023-12-18,Gerad Parker,https://en.wikipedia.org/wiki/2023_NCAA_Division_I_FBS_football_season
+2023-24,San Diego State,Mountain West,Brady Hoke,2023-11-13,Retired (effective at end of season),other,2023-11-29,Sean Lewis,https://en.wikipedia.org/wiki/2023_NCAA_Division_I_FBS_football_season
+2023-24,New Mexico,Mountain West,Danny Gonzales,2023-11-25,Fired,fired,2023-12-06,Bronco Mendenhall,https://en.wikipedia.org/wiki/2023_NCAA_Division_I_FBS_football_season
+2023-24,Indiana,Big Ten,Tom Allen,2023-11-26,Hired As Defensive Coordinator/Linebackers Coach by Penn State,other,2023-11-30,Curt Cignetti,https://en.wikipedia.org/wiki/2023_NCAA_Division_I_FBS_football_season
+2023-24,Houston,Big 12,Dana Holgorsen,2023-11-26,Fired,fired,2023-12-03,Willie Fritz,https://en.wikipedia.org/wiki/2023_NCAA_Division_I_FBS_football_season
+2023-24,UTEP,C-USA,Dana Dimel,2023-11-26,Fired,fired,2023-12-04,Scotty Walden,https://en.wikipedia.org/wiki/2023_NCAA_Division_I_FBS_football_season
+2023-24,Louisiana-Monroe,Sun Belt,Terry Bowden,2023-11-26,Fired,fired,2023-11-26,Bryant Vincent,https://en.wikipedia.org/wiki/2023_NCAA_Division_I_FBS_football_season
+2023-24,Middle Tennessee,C-USA,Rick Stockstill,2023-11-27,Fired,fired,2023-12-06,Derek Mason,https://en.wikipedia.org/wiki/2023_NCAA_Division_I_FBS_football_season
+2023-24,Nevada,Mountain West,Ken Wilson,2023-12-01,Fired,fired,2023-12-04,Jeff Choate,https://en.wikipedia.org/wiki/2023_NCAA_Division_I_FBS_football_season
+2023-24,Wyoming,Mountain West,Craig Bohl,2023-12-06,Retired (effective at end of season),other,2023-12-06,Jay Sawvel,https://en.wikipedia.org/wiki/2023_NCAA_Division_I_FBS_football_season
+2023-24,New Mexico State,C-USA,Jerry Kill,2023-12-23,Hired as Consultant by Vanderbilt,other,2023-12-23,Tony Sanchez,https://en.wikipedia.org/wiki/2023_NCAA_Division_I_FBS_football_season
+2023-24,Alabama,SEC,Nick Saban,2024-01-10,Retired,other,2024-01-12,Kalen DeBoer,https://en.wikipedia.org/wiki/2023_NCAA_Division_I_FBS_football_season
+2023-24,Washington,Pac-12,Kalen DeBoer,2024-01-12,Hired by Alabama,fbs_hc_job,2024-01-14,Jedd Fisch,https://en.wikipedia.org/wiki/2023_NCAA_Division_I_FBS_football_season
+2023-24,Arizona,Pac-12,Jedd Fisch,2024-01-14,Hired by Washington,fbs_hc_job,2024-01-16,Brent Brennan,https://en.wikipedia.org/wiki/2023_NCAA_Division_I_FBS_football_season
+2023-24,South Alabama,Sun Belt,Kane Wommack,2024-01-15,Hired as co-defensive coordinator by Alabama,other,2024-01-17,Major Applewhite,https://en.wikipedia.org/wiki/2023_NCAA_Division_I_FBS_football_season
+2023-24,San Jose State,Mountain West,Brent Brennan,2024-01-16,Hired by Arizona,fbs_hc_job,2024-01-21,Ken Niumatalolo,https://en.wikipedia.org/wiki/2023_NCAA_Division_I_FBS_football_season
+2023-24,Buffalo,MAC,Maurice Linguist,2024-01-16,Hired as co-defensive coordinator by Alabama,other,2024-01-21,Pete Lembo,https://en.wikipedia.org/wiki/2023_NCAA_Division_I_FBS_football_season
+2023-24,Michigan,Big Ten,Jim Harbaugh,2024-01-24,Hired by Los Angeles Chargers,other,2024-01-26,Sherrone Moore,https://en.wikipedia.org/wiki/2023_NCAA_Division_I_FBS_football_season
+2023-24,Boston College,ACC,Jeff Hafley,2024-01-31,Hired as defensive coordinator by Green Bay Packers,other,2024-02-09,Bill O'Brien,https://en.wikipedia.org/wiki/2023_NCAA_Division_I_FBS_football_season
+2023-24,UCLA,Pac-12,Chip Kelly,2024-02-09,Hired as offensive coordinator by Ohio State,other,2024-02-12,DeShaun Foster,https://en.wikipedia.org/wiki/2023_NCAA_Division_I_FBS_football_season
+2023-24,Georgia State,Sun Belt,Shawn Elliott,2024-02-15,Hired as tight ends coach by South Carolina,other,2024-02-23,Dell McGee,https://en.wikipedia.org/wiki/2023_NCAA_Division_I_FBS_football_season
+2024-25,Fresno State,Mountain West,Jeff Tedford,2024-07-15,Resigned,other,2024-12-04,Matt Entz,https://en.wikipedia.org/wiki/2024_NCAA_Division_I_FBS_football_season
+2024-25,Utah State,Mountain West,Blake Anderson,2024-07-18,Fired,fired,2024-12-06,Bronco Mendenhall,https://en.wikipedia.org/wiki/2024_NCAA_Division_I_FBS_football_season
+2024-25,East Carolina,American,Mike Houston,2024-10-20,Fired,fired,2024-11-25,Blake Harrell,https://en.wikipedia.org/wiki/2024_NCAA_Division_I_FBS_football_season
+2024-25,Southern Miss,Sun Belt,Will Hall,2024-10-20,Fired,fired,2024-12-08,Charles Huff,https://en.wikipedia.org/wiki/2024_NCAA_Division_I_FBS_football_season
+2024-25,Rice,American,Mike Bloomgren,2024-10-27,Fired,fired,2024-11-26,Scott Abell,https://en.wikipedia.org/wiki/2024_NCAA_Division_I_FBS_football_season
+2024-25,Kennesaw State,C-USA,Brian Bohannon,2024-11-10,Fired,fired,2024-12-01,Jerry Mack,https://en.wikipedia.org/wiki/2024_NCAA_Division_I_FBS_football_season
+2024-25,Ball State,MAC,Mike Neu,2024-11-16,Fired,fired,2024-12-04,Mike Uremovich,https://en.wikipedia.org/wiki/2024_NCAA_Division_I_FBS_football_season
+2024-25,Temple,American,Stan Drayton,2024-11-17,Fired,fired,2024-12-01,K. C. Keeler,https://en.wikipedia.org/wiki/2024_NCAA_Division_I_FBS_football_season
+2024-25,UMass,Independent,Don Brown,2024-11-18,Fired,fired,2024-12-04,Joe Harasymiak,https://en.wikipedia.org/wiki/2024_NCAA_Division_I_FBS_football_season
+2024-25,Florida Atlantic,American,Tom Herman,2024-11-18,Fired,fired,2024-12-02,Zach Kittley,https://en.wikipedia.org/wiki/2024_NCAA_Division_I_FBS_football_season
+2024-25,Charlotte,American,Biff Poggi,2024-11-18,Fired,fired,2024-12-07,Tim Albin,https://en.wikipedia.org/wiki/2024_NCAA_Division_I_FBS_football_season
+2024-25,Tulsa,American,Kevin Wilson,2024-11-24,Fired,fired,2024-12-08,Tre Lamb,https://en.wikipedia.org/wiki/2024_NCAA_Division_I_FBS_football_season
+2024-25,North Carolina,ACC,Mack Brown,2024-11-26,Fired,fired,2024-12-11,Bill Belichick,https://en.wikipedia.org/wiki/2024_NCAA_Division_I_FBS_football_season
+2024-25,West Virginia,Big 12,Neal Brown,2024-12-01,Fired,fired,2024-12-12,Rich Rodriguez,https://en.wikipedia.org/wiki/2024_NCAA_Division_I_FBS_football_season
+2024-25,Sam Houston,C-USA,K. C. Keeler,2024-12-01,Hired by Temple,fbs_hc_job,2024-12-18,Phil Longo,https://en.wikipedia.org/wiki/2024_NCAA_Division_I_FBS_football_season
+2024-25,Ohio,MAC,Tim Albin,2024-12-07,Hired by Charlotte,fbs_hc_job,2024-12-18,Brian Smith,https://en.wikipedia.org/wiki/2024_NCAA_Division_I_FBS_football_season
+2024-25,Marshall,Sun Belt,Charles Huff,2024-12-08,Hired by Southern Miss,fbs_hc_job,2024-12-08,Tony Gibson,https://en.wikipedia.org/wiki/2024_NCAA_Division_I_FBS_football_season
+2024-25,UNLV,Mountain West,Barry Odom,2024-12-08,Hired by Purdue,fbs_hc_job,2024-12-12,Dan Mullen,https://en.wikipedia.org/wiki/2024_NCAA_Division_I_FBS_football_season
+2024-25,Jacksonville State,C-USA,Rich Rodriguez,2024-12-12,Hired by West Virginia,fbs_hc_job,2024-12-21,Charles Kelly,https://en.wikipedia.org/wiki/2024_NCAA_Division_I_FBS_football_season
+2024-25,Washington State,Pac-12,Jake Dickert,2024-12-18,Hired by Wake Forest,fbs_hc_job,2024-12-28,Jimmy Rogers,https://en.wikipedia.org/wiki/2024_NCAA_Division_I_FBS_football_season
+2024-25,Central Michigan,MAC,Jim McElwain,2024-11-20,Retired,other,2024-12-09,Matt Drinkall,https://en.wikipedia.org/wiki/2024_NCAA_Division_I_FBS_football_season
+2024-25,UCF,Big 12,Gus Malzahn,2024-11-30,Hired as offensive coordinator by Florida State,other,2024-12-07,Scott Frost,https://en.wikipedia.org/wiki/2024_NCAA_Division_I_FBS_football_season
+2024-25,Purdue,Big Ten,Ryan Walters,2024-12-01,Fired,fired,2024-12-08,Barry Odom,https://en.wikipedia.org/wiki/2024_NCAA_Division_I_FBS_football_season
+2024-25,FIU,C-USA,Mike MacIntyre,2024-12-01,Fired,fired,2024-12-07,Willie Simmons,https://en.wikipedia.org/wiki/2024_NCAA_Division_I_FBS_football_season
+2024-25,Appalachian State,Sun Belt,Shawn Clark,2024-12-02,Fired,fired,2024-12-07,Dowell Loggains,https://en.wikipedia.org/wiki/2024_NCAA_Division_I_FBS_football_season
+2024-25,New Mexico,Mountain West,Bronco Mendenhall,2024-12-06,Hired by Utah State,fbs_hc_job,2024-12-14,Jason Eck,https://en.wikipedia.org/wiki/2024_NCAA_Division_I_FBS_football_season
+2024-25,Wake Forest,ACC,Dave Clawson,2024-12-16,Resigned,other,2024-12-18,Jake Dickert,https://en.wikipedia.org/wiki/2024_NCAA_Division_I_FBS_football_season
+2024-25,Bowling Green,MAC,Scot Loeffler,2025-02-28,Hired as QB coach by Philadelphia Eagles,other,2025-03-09,Eddie George,https://en.wikipedia.org/wiki/2024_NCAA_Division_I_FBS_football_season
+2024-25,Stanford,ACC,Troy Taylor,2025-03-25,Fired,fired,,,https://en.wikipedia.org/wiki/2024_NCAA_Division_I_FBS_football_season
+2024-25,Kent State,MAC,Kenni Burns,2025-04-11,Fired,fired,,,https://en.wikipedia.org/wiki/2024_NCAA_Division_I_FBS_football_season
+2025-26,Virginia Tech,ACC,Brent Pry,2025-09-14,Fired,fired,2025-11-17,James Franklin,https://en.wikipedia.org/wiki/2025_NCAA_Division_I_FBS_football_season
+2025-26,UCLA,Big Ten,DeShaun Foster,2025-09-14,Fired,fired,2025-12-06,Bob Chesney,https://en.wikipedia.org/wiki/2025_NCAA_Division_I_FBS_football_season
+2025-26,Oklahoma State,Big 12,Mike Gundy,2025-09-23,Fired,fired,2025-11-25,Eric Morris,https://en.wikipedia.org/wiki/2025_NCAA_Division_I_FBS_football_season
+2025-26,Arkansas,SEC,Sam Pittman,2025-09-28,Fired,fired,2025-11-30,Ryan Silverfield,https://en.wikipedia.org/wiki/2025_NCAA_Division_I_FBS_football_season
+2025-26,Oregon State,Pac-12,Trent Bray,2025-10-12,Fired,fired,2025-11-28,JaMarcus Shephard,https://en.wikipedia.org/wiki/2025_NCAA_Division_I_FBS_football_season
+2025-26,Penn State,Big Ten,James Franklin,2025-10-12,Fired,fired,2025-12-05,Matt Campbell,https://en.wikipedia.org/wiki/2025_NCAA_Division_I_FBS_football_season
+2025-26,UAB,American,Trent Dilfer,2025-10-12,Fired,fired,2025-12-05,Alex Mortensen,https://en.wikipedia.org/wiki/2025_NCAA_Division_I_FBS_football_season
+2025-26,Florida,SEC,Billy Napier,2025-10-19,Fired,fired,2025-11-30,Jon Sumrall,https://en.wikipedia.org/wiki/2025_NCAA_Division_I_FBS_football_season
+2025-26,Colorado State,Mountain West,Jay Norvell,2025-10-19,Fired,fired,2025-11-26,Jim Mora,https://en.wikipedia.org/wiki/2025_NCAA_Division_I_FBS_football_season
+2025-26,LSU,SEC,Brian Kelly,2025-10-26,Fired,fired,2025-11-30,Lane Kiffin,https://en.wikipedia.org/wiki/2025_NCAA_Division_I_FBS_football_season
+2025-26,Auburn,SEC,Hugh Freeze,2025-11-02,Fired,fired,2025-11-30,Alex Golesh,https://en.wikipedia.org/wiki/2025_NCAA_Division_I_FBS_football_season
+2025-26,California,ACC,Justin Wilcox,2025-11-23,Fired,fired,2025-12-05,Tosh Lupoi,https://en.wikipedia.org/wiki/2025_NCAA_Division_I_FBS_football_season
+2025-26,North Texas,American,Eric Morris,2025-11-25,Hired by Oklahoma State,fbs_hc_job,2025-12-02,Neal Brown,https://en.wikipedia.org/wiki/2025_NCAA_Division_I_FBS_football_season
+2025-26,UConn,Independent,Jim L. Mora,2025-11-26,Hired by Colorado State,fbs_hc_job,2025-12-06,Jason Candle,https://en.wikipedia.org/wiki/2025_NCAA_Division_I_FBS_football_season
+2025-26,South Florida,American,Alex Golesh,2025-11-30,Hired by Auburn,fbs_hc_job,2025-12-03,Brian Hartline,https://en.wikipedia.org/wiki/2025_NCAA_Division_I_FBS_football_season
+2025-26,Memphis,American,Ryan Silverfield,2025-11-30,Hired by Arkansas,fbs_hc_job,2025-12-06,Charles Huff,https://en.wikipedia.org/wiki/2025_NCAA_Division_I_FBS_football_season
+2025-26,Coastal Carolina,Sun Belt,Tim Beck,2025-11-30,Fired,fired,2025-12-11,Ryan Beard,https://en.wikipedia.org/wiki/2025_NCAA_Division_I_FBS_football_season
+2025-26,Ole Miss,SEC,Lane Kiffin,2025-11-30,Hired by LSU,fbs_hc_job,2025-11-30,Pete Golding,https://en.wikipedia.org/wiki/2025_NCAA_Division_I_FBS_football_season
+2025-26,Washington State,Pac-12,Jimmy Rogers,2025-12-05,Hired by Iowa State,fbs_hc_job,2025-12-12,Kirby Moore,https://en.wikipedia.org/wiki/2025_NCAA_Division_I_FBS_football_season
+2025-26,Southern Miss,Sun Belt,Charles Huff,2025-12-06,Hired by Memphis,fbs_hc_job,2025-12-11,Blake Anderson,https://en.wikipedia.org/wiki/2025_NCAA_Division_I_FBS_football_season
+2025-26,Toledo,MAC,Jason Candle,2025-12-06,Hired by UConn,fbs_hc_job,2025-12-10,Mike Jacobs,https://en.wikipedia.org/wiki/2025_NCAA_Division_I_FBS_football_season
+2025-26,Michigan,Big Ten,Sherrone Moore,2025-12-10,Fired,fired,2025-12-26,Kyle Whittingham,https://en.wikipedia.org/wiki/2025_NCAA_Division_I_FBS_football_season
+2025-26,Missouri State,C-USA,Ryan Beard,2025-12-11,Hired by Coastal Carolina,fbs_hc_job,2025-12-19,Casey Woods,https://en.wikipedia.org/wiki/2025_NCAA_Division_I_FBS_football_season
+2025-26,Utah,Big 12,Kyle Whittingham,2025-12-12,Stepped down,other,2025-12-13,Morgan Scalley,https://en.wikipedia.org/wiki/2025_NCAA_Division_I_FBS_football_season
+2025-26,Ohio,MAC,Brian Smith,2025-12-17,Fired,fired,2025-12-26,John Hauser,https://en.wikipedia.org/wiki/2025_NCAA_Division_I_FBS_football_season
+2025-26,Tulane,American,Jon Sumrall,2025-11-30,Hired by Florida,fbs_hc_job,2025-12-08,Will Hall,https://en.wikipedia.org/wiki/2025_NCAA_Division_I_FBS_football_season
+2025-26,Michigan State,Big Ten,Jonathan Smith,2025-11-30,Fired,fired,2025-12-01,Pat Fitzgerald,https://en.wikipedia.org/wiki/2025_NCAA_Division_I_FBS_football_season
+2025-26,Kentucky,SEC,Mark Stoops,2025-11-30,Fired,fired,2025-12-01,Will Stein,https://en.wikipedia.org/wiki/2025_NCAA_Division_I_FBS_football_season
+2025-26,Kansas State,Big 12,Chris Klieman,2025-12-03,Retired,other,2025-12-04,Collin Klein,https://en.wikipedia.org/wiki/2025_NCAA_Division_I_FBS_football_season
+2025-26,Iowa State,Big 12,Matt Campbell,2025-12-05,Hired by Penn State,fbs_hc_job,2025-12-05,Jimmy Rogers,https://en.wikipedia.org/wiki/2025_NCAA_Division_I_FBS_football_season
+2025-26,James Madison,Sun Belt,Bob Chesney,2025-12-06,Hired by UCLA,fbs_hc_job,2025-12-04,Billy Napier,https://en.wikipedia.org/wiki/2025_NCAA_Division_I_FBS_football_season
+2025-26,Northern Illinois,MAC,Thomas Hammock,2026-02-18,Hired as RB coach by Seattle Seahawks,other,,,https://en.wikipedia.org/wiki/2025_NCAA_Division_I_FBS_football_season
+2026-27,Maryland,Big Ten,Mike Locksley,2026-10-21,Fired,fired,,,https://en.wikipedia.org/wiki/2026_NCAA_Division_I_FBS_football_season
+2026-27,NC State,ACC,Dave Doeren,2026-10-24,Fired,fired,,,https://en.wikipedia.org/wiki/2026_NCAA_Division_I_FBS_football_season
+2026-27,Baylor,Big 12,Dave Aranda,2026-10-25,Fired,fired,,,https://en.wikipedia.org/wiki/2026_NCAA_Division_I_FBS_football_season
+2026-27,Sam Houston,C-USA,Phil Longo,2026-10-28,Fired,fired,,,https://en.wikipedia.org/wiki/2026_NCAA_Division_I_FBS_football_season
+2026-27,Florida State,ACC,Mike Norvell,2026-11-01,Fired,fired,,,https://en.wikipedia.org/wiki/2026_NCAA_Division_I_FBS_football_season
+2026-27,UTEP,Mountain West,Scotty Walden,2026-11-16,Fired,fired,,,https://en.wikipedia.org/wiki/2026_NCAA_Division_I_FBS_football_season
+2026-27,Arkansas State,Sun Belt,Butch Jones,2026-11-17,Fired,fired,,,https://en.wikipedia.org/wiki/2026_NCAA_Division_I_FBS_football_season
+2026-27,TCU,Big 12,Sonny Dykes,2026-11-22,Fired,fired,,,https://en.wikipedia.org/wiki/2026_NCAA_Division_I_FBS_football_season
+2026-27,Cincinnati,Big 12,Scott Satterfield,2026-11-29,Fired,fired,,,https://en.wikipedia.org/wiki/2026_NCAA_Division_I_FBS_football_season
+2026-27,UTSA,American,Jeff Traylor,2026-11-29,Hired by Baylor,fbs_hc_job,,,https://en.wikipedia.org/wiki/2026_NCAA_Division_I_FBS_football_season
+2026-27,New Mexico,Mountain West,Jason Eck,2026-12-01,Hired by TCU,fbs_hc_job,,,https://en.wikipedia.org/wiki/2026_NCAA_Division_I_FBS_football_season
+2026-27,Western Michigan,MAC,Lance Taylor,2026-12-02,Hired by Maryland,fbs_hc_job,,,https://en.wikipedia.org/wiki/2026_NCAA_Division_I_FBS_football_season
+2026-27,Florida Atlantic,American,Zach Kittley,2026-12-06,Hired by UTSA,fbs_hc_job,,,https://en.wikipedia.org/wiki/2026_NCAA_Division_I_FBS_football_season
+2026-27,Wake Forest,ACC,Jake Dickert,2026-12-11,Hired by Michigan,fbs_hc_job,,,https://en.wikipedia.org/wiki/2026_NCAA_Division_I_FBS_football_season
+2026-27,Louisiana Tech,Sun Belt,Sonny Cumbie,2026-12-11,Hired by New Mexico,fbs_hc_job,,,https://en.wikipedia.org/wiki/2026_NCAA_Division_I_FBS_football_season
+2026-27,Eastern Michigan,MAC,Chris Creighton,2026-11-25,Fired,fired,,,https://en.wikipedia.org/wiki/2026_NCAA_Division_I_FBS_football_season
+2026-27,Akron,MAC,Joe Moorhead,2026-11-27,Resigned,other,,,https://en.wikipedia.org/wiki/2026_NCAA_Division_I_FBS_football_season
+2026-27,New Mexico State,C-USA,Tony Sanchez,2026-11-29,Fired,fired,,,https://en.wikipedia.org/wiki/2026_NCAA_Division_I_FBS_football_season
+2026-27,California,ACC,Tosh Lupoi,2026-11-30,Fired,fired,,,https://en.wikipedia.org/wiki/2026_NCAA_Division_I_FBS_football_season
+2026-27,Colorado State,Pac-12,Jim L. Mora,2026-12-01,Fired,fired,,,https://en.wikipedia.org/wiki/2026_NCAA_Division_I_FBS_football_season
+2026-27,Michigan,Big Ten,Kyle Whittingham,2026-12-06,Fired,fired,,,https://en.wikipedia.org/wiki/2026_NCAA_Division_I_FBS_football_season
+2026-27,Louisiana-Monroe,Sun Belt,Bryant Vincent,2026-12-07,Resigned,other,,,https://en.wikipedia.org/wiki/2026_NCAA_Division_I_FBS_football_season
+2026-27,Fresno State,Pac-12,Matt Entz,2026-12-19,Hired by Wake Forest,fbs_hc_job,,,https://en.wikipedia.org/wiki/2026_NCAA_Division_I_FBS_football_season

@@ -88,8 +88,8 @@ Each type's offer, piece 3's (picked alone) → picked against rivals, $M a year
 | Ban + calendar sections | 2.9 | 5.2 → 7.0 | 13 | 13 | yes |
 | Ban + money rules, today's calendar | 2.9 → 3.5 | 5.2 | 8.3 → 13 | 13 | yes |
 | Ban + money rules + buyout limit, today's calendar | 2.9 → 3.5 | 5.2 → 7.0 | 8.3 → 13 | 13 | no: middle still moving |
-| Whole Act (Senate version) | 2.9 | 5.2 → 7.0 | 10.4 → 13 | 13 | yes |
-| Whole Act + buyout limit (House version from 2028) | 2.9 → 2.3 | 5.2 → 7.0 | 8.3 → 13 | 13 | no: middle still moving |
+| Whole Act, Senate's first version | 2.9 | 5.2 → 7.0 | 10.4 → 13 | 13 | yes |
+| Final Act from 2028 (House version: the same + leaving-buyout limit) | 2.9 → 2.3 | 5.2 → 7.0 | 8.3 → 13 | 13 | no: middle still moving |
 
 **Rich schools bid up to the ceiling.** Against the final field, a rich school offering less than $13M
 does worse by 0.10 to 0.12 SD under rules without the money rules, and by 0.04 to 0.05 under the
@@ -106,10 +106,11 @@ inside their 95% margins. Without the margin rule the offers go round in a cycle
 openings offer a lot, one does better offering less: it gives up little place in the order, since it was
 tied with them, and saves money. When all offer little, one does better offering more and going first
 among them. Even with the margin the middle school's offer cycles under the calendar sections (1.5 → 2 →
-1.25 → 1.5 times its salary; the model uses 1.5, where the cycle comes back). In both House versions it
-was still moving after six rounds (the model uses its last move, 2 times). A model where schools of a
-type could post different offers would settle into a spread of offers. At these stakes, and since poor
-and middle offers never pass a rich school's $13M, that would likely change little.
+1.25 → 1.5 times its salary; the model uses 1.5, where the cycle comes back). In both runs of the final
+Act ("House version" in the results files) it was still moving after six rounds (the model uses its last
+move, 2 times). A model where schools of a type could post different offers would settle into a spread
+of offers. At these stakes, and since poor and middle offers never pass a rich school's $13M, that would
+likely change little.
 
 **What re-picking changes.** Little in the market's fit or in findings 1-6 below (0.015 SD or less).
 It matters for the money rules (finding 7). With piece 3's offers the rich school dropped to $8.3M under
@@ -220,13 +221,13 @@ current rules, **coaching side / overall value**:
 | Ban alone | -0.066 / -0.061 | -0.067 / -0.066 | -0.073 / -0.073 | -0.081 / -0.081 |
 | Ban + money rules, today's calendar | -0.069 / -0.068 | -0.069 / -0.069 | -0.075 / +0.055 | -0.078 / +0.177 |
 | Ban + money rules + buyout limit, today's calendar | -0.059 / -0.063 | -0.050 / -0.073 | -0.075 / +0.063 | -0.081 / +0.177 |
-| Whole Act (Senate version) | -0.045 / -0.043 | -0.039 / -0.063 | -0.029 / +0.093 | +0.073 / +0.324 |
-| Whole Act + buyout limit (House version from 2028) | -0.049 / -0.042 | -0.036 / -0.062 | -0.029 / +0.104 | +0.066 / +0.324 |
+| Whole Act, Senate's first version | -0.045 / -0.043 | -0.039 / -0.063 | -0.029 / +0.093 | +0.073 / +0.324 |
+| Final Act from 2028 (House version: the same + leaving-buyout limit) | -0.049 / -0.042 | -0.036 / -0.062 | -0.029 / +0.104 | +0.066 / +0.324 |
 | For reference: calendar sections alone | +0.001 / +0.000 | +0.010 / +0.008 | +0.029 / +0.027 | +0.094 / +0.094 |
 | For reference: ban + calendar sections, no money rules | -0.047 / -0.045 | -0.044 / -0.066 | -0.027 / -0.030 | +0.072 / +0.072 |
 
 The same table with no rivals (on this piece's seasons, with outside candidates, piece 3's offers) gives
-the rich school +0.103 / +0.234 and the middle school +0.028 / +0.021 under the Senate version, close to
+the rich school +0.103 / +0.234 and the middle school +0.028 / +0.021 under the Senate's first version, close to
 piece 3. Keys: `vs_current["rivals"][rules][school]["coach"]` and `["net"]` in `results.json`.
 
 On today's calendar, rivals barely change the ban's cost to the coaching side, and the money rules now
