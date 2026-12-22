@@ -1,0 +1,553 @@
+{
+ "schools": 68,
+ "known": 50,
+ "by_conference": {
+  "SEC": {
+   "schools": 16,
+   "known": 14,
+   "drop_end_2026": 0
+  },
+  "Big Ten": {
+   "schools": 18,
+   "known": 15,
+   "drop_end_2026": 0
+  },
+  "ACC": {
+   "schools": 17,
+   "known": 8,
+   "drop_end_2026": 0
+  },
+  "Big 12": {
+   "schools": 16,
+   "known": 13,
+   "drop_end_2026": 1
+  },
+  "Independent": {
+   "schools": 1,
+   "known": 0,
+   "drop_end_2026": 0
+  }
+ },
+ "unknown": {
+  "private": [
+   "Vanderbilt",
+   "Northwestern",
+   "USC",
+   "Boston College",
+   "Duke",
+   "Miami",
+   "SMU",
+   "Stanford",
+   "Syracuse",
+   "Wake Forest",
+   "Notre Dame",
+   "Baylor",
+   "BYU",
+   "TCU"
+  ],
+  "other": [
+   "Missouri",
+   "Illinois",
+   "Pittsburgh",
+   "Virginia"
+  ]
+ },
+ "drops": {
+  "all": [
+   [
+    "2024-01-01",
+    "Clemson",
+    "Dabo Swinney",
+    6.3,
+    "high"
+   ],
+   [
+    "2025-12-15",
+    "Tennessee",
+    "Josh Heupel",
+    25.0,
+    "high"
+   ],
+   [
+    "2026-01-01",
+    "Cincinnati",
+    "Scott Satterfield",
+    30.0,
+    "high"
+   ],
+   [
+    "2026-01-01",
+    "Clemson",
+    "Dabo Swinney",
+    5.0,
+    "high"
+   ],
+   [
+    "2026-12-31",
+    "Florida State",
+    "Mike Norvell",
+    1.3,
+    "low"
+   ],
+   [
+    "2026-12-31",
+    "Houston",
+    "Willie Fritz",
+    71.6,
+    "low"
+   ],
+   [
+    "2027-12-15",
+    "Tennessee",
+    "Josh Heupel",
+    33.3,
+    "high"
+   ],
+   [
+    "2028-12-31",
+    "Arizona",
+    "Brent Brennan",
+    25.0,
+    "medium"
+   ],
+   [
+    "2029-01-01",
+    "Georgia",
+    "Kirby Smart",
+    15.0,
+    "high"
+   ],
+   [
+    "2029-02-01",
+    "Oklahoma State",
+    "Eric Morris",
+    20.0,
+    "high"
+   ],
+   [
+    "2030-02-01",
+    "Oklahoma",
+    "Brent Venables",
+    50.0,
+    "high"
+   ]
+  ],
+  "contracts": 8,
+  "n": 10,
+  "season_ends": 254,
+  "rate": 0.03937007874015748,
+  "median_pct": 25.0,
+  "end_2026": [
+   [
+    "2026-12-31",
+    "Houston",
+    "Willie Fritz",
+    71.6,
+    "low"
+   ]
+  ],
+  "rises": [
+   [
+    "2027-01-01",
+    "Clemson",
+    5.3
+   ],
+   [
+    "2029-12-31",
+    "Louisville",
+    11.1
+   ]
+  ]
+ },
+ "owed_pct": {
+  "n": 46,
+  "full": 12,
+  "from_75_to_99": 24,
+  "under_75": 10,
+  "median": 75.9375,
+  "lowest": [
+   50.0,
+   "West Virginia"
+  ],
+  "fixed_or_other": [
+   "Oklahoma",
+   "Ohio State",
+   "Clemson",
+   "Houston"
+  ]
+ },
+ "years_of_pay": {
+  "SEC and Big Ten": {
+   "n": 29,
+   "median": 3.1692307692307695,
+   "over_one": 29
+  },
+  "ACC and Big 12": {
+   "n": 21,
+   "median": 3.15,
+   "over_one": 21
+  }
+ },
+ "base": {
+  "kinds": {
+   "unknown": [
+    "Alabama",
+    "Florida",
+    "Georgia",
+    "Kentucky",
+    "Oklahoma",
+    "South Carolina",
+    "Texas",
+    "Vanderbilt",
+    "Northwestern",
+    "Penn State",
+    "Rutgers",
+    "UCLA",
+    "USC",
+    "Wisconsin",
+    "Boston College",
+    "Duke",
+    "Florida State",
+    "Miami",
+    "Pittsburgh",
+    "SMU",
+    "Stanford",
+    "Syracuse",
+    "Wake Forest",
+    "Notre Dame",
+    "Baylor",
+    "BYU",
+    "TCU",
+    "UCF",
+    "West Virginia"
+   ],
+   "split": [
+    "Arkansas",
+    "LSU",
+    "Tennessee",
+    "Illinois",
+    "Indiana",
+    "Iowa",
+    "Michigan State",
+    "Minnesota",
+    "Ohio State",
+    "Oregon",
+    "California",
+    "Clemson",
+    "Louisville",
+    "NC State",
+    "North Carolina",
+    "Virginia",
+    "Virginia Tech",
+    "Arizona",
+    "Cincinnati",
+    "Colorado",
+    "Kansas",
+    "Texas Tech",
+    "Utah"
+   ],
+   "press calls total base": [
+    "Auburn",
+    "Mississippi State",
+    "Ole Miss",
+    "Maryland",
+    "Michigan",
+    "Washington",
+    "Georgia Tech",
+    "Arizona State",
+    "Houston",
+    "Oklahoma State"
+   ],
+   "split, not confirmed": [
+    "Missouri"
+   ],
+   "all base": [
+    "Texas A&M",
+    "Purdue",
+    "Iowa State",
+    "Kansas State"
+   ],
+   "base only": [
+    "Nebraska"
+   ]
+  },
+  "split": [
+   [
+    0.026521739130434784,
+    "Clemson"
+   ],
+   [
+    0.030555555555555558,
+    "Tennessee"
+   ],
+   [
+    0.03076923076923077,
+    "LSU"
+   ],
+   [
+    0.03787878787878788,
+    "Indiana"
+   ],
+   [
+    0.04411764705882353,
+    "Texas Tech"
+   ],
+   [
+    0.046296296296296294,
+    "Colorado"
+   ],
+   [
+    0.04938271604938272,
+    "Minnesota"
+   ],
+   [
+    0.05223880597014925,
+    "Arkansas"
+   ],
+   [
+    0.06097560975609757,
+    "Virginia Tech"
+   ],
+   [
+    0.061111111111111116,
+    "California"
+   ],
+   [
+    0.06666666666666667,
+    "Cincinnati"
+   ],
+   [
+    0.07874015748031496,
+    "Kansas"
+   ],
+   [
+    0.08333333333333333,
+    "Iowa"
+   ],
+   [
+    0.08928571428571429,
+    "Virginia"
+   ],
+   [
+    0.1,
+    "North Carolina"
+   ],
+   [
+    0.12820512820512822,
+    "Illinois"
+   ],
+   [
+    0.16,
+    "Ohio State"
+   ],
+   [
+    0.519686274509804,
+    "NC State"
+   ],
+   [
+    0.6666666666666666,
+    "Michigan State"
+   ],
+   [
+    0.7222222222222222,
+    "Utah"
+   ],
+   [
+    0.8085106382978723,
+    "Arizona"
+   ],
+   [
+    0.9074074074074074,
+    "Louisville"
+   ],
+   [
+    0.908256880733945,
+    "Oregon"
+   ]
+  ],
+  "n": 23,
+  "median": 0.07874015748031496,
+  "under_10": 14,
+  "under_20": 17,
+  "over_50": 6,
+  "table": [
+   {
+    "school": "Clemson",
+    "coach": "Dabo Swinney",
+    "owed": 57.0,
+    "year_total": 11.5,
+    "year_base": 0.305,
+    "share": 0.026521739130434784
+   },
+   {
+    "school": "Tennessee",
+    "coach": "Josh Heupel",
+    "owed": 21.4,
+    "year_total": 9.0,
+    "year_base": 0.275,
+    "share": 0.030555555555555558
+   },
+   {
+    "school": "LSU",
+    "coach": "Lane Kiffin",
+    "owed": 64.1,
+    "year_total": 13.0,
+    "year_base": 0.4,
+    "share": 0.03076923076923077
+   },
+   {
+    "school": "Indiana",
+    "coach": "Curt Cignetti",
+    "owed": 92.6,
+    "year_total": 13.2,
+    "year_base": 0.5,
+    "share": 0.03787878787878788
+   },
+   {
+    "school": "Texas Tech",
+    "coach": "Joey McGuire",
+    "owed": 29.5,
+    "year_total": 6.8,
+    "year_base": 0.3,
+    "share": 0.04411764705882353
+   },
+   {
+    "school": "Colorado",
+    "coach": "Deion Sanders",
+    "owed": 26.1,
+    "year_total": 10.8,
+    "year_base": 0.5,
+    "share": 0.046296296296296294
+   },
+   {
+    "school": "Minnesota",
+    "coach": "P.J. Fleck",
+    "owed": 23.3,
+    "year_total": 8.1,
+    "year_base": 0.4,
+    "share": 0.04938271604938272
+   },
+   {
+    "school": "Arkansas",
+    "coach": "Ryan Silverfield",
+    "owed": 19.3,
+    "year_total": 6.7,
+    "year_base": 0.35,
+    "share": 0.05223880597014925
+   },
+   {
+    "school": "Virginia Tech",
+    "coach": "James Franklin",
+    "owed": 35.5,
+    "year_total": 8.2,
+    "year_base": 0.5,
+    "share": 0.06097560975609757
+   },
+   {
+    "school": "California",
+    "coach": "Tosh Lupoi",
+    "owed": 14.8,
+    "year_total": 4.5,
+    "year_base": 0.275,
+    "share": 0.061111111111111116
+   },
+   {
+    "school": "Cincinnati",
+    "coach": "Scott Satterfield",
+    "owed": 5.8,
+    "year_total": 3.75,
+    "year_base": 0.25,
+    "share": 0.06666666666666667
+   },
+   {
+    "school": "Kansas",
+    "coach": "Lance Leipold",
+    "owed": 17.9,
+    "year_total": 6.35,
+    "year_base": 0.5,
+    "share": 0.07874015748031496
+   },
+   {
+    "school": "Iowa",
+    "coach": "Kirk Ferentz",
+    "owed": 19.6,
+    "year_total": 6.0,
+    "year_base": 0.5,
+    "share": 0.08333333333333333
+   },
+   {
+    "school": "North Carolina",
+    "coach": "Bill Belichick",
+    "owed": 10.8,
+    "year_total": 10.0,
+    "year_base": 1.0,
+    "share": 0.1
+   },
+   {
+    "school": "Ohio State",
+    "coach": "Ryan Day",
+    "owed": 59.4,
+    "year_total": 12.5,
+    "year_base": 2.0,
+    "share": 0.16
+   },
+   {
+    "school": "NC State",
+    "coach": "Dave Doeren",
+    "owed": 10.0,
+    "year_total": 6.375,
+    "year_base": 3.313,
+    "share": 0.519686274509804
+   },
+   {
+    "school": "Michigan State",
+    "coach": "Pat Fitzgerald",
+    "owed": 18.7,
+    "year_total": 6.0,
+    "year_base": 4.0,
+    "share": 0.6666666666666666
+   },
+   {
+    "school": "Utah",
+    "coach": "Morgan Scalley",
+    "owed": 16.7,
+    "year_total": 5.4,
+    "year_base": 3.9,
+    "share": 0.7222222222222222
+   },
+   {
+    "school": "Arizona",
+    "coach": "Brent Brennan",
+    "owed": 19.2,
+    "year_total": 4.7,
+    "year_base": 3.8,
+    "share": 0.8085106382978723
+   },
+   {
+    "school": "Louisville",
+    "coach": "Jeff Brohm",
+    "owed": 53.1,
+    "year_total": 8.1,
+    "year_base": 7.35,
+    "share": 0.9074074074074074
+   },
+   {
+    "school": "Oregon",
+    "coach": "Dan Lanning",
+    "owed": 57.8,
+    "year_total": 10.9,
+    "year_base": 9.9,
+    "share": 0.908256880733945
+   }
+  ],
+  "totals": {
+   "owed": 672.6,
+   "year_total": 171.875,
+   "year_base": 40.318
+  },
+  "owed_under_limit": {
+   "year_total": 171.875,
+   "year_base": 40.318
+  }
+ }
+}

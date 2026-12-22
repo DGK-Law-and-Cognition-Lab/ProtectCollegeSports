@@ -11,11 +11,11 @@ is the final Act. This script runs the whole Act in each version (the names belo
   The limit on what a school owes a coach it fires is in piece 5 (../5_firing/).
 - House version before 2028: the ban, the calendar sections and the buyout limit, without the money rules.
   The House delays the Act's ban on paying players above the cap (Sec. 114(a)(1)(A)) to Jan 1, 2028 and
-  keeps the settlement's own limit in force (new Sec. 114(d)). The retention fund is an exception to that
+  keeps the settlement's own limit in force (new Sec. 123(d)). The retention fund is an exception to that
   ban, so it cannot be used before 2028 (checked in the House-passed text, Dec 17).
 - House version from 2028 on today's calendar: the ban, the money rules and the buyout limit, for the case
-  where the conferences do not take up Secs. 206 and 117. Both are conditions on antitrust protection, not
-  orders.
+  where the conferences do not take up Secs. 206 and 117. Both are conditions, not orders: Sec. 206 on the
+  limit that keeps NFL games off fall Saturdays (15 U.S.C. 1293), Sec. 117 on antitrust protection.
 
 It also runs the buyout limit on its own and with the ban alone, to show what the limit does to the ban's
 cost, and reruns four of run.py's scenarios so every comparison uses the same seasons. Those four must

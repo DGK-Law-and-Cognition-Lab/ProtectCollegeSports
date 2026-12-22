@@ -20,8 +20,9 @@ What the calendar adds
   school the day he is hired (a playoff coach who leaves mid-playoff does so at
   an extra cost, as before). Under the Protect College Sports Act, Sec. 110, a
   coach who coached this season cannot do head-coach work for the new school
-  until the LATER of his old school's and the hiring school's seasons is over,
-  bowl or playoff included (110(c), 110(f)(2)).
+  until his old school's season is over, bowl or playoff included (110(a),
+  110(f)(2)). 110(c) also keeps him from coaching the new school's games until
+  the later of the two seasons ends; `hirer_last` makes him wait for that date.
 * A recruiting term: the share of the early signing period (Dec 2-4) the new
   coach misses costs part of the recruiting class.
 * Policy scenarios: Sec. 110 on or off; the playoff schedule (real, or ending

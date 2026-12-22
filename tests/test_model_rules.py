@@ -339,6 +339,22 @@ def test_firing_cap():
     assert np.array_equal(k["fire_owed"], c["fire_owed"])
 
 
+def test_real_drops():
+    """fire_steps gives each contract at an $80M+ school its own drop, and changes nothing else."""
+    mkt, sea, c = firing_season()
+    over = c["res_pct"] >= mp.limit_b
+    _, _, k = firing_season(replace(FP, fire_steps=(0.0,)))                 # no drops: the main model exactly
+    assert all(np.array_equal(k[x], c[x]) for x in ("fired", "left_day", "fire_owed", "fire_cost"))
+    mix = replace(FP, fire_steps=(0.0, 0.0, 0.0, 0.25))
+    share = F.step_down(mp, mix, c["res_pct"], sea.draws)
+    assert (share[~over] == 0).all() and set(np.unique(share)) == {0.0, 0.25} and abs((share[over] > 0).mean() - 0.25) < 0.03
+    early, late = F.firing_buyout(mp, mix, c["res_pct"], c["S_o"], sea.draws)
+    assert np.allclose(late, early * (1 - share))
+    _, _, a = firing_season(replace(FP, fire_steps=(0.25,)))                # every contract the same: fire_step
+    _, _, b = firing_season(replace(FP, fire_step=0.25))
+    assert np.array_equal(a["fired"][over], b["fired"][over]) and np.array_equal(a["left_day"][over], b["left_day"][over])
+
+
 def test_firing_rule_is_best():
     fp = replace(FP, lead=(0.0,) * 4)
     rng = np.random.default_rng(5)

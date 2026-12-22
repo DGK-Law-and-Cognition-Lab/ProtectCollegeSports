@@ -76,6 +76,8 @@ class FireParams:
     fire_step: float = 0.0         # share the buyout falls by if the school waits until the season's end (what-if).
                                    #   Some real contracts step down on Dec 1 (UCLA's fell from 70% of remaining pay
                                    #   to 60%)
+    fire_steps: tuple = ()         # instead of fire_step: a list of real drops (0 = none). Each contract at a school
+                                   #   above limit_b draws one of them; other schools' buyouts do not drop (steps.py)
     slack: bool = True             # what pays the buyout. True: as for coach pay in piece 2, booster money and money
                                    #   the school has no room to spend on players go first. False: every buyout dollar
                                    #   comes out of player money, so a buyout holds a school back more
@@ -187,12 +189,12 @@ class Rule:
     """A firing rule. worth[q, j]: value of firing on date j to a school of type q before the buyout and before
     any head start; hire_ratio[q]: average first-year cost of a new coach, in going salaries, which the
     buyout comes on top of. The thresholds that follow (thresholds()) depend on what the school would save by
-    waiting for its buyout to step down at the season's end (nothing, unless fire_step > 0)."""
+    waiting for its buyout to step down at the season's end (nothing, unless has_steps)."""
 
     def __init__(self, p, fp, worth, hire_ratio):
         self.worth, self.hire_ratio = np.asarray(worth, float), np.asarray(hire_ratio, float)
         end = np.arange(len(DATES)) == len(DATES) - 1
-        self.drops = DROPS if fp.fire_step > 0 else DROPS[:1]
+        self.drops = DROPS if has_steps(fp) else DROPS[:1]
         self.cuts = np.array([[thresholds(p, fp, self.worth[q] + fp.lead[q] * weeks_early(fp, q) + x * end)
                                for x in self.drops] for q in range(len(self.worth))])      # (type, saving, date)
 
@@ -221,7 +223,20 @@ def draw_firing(p, c, rng):
     walk = np.cumsum(np.sqrt(steps) * rng.normal(size=(S, N, len(steps))), axis=2)[:, :, ::-1]
     walk = np.concatenate([walk, np.zeros((S, N, 1))], axis=2).astype(np.float32)
     return dict(walk=walk, spread=rng.normal(size=(S, N)), u_new=rng.random((S, N)), u_other=rng.random((S, N)),
-                other_day=OTHER_DAYS[rng.integers(0, len(OTHER_DAYS), (S, N))], tie=rng.random((S, N)))
+                other_day=OTHER_DAYS[rng.integers(0, len(OTHER_DAYS), (S, N))], tie=rng.random((S, N)),
+                u_step=rng.random((S, N)))
+
+
+def has_steps(fp):
+    return fp.fire_step > 0 or any(x > 0 for x in fp.fire_steps)
+
+
+def step_down(mp, fp, b, dr):
+    """Share each school's buyout falls by at the season's end."""
+    if not fp.fire_steps:
+        return fp.fire_step
+    x = np.asarray(fp.fire_steps, float)
+    return np.where(b >= mp.limit_b, x[(dr["u_step"] * len(x)).astype(int)], 0.0)
 
 
 def firing_buyout(mp, fp, b, S_o, dr):
@@ -229,7 +244,7 @@ def firing_buyout(mp, fp, b, S_o, dr):
     F = fp.fire_mult * b * np.exp(fp.fire_sd * dr["spread"] - 0.5 * fp.fire_sd**2) * S_o
     capped = (b >= mp.limit_b) & (dr["u_new"] < fp.new_share)
     hold = lambda x: np.where(capped, np.minimum(x, fp.fire_limit * S_o), x)          # noqa: E731
-    return hold(F), hold(F * (1 - fp.fire_step))
+    return hold(F), hold(F * (1 - step_down(mp, fp, b, dr)))
 
 
 def buyout_cost(mp, fp, b, S_o, F, ratio):
@@ -249,7 +264,7 @@ def firing_costs(mp, fp, b, S_o, dr, ratio):
     """Each school's buyout and its cost, in season and at the season's end, and what waiting saves."""
     F, F_end = firing_buyout(mp, fp, b, S_o, dr)
     a = buyout_cost(mp, fp, b, S_o, F, ratio)
-    if fp.fire_step == 0:
+    if not has_steps(fp):
         return F, F_end, a, np.zeros(np.shape(a))
     a_end = buyout_cost(mp, fp, b, S_o, F_end, ratio)
     a = np.where(np.isinf(a) & np.isfinite(a_end), np.where(np.isfinite(a_end), a_end, 0) + DROPS[-1], a)
@@ -611,7 +626,8 @@ def scenarios():
     """name -> (piece 4 rule set that gives the calendar, the money rules, the leaving cap and the offers;
     firing cap in years of salary). The final Act is the House version, which both chambers passed:
     the ban, the money rules (from 2028), the leaving cap and the firing cap. Secs. 206 and 117 (season over by
-    Jan 8, portal after the final) are conditions on antitrust protection, so the Act runs with and without them."""
+    Jan 8, portal after the final) are conditions, not orders: 206 on college football's protection from NFL games
+    on fall Saturdays, 117 on antitrust protection. So the Act runs with and without them."""
     inf = float("inf")
     return {CUR: (V.CUR, inf), CAP: (V.CUR, 1.0), NONE: (V.CUR, 0.0),
             BAN: (V.BAN, inf), BAN_CAP: (V.BAN, 1.0), BAN_NONE: (V.BAN, 0.0),

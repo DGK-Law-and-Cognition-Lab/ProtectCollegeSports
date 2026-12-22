@@ -3,7 +3,9 @@
 Part of the route in `../README.md` (start there). Checks piece 3 (`../3_calendar/`) under current rules.
 Files here: `hires.csv`, `postseason.csv` and `calendar.csv` (the data, each row with its source);
 `departures.csv` and `fire_buyouts.csv` (when jobs opened and what fired coaches were owed, used by piece 5);
-`compare.py` → `compare.json` and `hire_days.csv`; `figures.py` → `figures/` (R1-R2).
+`firing_terms.csv` and `base_salary.csv` (what coaches' contracts say about being fired and about base
+salary); `compare.py` → `compare.json` and `hire_days.csv`; `contracts.py` → `contracts.json`; `figures.py` →
+`figures/` (R1-R3).
 
 ## In one paragraph
 
@@ -16,7 +18,7 @@ coaches, against all of them in the model. So Sec. 110 would have reached real r
 than the model says, not less: 65% of their hires would have been barred for a while, against the
 model's 42%. Schools outside the power conferences would have been reached less often: 40%, against the
 model's 78%. They hire many people the ban does not cover: FCS head coaches, position coaches, their own
-assistants. Across all 144 hires, 48% would have been barred, for a median of 24 days, and 45% would have
+assistants. Across all 144 hires, 48% would have been barred, for a median of 23 days, and 42% would have
 missed their new school's early signing period. The likely reason for the gap is the one piece 4 is meant
 to add: rivals. Power-conference schools had five or more openings a year (ten in 2025-26), and only one
 or two playoff teams a year came from outside those conferences. A real rich school that waits risks
@@ -44,6 +46,16 @@ losing its coach to another school. The model's school has no one to lose him to
   pay, payment terms and whether a new job reduces it, where the reports give them. From news reports, one
   source per row. It is not a random sample: large buyouts get reported and small ones often do not (one row
   is a school outside the power conferences with both numbers known).
+- **Firing terms (`firing_terms.csv`).** What each head coach's contract says the school owes if it fires him
+  without cause, for the 68 schools of the SEC, Big Ten, ACC and Big 12 and Notre Dame: the share of
+  remaining pay, any date on which the amount drops or rises, and the amount owed on Dec 1, 2026. Terms
+  were found for 50 schools (SEC 14 of 16, Big Ten 15 of 18, Big 12 13 of 16, ACC 8 of 17). Of the 18
+  unknown, 14 are private and need not disclose. Most terms come from news reports of contracts or term
+  sheets, some from the contract. Each row gives its sources and how sure the reading is. The file has 82
+  rows; the extra ones are coaches fired or replaced in 2025 and 2026, and are not in the counts.
+- **Base salary (`base_salary.csv`).** For the same 68 schools, how the contract or the reports split "base
+  salary" from other pay. 23 contracts split it, 4 call all of the pay base, in 10 the press calls the whole
+  amount base without showing the contract, and 31 are unknown or only partly known.
 - **Calendar (`calendar.csv`).** Each cycle's early signing period (with a source), the last Saturday of
   the regular season, and the Army-Navy date. The signing period moved from Dec 15-23 (2021 to 2023) to
   Dec 3-6 (2024 and 2025), close to the model's Dec 2-4.
@@ -62,9 +74,11 @@ losing its coach to another school. The model's school has no one to lose him to
 - **Sec. 110.** A hire is **covered** if he was a head coach or coordinator (offensive, defensive or
   special teams) at another FBS school that season (Sec. 110(a), (f)(3)). A head coach fired earlier that
   season counts, since he "has served at any point during a competitive season". He is **barred** if his
-  old team still had a game left on the day he was hired. The bar then lasts through the later of the two
-  schools' last games (Sec. 110(c)). The **broad reading** also bars a covered hire whose old team was
-  done but whose new school was still playing. Unless a line says otherwise, figures use the narrow reading.
+  old team still had a game left on the day he was hired. The bar on work then lasts through the old
+  team's last game (Sec. 110(a), (f)(2)). Until the later of the two schools' last games he also cannot
+  coach the new school's games (Sec. 110(c)). The **broad reading** lets that later date stop all work,
+  even when only the new school is still playing. Unless a line says otherwise, figures use the narrow
+  reading.
 - **Comparable years.** Timing compares well only in 2024-25 and 2025-26, when the signing period was in
   early December as in the model. Playoff shares compare only in those two years, the 12-team playoff's
   first two. Both are shown, each labeled.
@@ -106,8 +120,9 @@ school, so the scarce coaches are always there for it.
 **5. Sec. 110 would have reached real hires about as often overall, but in the opposite pattern.** Under
 current rules, 58% of the 144 hires were people Sec. 110 covers. 48% (69) were hired while their old team
 still had a game, so the ban would have barred them; under the broad reading the figure is 50% (72). The
-median bar is 24 days (longest, 41). 45% (65) would have missed their new school's early signing period.
-In 2024-25 and 2025-26, with the signing period in early December, that figure is 52%. By tier:
+median bar is 23 days (longest, 41). 42% (61) would have missed their new school's early signing period.
+In 2024-25 and 2025-26, with the signing period in early December, that figure is 48%. (Broad reading: 23
+days, 45% and 52%.) By tier:
 
 | Tier | Real: barred | Real, 2024-26 | Model: barred (old team still playing) |
 |---|---|---|---|
@@ -122,6 +137,29 @@ coaches, NFL coaches or out of coaching. Conference title games add no barred hi
 old team also had a bowl or playoff game left, except three hired in November with regular-season games
 left (Helton, Kill, Don Brown). R2 shows each barred hire from 2024-25 and 2025-26 and how long the bar
 would have lasted.
+
+## What the contracts say
+
+Two questions from piece 5 turn on contracts: do firing buyouts drop at the season's end, and what is the
+"base salary" the Act's limit is measured by? Numbers are in `contracts.json`.
+
+**6. Buyouts almost never drop on a set date.** None of the 50 known contracts had a sizable drop by Dec 15,
+2026, and one had one at the end of the 2026 season (Houston, on Dec 31, from $19.0M to about $5.4M, on a
+single weak source). Over all their seasons the contracts have 10 drops of 5% or more in 254 season ends, 3.9%
+a year, with a median size of 25%. They sit in 8 contracts: Clemson (2), Tennessee (2), Cincinnati, Houston,
+Arizona, Georgia, Oklahoma State and Oklahoma. Most contracts owe a flat share of whatever pay remains, which
+runs down month by month and gives a school no date to wait for. Of the 46 that state a share, 12 owe all of
+it, 24 owe 75-99%, and 10 owe less (lowest, West Virginia's 50%).
+
+**7. Every known contract owes more than a year of pay.** The median is 3.2 years of average pay in the SEC and
+Big Ten (29 contracts) and in the ACC and Big 12 (21). So the Act's limit would bind on all 50 if they were
+signed under it, even at its most generous reading.
+
+**8. "Base salary" is a small part of most coaches' pay (R3).** In the 23 contracts that split it, the median
+base is 8% of total pay. It is under 10% in 14 and over 50% in 6. For the 21 coaches with both numbers known,
+schools owed $673M on Dec 1, 2026. A year of all their pay is $172M. A year of their base pay is $40M. The Act
+does not define the term, so which of the last two is the limit is a legal question, and parties to future
+contracts can choose the label.
 
 ## What this means for the model's answers
 
@@ -138,6 +176,10 @@ would have lasted.
   promotions, FCS head coaches, NFL coaches, position coaches. The model cannot show this.
 - **Directions, not sizes.** This check compares who and when, not value. It does not test the model's
   talent, roster or money terms.
+
+- **The buyout limit changes how many coaches are fired more than when.** Schools with a steady buyout have
+  no reason to wait for a date, so there is nothing for the limit to undo (`../5_firing/RESULTS.md`, "When
+  the cap does move the dates").
 
 ## What the check does not test
 
@@ -165,6 +207,9 @@ would have lasted.
   since the section bars work "for another institution".
 - From 2021-22 to 2023-24 the playoff had 4 teams and signing came in mid to late December, so those
   years compare less well on timing and playoff shares.
+- Firing terms and base salary rest mostly on press reports, with the private schools largely missing. The
+  weakest are Houston's drop (one source; another reads the clause differently), Missouri's (left unknown,
+  because reports conflict) and LSU's $400,000 base (one source).
 - The 2026-27 hiring season now under way is not included; for one case from it (Dickert, Wake Forest
   to Michigan), see `../3_calendar/RESULTS.md`, "Real-world check".
 
@@ -174,10 +219,15 @@ would have lasted.
   job (team, conference, title, and a code in `prev_kind`), `internal`, `date_check` (`checked` against
   the coach's article or a release; `table` = the table's own date), and the source.
 - `departures.csv`: one row per departure. `fire_buyouts.csv`: one row per fired coach with a reported buyout.
+- `firing_terms.csv`: one row per contract. `drops` lists each date on which the amount owed changes and by how
+  much; `first_season` and `last_season` give the season ends it covers. `base_salary.csv`: one row per school.
 - `postseason.csv`: every bowl, playoff and conference title game, 2021 to 2025 seasons.
 - `calendar.csv`: signing periods (with sources), regular-season ends, Army-Navy dates.
 - `compare.py` → `compare.json` (real and model measures; real shares with 95% Wilson intervals) and
   `hire_days.csv` (each hire with its tier, day, old and new schools' last games, Sec. 110 coverage,
   bar and delay).
-- `figures.py` → `figures/R1_model_vs_real.png` (seven measures by tier, real against model) and
-  `figures/R2_sec110_delays.png` (each 2024-25 and 2025-26 hire Sec. 110 would have barred).
+- `contracts.py` → `contracts.json` (the counts and medians in findings 6-8). It takes a second and needs no
+  model run.
+- `figures.py` → `figures/R1_model_vs_real.png` (seven measures by tier, real against model),
+  `figures/R2_sec110_delays.png` (each 2024-25 and 2025-26 hire Sec. 110 would have barred) and
+  `figures/R3_base_salary.png` (owed if fired, one year of all pay and one year of base, 21 coaches).

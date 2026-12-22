@@ -56,8 +56,9 @@ was not checked after the fixes.
 - **Value of waiting**: overall value under the best plan minus overall value from hiring the best
   candidate on Dec 1.
 - **Sec. 110 (the coaching ban)**: a head coach or coordinator who coached an FBS team this season may
-  not do head-coach work for another FBS school until the later of the two schools' seasons ends,
-  postseason included. In the model, hiring is allowed but the start of work is delayed.
+  not do head-coach work for another FBS school until his old team's season ends, postseason included
+  (110(a), (f)(2)). He may not coach the new school's *games* until the later of the two seasons ends
+  (110(c)). In the model, hiring is allowed but the start of work is delayed to the old team's last game.
 - **Jan 8 end**: the Act's target that the season end by Jan 8 (Sec. 206). In the model a made-up
   compressed bracket: first round Dec 19, quarterfinals Dec 26, semifinals Jan 1, final Jan 8.
 - **Portal after final**: the portal window opens the day after the national final and lasts 14 days,
@@ -85,8 +86,8 @@ was not checked after the fixes.
 1. Time is counted in days from Dec 1, 2026, with each real event on its own day, instead of six
    stylized weeks.
 2. A coach can be hired on one day and start work on a later day. Under current rules he starts the
-   day he is hired. Under Sec. 110 he starts after his old team's last game and after the hiring
-   school's own last game.
+   day he is hired. Under Sec. 110 he starts after his old team's last game. (A setting can
+   also make him wait for the hiring school's own last game; the main runs take that season as over.)
 3. Coaches of the 72 bowl teams (not just the 12 playoff teams) are tied to their old team until
    their bowl date.
 4. A new term for recruiting: a coach who is not at work during Dec 2-4 loses part of that class
@@ -286,17 +287,21 @@ model implies. Schools outside the power conferences come closer to the model's 
 - Spring enrollment and the spring portal are not modeled, so "portal after final" leaves out any
   cost of a late window for players who want to enroll for spring.
 - Secs. 110, 117 and 206 were read in the Senate-passed text (Dec 17). Neither calendar section orders a
-  calendar. Sec. 206 makes ending the season by Jan 8 ("to the extent practicable") a condition of the
-  antitrust exemption for pooled TV deals; Sec. 117 lets an athletic association enforce a transfer window
-  of 2 to 5 weeks that starts after the sport's last game, and Sec. 118 shields such rules from antitrust
-  suits. The "Jan 8 end" and "portal after final" calendars are what happens if the conferences take them
-  up.
+  calendar. Sec. 206 makes ending the season by Jan 8 ("to the extent practicable") a condition of the 1961
+  limit on showing NFL games near college games on fall Friday nights and Saturdays (15 U.S.C. 1293). It
+  is not a condition of the colleges' own exemption for pooled TV deals (new Sec. 1(b) of the 1961 act,
+  added by Sec. 202). Sec. 117 lets an athletic association enforce a transfer window of 2 to 5 weeks that
+  starts after the sport's last game, and Sec. 118 shields such rules from antitrust suits. Sec. 118(c)
+  gives that shield only to an association with rules implementing every section on a list that includes
+  110 and 117, so an association that wants the shield has a strong reason to adopt a Sec. 117 window.
+  What "implementing" asks of a section that says "may" is open. The "Jan 8 end" and "portal after final"
+  calendars are what happens if the conferences take them up.
 - The final Act's buyout limit is modeled as one year of the coach's whole salary at schools above the 50th
   budget percentile (the model's stand-in for $80M in athletics revenue), applied to every contract as if
   all had been rewritten. The bill says base salary and reaches new contracts; finding 9's bound (no
   buyouts at all) covers any tighter reading. The same rule also limits what a school owes a fired
   coach. This piece has no firing; piece 5 (`../5_firing/`) adds it.
-- The House's 2028 delay (new Sec. 114(d), read in the House-passed text on Dec 17) names only the Act's
+- The House's 2028 delay (new Sec. 123(d), read in the House-passed text on Dec 17) names only the Act's
   ban on paying players above the cap (114(a)(1)(A)) and the third-party certifications (114(c)), and says
   nothing in it affects the settlement's Benefits Pool Limit. It does not name the fund, but the fund is an
   exception to that ban, and the Rules Committee describes the amendment as delaying "the revenue share cap

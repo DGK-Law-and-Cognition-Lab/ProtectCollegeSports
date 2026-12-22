@@ -3,7 +3,8 @@
 # run (results.json), sweep (sweep.json) and figures, then the social-media figures. Before their figures,
 # the money piece also runs its salary-ceiling check (ceiling.json), the calendar piece the bill's
 # first and final versions (versions.json), and the rivals piece its one fitted setting (calibration.json)
-# and its own salary-ceiling check (ceiling.json). The firing piece fits its settings first (calibration.json).
+# and its own salary-ceiling check (ceiling.json). The firing piece fits its settings first (calibration.json)
+# and reruns with the drops found in real contracts (steps.json).
 #
 #   ./run_all.sh                     everything, in order; logs go to logs/
 #   ./run_all.sh 2_money 3_calendar  only those pieces (any of: tests 0_base 1_roster
@@ -14,7 +15,8 @@
 # Each piece reads only its own results, so pieces can run in any order, with four exceptions:
 # analytic and real_hires read 3_calendar/results.json, so they run after 3_calendar; 4_rivals reads
 # 3_calendar/results.json and versions.json (piece 3's offers) and real_hires/compare.json; 5_firing reads
-# 4_rivals/results.json (piece 4's offers), so it runs after 4_rivals.
+# 4_rivals/results.json (piece 4's offers), so it runs after 4_rivals. The data files in real_hires are
+# inputs, not results, so 5_firing can read them at any time.
 # Pieces run one at a time on purpose: running them all at once filled the
 # memory of a 24 GB laptop and stretched one run to 7 hours.
 # Needs python3 with numpy, scipy and matplotlib.
@@ -49,6 +51,7 @@ for piece in ${@:-tests 0_base 1_roster 2_money 3_calendar analytic real_hires 4
         tests)          step tests tests/test_model_rules.py ;;
         thread-figures) step thread_figures thread-figures/thread_figures.py ;;
         real_hires)     step real_hires_compare real_hires/compare.py    # reads 3_calendar/results.json
+                        step real_hires_contracts real_hires/contracts.py
                         step real_hires_figures real_hires/figures.py ;;
         analytic)       step analytic_check analytic/check.py        # reads 3_calendar/results.json
                         step analytic_figures analytic/figures.py ;;
@@ -61,6 +64,7 @@ for piece in ${@:-tests 0_base 1_roster 2_money 3_calendar analytic real_hires 4
                         step 5_firing_run 5_firing/run.py               # reads 5_firing/calibration.json
                         step 5_firing_payout 5_firing/payout_check.py   # reads 5_firing/calibration.json
                         step 5_firing_sweep 5_firing/sweep.py           # reads 5_firing/calibration.json
+                        step 5_firing_steps 5_firing/steps.py           # reads real_hires/firing_terms.csv
                         step 5_firing_figures 5_firing/figures.py ;;
         0_base|1_roster|2_money|3_calendar)
                         step "${piece}_run" "$piece/run.py"

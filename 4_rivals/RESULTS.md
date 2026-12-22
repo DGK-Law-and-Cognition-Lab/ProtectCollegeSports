@@ -154,7 +154,7 @@ What they do not fix:
 - **Rich schools still hire too many sitting head coaches and too few coordinators**, and they hire too
   many coaches from schools outside the power conferences (79%, real 56%).
 - **The model's barred hires all miss the Dec 2-4 signing period** (every model postseason game comes
-  after it). In real seasons 45% of all hires would have missed their signing period, against 47% here.
+  after it). In real seasons 42% of all hires would have missed their signing period, against 47% here.
 
 ## Findings
 

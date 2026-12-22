@@ -3,25 +3,26 @@
 Part of the route in `../README.md` (start there). Builds on piece 4 (`../4_rivals/`) and the real
 departures in `../real_hires/`. Files here: `firing_model.py` (the model); `calibrate.py` →
 `calibration.json` (the fitted settings); `run.py` → `results.json`; `payout_check.py` →
-`payout_check.json` (how hard buyouts bite); `findings.py` and `sweep.py` → `sweep.json`; `figures.py` →
-`figures/` (F1-F6).
+`payout_check.json` (how hard buyouts bite); `steps.py` → `steps.json` (the cap with the season-end drops
+found in real contracts); `findings.py` and `sweep.py` → `sweep.json`; `figures.py` → `figures/` (F1-F6).
 
 ## In one paragraph
 
 Pieces 0-4 take the season's openings as given. Here each of the 130 schools decides, every Sunday from
 Sep 13 to the season's end, whether to fire its coach, and its decisions make the openings. The question
 is the final Act's cap on firing buyouts (new Sec. 114(e)(3)(B)(ii)): under a year's base salary at
-schools with over $80M in athletics revenue. **Cheaper firing opens more jobs, but only a few. Whether
-they open earlier depends on the contracts: with a buyout that is the same all season, hardly; with one
-that drops at the season's end, by days.** In the main case the cap adds 0.7 firings and 0.9 openings a
+schools with over $80M in athletics revenue. **Cheaper firing opens more jobs, but only a few, and
+hardly any earlier.** In the main case the cap adds 0.7 firings and 0.9 openings a
 season, on 15 and 26, and the average firing at $80M+ schools comes 0.7 days earlier. In a harsher case,
 where every buyout dollar comes out of player money, the cap adds 1.6 firings and 2.3 openings, 1.9 days
 earlier. The Sec. 110 ban works the other way: it makes a new hire worth less, so schools fire about one
 coach fewer a season. The cap does not change what the ban costs a school or, to speak of, the share of
 hires it reaches, so piece 3's and piece 4's answers about the calendar stand. What the cap does change
-is money: fired coaches are owed 62% less. The dates move more if contracts let the buyout drop at the
-season's end, because then schools have a reason to wait and the cap takes it away: with a 15% drop,
-about the size of the one in UCLA's contract, the average firing comes 5 days earlier.
+is money: fired coaches are owed 62% less. The dates would move more if buyouts dropped at the season's end,
+because then schools would have a reason to wait and the cap would take it away: with a 15% drop in every
+contract, the average firing comes 5 days earlier. Real contracts rarely do this. Of the 50 whose terms are
+known, one drops at the end of the 2026 season, and with the drops found in them the average firing comes
+1.0 day earlier.
 
 ## What this piece adds
 
@@ -178,8 +179,28 @@ Dec 1, a drop of about 15%. The main runs leave such steps out. If every buyout 
 end, schools would fire later under current rules (day -33 on average, against -38), and the cap would
 move the average firing at $80M+ schools by -5.2 days. At 40% it would be -11.9 days. Most buyouts at
 these schools are above one year of pay before the drop and after it, so the cap sets both amounts to one
-year and waiting saves nothing. **So whether the cap opens jobs earlier is a question about contracts:
-how many have such steps, and how large.** The 26 buyouts collected here do not answer it.
+year and waiting saves nothing. So whether the cap opens jobs earlier is a question about contracts: how
+many have such steps, and how large.
+
+**The contracts say: few.** Terms are known for 50 of the 68 schools in the SEC, Big Ten, ACC and Big 12 and
+Notre Dame (`../real_hires/firing_terms.csv`). One has a sizable drop at the end of the 2026 season (Houston,
+72%, on one weak source). Over all the seasons they cover, 10 of 254 season ends bring a drop of 5% or more,
+with a median of 25%. `steps.py` gives each $80M+ contract in the model one of these real drops at random, fits
+the model again, and reruns the cap:
+
+| Buyouts at $80M+ schools | Average firing there, change from the cap | Firings there, change |
+|---|---|---|
+| Same all season (main case) | -0.7 ± 0.1 days | +0.73 |
+| **Real drops, end of the 2026 season (2 of 50 contracts)** | -1.0 ± 0.1 days | +0.72 |
+| **Real drops, any season (11 of 254 season ends)** | -1.0 ± 0.1 days | +0.73 |
+| Every buyout drops 15% | -5.2 days | |
+| Every buyout drops 40% | -11.9 days | |
+
+The counts of drops in the table include one of 1.3% (Florida State). **So with real contracts the cap opens
+jobs about a day earlier, and its effect is on how many coaches are fired and what they are owed.** If
+anything a day is too much: the model puts every drop at its last firing date, Nov 29, while the real ones come
+between Dec 2 and Feb 1, when waiting also costs a school the hiring season. 18 schools' terms are unknown, 14
+of them private. If all 18 had large drops, the answer would be larger.
 
 ## Phase-in
 
@@ -222,11 +243,15 @@ from an early start (`lead` 0), schools wait for the season's end, which real on
   but cannot hire in November. 11 of 141 real hires with a known opening date came before Nov 26.
 - **Coaches do not ask for more.** A coach promised less if fired may want higher pay. That would hand
   back part of what schools save and shrink the cap's effect.
-- **One salary per coach.** The cap counts *base* salary, which can be a small part of the total: James
-  Franklin's at Penn State was reported as $0.5M of about $8M. The no-buyout run covers that case.
-- **The hiring school's own season is taken as over**, as in piece 3's main runs. Sec. 110 runs to the
-  later of the two schools' seasons, so for schools still in a bowl or the playoff, mostly those whose
-  coach was hired away, the ban's cost is understated. Piece 3 sweeps this.
+- **One salary per coach.** The cap counts *base* salary, and the Act does not define it. In the 23 contracts
+  that split base from other pay, the median base is 8% of the total (`../real_hires/RESULTS.md`, finding 8). If
+  the term means what those contracts mean by it, the cap is close to the no-buyout run; if it means a year of
+  all pay, it is the main run. The two differ by 0.1 firings a season and $61M a season in what fired coaches
+  are owed.
+- **The hiring school's own season is taken as over**, as in piece 3's main runs. Sec. 110(a) stops a
+  coach's work only until his old team's season ends, so this fits the text. Under 110(c) he also cannot
+  coach the new school's games until both seasons end; the model puts no price on that. Piece 3's sweep
+  covers the stricter reading, in which all work waits for both.
 - **Some double counting of availability.** Pieces 0-4 let 10% of coaches be available for reasons
   unrelated to talent, and one such reason was being fired. That stays on here so that hiring matches
   piece 4. Halving it is one of the sweep's settings.

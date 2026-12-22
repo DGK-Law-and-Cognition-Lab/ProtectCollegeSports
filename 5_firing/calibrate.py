@@ -59,7 +59,7 @@ def fire_dates(mkt, sea, fp, worth, ratio, n=N_FIT):
     p, mp = mkt.p, mkt.mp
     c, dr, ty = sea.c0, sea.draws, sea.types[:n]
     b, S_o = c["res_pct"][:n], c["S_o"][:n]
-    _, _, cost, drop = F.firing_costs(mp, fp, b, S_o, {k: dr[k][:n] for k in ("spread", "u_new")}, np.asarray(ratio)[ty])
+    _, _, cost, drop = F.firing_costs(mp, fp, b, S_o, {k: dr[k][:n] for k in ("spread", "u_new", "u_step")}, np.asarray(ratio)[ty])
     rho, rule = F.shrink(p, fp), F.Rule(p, fp, worth, ratio)
     views = np.stack([rho[j] * (c["est"][:n] + fp.sd_learn * dr["walk"][:n, :, j]) for j in range(len(F.DATES))], axis=-1)
     keep, when = [], np.full(b.shape, -1)

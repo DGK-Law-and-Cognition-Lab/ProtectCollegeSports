@@ -202,6 +202,13 @@
     },
     "same_day": 0,
     "misses_signing": {
+     "k": 61,
+     "n": 144,
+     "share": 0.4236111111111111,
+     "lo": 0.3459188508269002,
+     "hi": 0.5052732358388285
+    },
+    "misses_signing_broad": {
      "k": 65,
      "n": 144,
      "share": 0.4513888888888889,
@@ -209,9 +216,11 @@
      "hi": 0.5328787984250135
     },
     "delay_days": {
-     "mean": 23.420289855072465,
-     "median": 24.0,
-     "max": 41
+     "mean": 22.81159420289855,
+     "median": 23.0,
+     "max": 41,
+     "median_broad": 23.0,
+     "max_broad": 41
     }
    },
    "A": {
@@ -415,6 +424,13 @@
     },
     "same_day": 0,
     "misses_signing": {
+     "k": 15,
+     "n": 26,
+     "share": 0.5769230769230769,
+     "lo": 0.3894829692111983,
+     "hi": 0.744558100972706
+    },
+    "misses_signing_broad": {
      "k": 17,
      "n": 26,
      "share": 0.6538461538461539,
@@ -422,9 +438,11 @@
      "hi": 0.8058798502714787
     },
     "delay_days": {
-     "mean": 25.41176470588235,
-     "median": 24.0,
-     "max": 40
+     "mean": 24.11764705882353,
+     "median": 21.0,
+     "max": 40,
+     "median_broad": 23.5,
+     "max_broad": 40
     }
    },
    "B": {
@@ -634,10 +652,19 @@
      "lo": 0.37258710742710854,
      "hi": 0.6752122119105841
     },
+    "misses_signing_broad": {
+     "k": 20,
+     "n": 38,
+     "share": 0.5263157894736842,
+     "lo": 0.37258710742710854,
+     "hi": 0.6752122119105841
+    },
     "delay_days": {
      "mean": 25.4,
      "median": 25.0,
-     "max": 41
+     "max": 41,
+     "median_broad": 25.0,
+     "max_broad": 41
     }
    },
    "C": {
@@ -841,6 +868,13 @@
     },
     "same_day": 0,
     "misses_signing": {
+     "k": 26,
+     "n": 80,
+     "share": 0.325,
+     "lo": 0.2324401249422747,
+     "hi": 0.43359678275032654
+    },
+    "misses_signing_broad": {
      "k": 28,
      "n": 80,
      "share": 0.35,
@@ -848,9 +882,11 @@
      "hi": 0.4592019767810756
     },
     "delay_days": {
-     "mean": 21.125,
+     "mean": 20.5,
      "median": 22.0,
-     "max": 33
+     "max": 33,
+     "median_broad": 22.0,
+     "max_broad": 33
     }
    }
   },
@@ -1056,6 +1092,13 @@
     },
     "same_day": 0,
     "misses_signing": {
+     "k": 29,
+     "n": 61,
+     "share": 0.47540983606557374,
+     "lo": 0.3553028228679598,
+     "hi": 0.5984305828468899
+    },
+    "misses_signing_broad": {
      "k": 32,
      "n": 61,
      "share": 0.5245901639344263,
@@ -1063,9 +1106,11 @@
      "hi": 0.6446971771320402
     },
     "delay_days": {
-     "mean": 22.413793103448278,
-     "median": 20.0,
-     "max": 41
+     "mean": 21.862068965517242,
+     "median": 19.0,
+     "max": 41,
+     "median_broad": 20.0,
+     "max_broad": 41
     }
    },
    "A": {
@@ -1269,6 +1314,13 @@
     },
     "same_day": 0,
     "misses_signing": {
+     "k": 8,
+     "n": 11,
+     "share": 0.7272727272727273,
+     "lo": 0.4343497069897537,
+     "hi": 0.9025411942607853
+    },
+    "misses_signing_broad": {
      "k": 9,
      "n": 11,
      "share": 0.8181818181818182,
@@ -1278,7 +1330,9 @@
     "delay_days": {
      "mean": 21.375,
      "median": 19.0,
-     "max": 40
+     "max": 40,
+     "median_broad": 20.0,
+     "max_broad": 40
     }
    },
    "B": {
@@ -1488,10 +1542,19 @@
      "lo": 0.3876400468214042,
      "hi": 0.8365550926279727
     },
+    "misses_signing_broad": {
+     "k": 9,
+     "n": 14,
+     "share": 0.6428571428571429,
+     "lo": 0.3876400468214042,
+     "hi": 0.8365550926279727
+    },
     "delay_days": {
      "mean": 23.88888888888889,
      "median": 18.0,
-     "max": 41
+     "max": 41,
+     "median_broad": 18.0,
+     "max_broad": 41
     }
    },
    "C": {
@@ -1695,6 +1758,13 @@
     },
     "same_day": 0,
     "misses_signing": {
+     "k": 12,
+     "n": 36,
+     "share": 0.3333333333333333,
+     "lo": 0.20214424774586046,
+     "hi": 0.49666302907033155
+    },
+    "misses_signing_broad": {
      "k": 14,
      "n": 36,
      "share": 0.3888888888888889,
@@ -1702,9 +1772,11 @@
      "hi": 0.5513582970325652
     },
     "delay_days": {
-     "mean": 22.0,
-     "median": 21.5,
-     "max": 32
+     "mean": 20.666666666666668,
+     "median": 20.0,
+     "max": 32,
+     "median_broad": 20.5,
+     "max_broad": 32
     }
    }
   }
@@ -1870,7 +1942,7 @@
  "n_seasons": 10000,
  "notes": [
   "Real shares carry 95% Wilson intervals (lo, hi).",
-  "barred_narrow: covered by Sec. 110 and hired on or before the old school's last game; barred_broad: or before the hiring school's last game.",
+  "barred_narrow: covered by Sec. 110 and hired on or before the old school's last game; barred_broad: or before the hiring school's last game. delay_days and misses_signing run to the old school's last game (Sec. 110(a)); the _broad versions to the later of the two.",
   "Model hires come from sitting FBS head coaches only; its 'still playing' counts bowl and playoff games (it has no conference title games)."
  ]
 }

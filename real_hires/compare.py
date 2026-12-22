@@ -105,11 +105,14 @@ def hire_days():
         old_post, old_post_last = bowl_or_playoff(cyc, h["prev_team"]) if fbs_old else ("", None)
         new_last = last_game(cyc, h["school"])
         covered = h["prev_kind"] in COVERED and h["internal"] == "N"
-        # Sec. 110(a), (c): hired during the old school's season -> barred through the later of the
-        # two schools' seasons. Broad reading: the hiring school's season alone also triggers it.
+        # Sec. 110(a): no head-coach work for the new school until the old school's season ends. 110(c):
+        # he cannot coach its games until the later of the two seasons ends. Main figures use (a). The
+        # broad reading lets the later date stop all work, even if only the hiring school is still playing.
         narrow = covered and old_last >= hire
         broad = covered and max(old_last, new_last) >= hire
-        delay = (max(old_last, new_last) - hire).days + 1 if broad else 0
+        delay = (old_last - hire).days + 1 if narrow else 0
+        delay_broad = (max(old_last, new_last) - hire).days + 1 if broad else 0
+        past_signing = lambda d: (hire.toordinal() + d) > dt(cal["signing_end"]).toordinal()   # noqa: E731
         out.append(dict(
             cycle=cyc, school=h["school"], tier=tier(h["conference"], h["school"]), new_coach=h["new_coach"],
             hire_date=h["hire_date"], day=(hire - date(int(cyc[:4]), 12, 1)).days,
@@ -118,11 +121,12 @@ def hire_days():
             old_post=old_post, old_post_last=old_post_last.isoformat() if old_post_last else "",
             old_last=old_last.isoformat() if old_last else "", new_last=new_last.isoformat(),
             covered=covered, same_day=bool(covered and old_last == hire), barred_narrow=narrow,
-            barred_broad=broad, delay_days=delay,
+            barred_broad=broad, delay_days=delay, delay_days_broad=delay_broad,
             # the model's own test: a sitting FBS head coach whose team still had a bowl or playoff game
             model_test=h["prev_kind"] == "fbs_hc",
             model_test_playing=h["prev_kind"] == "fbs_hc" and old_post_last is not None and old_post_last >= hire,
-            misses_signing=bool(broad and (hire.toordinal() + delay) > dt(cal["signing_end"]).toordinal()),
+            misses_signing=bool(narrow and past_signing(delay)),
+            misses_signing_broad=bool(broad and past_signing(delay_broad)),
         ))
     return out
 
@@ -144,6 +148,7 @@ def real_summary(rows):
     hc = [r for r in rows if r["model_test"]]
     cov = [r for r in rows if r["covered"]]
     barred = [r for r in rows if r["barred_narrow"]]
+    wide = [r for r in rows if r["barred_broad"]]
     buckets = [("By Dec 1", -999, 0)] + [b for b in C.BUCKETS[1:]]
     return dict(
         n=n,
@@ -162,9 +167,12 @@ def real_summary(rows):
         barred_broad=share(cnt(lambda r: r["barred_broad"]), n),
         same_day=cnt(lambda r: r["same_day"]),
         misses_signing=share(cnt(lambda r: r["misses_signing"]), n),
+        misses_signing_broad=share(cnt(lambda r: r["misses_signing_broad"]), n),
         delay_days=dict(mean=float(np.mean([r["delay_days"] for r in barred])) if barred else None,
                         median=float(np.median([r["delay_days"] for r in barred])) if barred else None,
-                        max=int(max(r["delay_days"] for r in barred)) if barred else None),
+                        max=int(max(r["delay_days"] for r in barred)) if barred else None,
+                        median_broad=float(np.median([r["delay_days_broad"] for r in wide])) if wide else None,
+                        max_broad=int(max(r["delay_days_broad"] for r in wide)) if wide else None),
     )
 
 
@@ -250,7 +258,8 @@ def main():
     out = dict(real=real, model=model, model_for_tier=MODEL_FOR_TIER, n_seasons=N,
                notes=["Real shares carry 95% Wilson intervals (lo, hi).",
                       "barred_narrow: covered by Sec. 110 and hired on or before the old school's last game; "
-                      "barred_broad: or before the hiring school's last game.",
+                      "barred_broad: or before the hiring school's last game. delay_days and misses_signing run "
+                      "to the old school's last game (Sec. 110(a)); the _broad versions to the later of the two.",
                       "Model hires come from sitting FBS head coaches only; its 'still playing' counts bowl and "
                       "playoff games (it has no conference title games)."])
     with open(os.path.join(HERE, "compare.json"), "w") as f:
@@ -275,8 +284,9 @@ def main():
                  ("before the signing period", lambda s: pct(s["before_signing"])),
                  ("Sec. 110 covers him", lambda s: pct(s["covered"])),
                  ("Sec. 110 would bar him (narrow)", lambda s: pct(s["barred_narrow"])),
+                 ("  ...and he misses signing", lambda s: pct(s["misses_signing"])),
                  ("Sec. 110 would bar him (broad)", lambda s: pct(s["barred_broad"])),
-                 ("  ...and he misses signing", lambda s: pct(s["misses_signing"]))]
+                 ("  ...and he misses signing", lambda s: pct(s["misses_signing_broad"]))]
         for name, fn in lines:
             print(f"{name:34s}" + "".join(f"{fn(R[t]):>8s}" for t in ("All", "A", "B", "C")))
     print("\n== Model, current rules ==")

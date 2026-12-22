@@ -1,4 +1,4 @@
-"""Real-hire check: figures R1-R2. Reads real_hires/compare.json and hire_days.csv; writes real_hires/figures/.
+"""Real-hire check: figures R1-R3. Reads real_hires/compare.json, hire_days.csv and contracts.json; writes real_hires/figures/.
 No simulation.
 
     python3 real_hires/figures.py     # a few seconds
@@ -33,6 +33,8 @@ with open(os.path.join(HERE, "compare.json")) as f:
     CMP = json.load(f)
 with open(os.path.join(HERE, "hire_days.csv"), newline="") as f:
     ROWS = list(csv.DictReader(f))
+with open(os.path.join(HERE, "contracts.json")) as f:
+    CON = json.load(f)
 ALL, LATE = "All five cycles", "2024-25 and 2025-26"
 
 
@@ -105,7 +107,7 @@ def fig2_delays():
     """Each 2024-25 and 2025-26 hire Sec. 110 would have barred: hire day to the day he could start."""
     cycles = ["2024-25", "2025-26"]
     sets = {c: sorted([r for r in ROWS if r["cycle"] == c and r["barred_broad"] == "True"],
-                      key=lambda r: (r["hire_date"], -int(r["delay_days"]))) for c in cycles}
+                      key=lambda r: (r["hire_date"], -int(r["delay_days_broad"]))) for c in cycles}
     sig = {c: next(r for r in csv.DictReader(open(os.path.join(HERE, "calendar.csv"))) if r["cycle"] == c) for c in cycles}
     hts = [len(sets[c]) for c in cycles]
     H = 0.28 * sum(hts) + 2.4      # figure height, inches; title and legend are placed in inches from the top
@@ -119,11 +121,13 @@ def fig2_delays():
         ax.text((s0 + s1) / 2, len(sets[c]) - 0.3, "early\nsigning", ha="center", va="bottom", fontsize=7.5, color=TXT2)
         for i, r in enumerate(sets[c][::-1]):
             a = day(r["hire_date"])
-            b = a + int(r["delay_days"])
-            ls = "-" if r["barred_narrow"] == "True" else (0, (2, 1.5))
-            ax.plot([a, b], [i, i], color=col[r["tier"]], lw=2.2, ls=ls, solid_capstyle="round")
+            b, late = a + int(r["delay_days"]), a + int(r["delay_days_broad"])
+            if late > b:                                      # may work, but may not coach the new school's games
+                ax.plot([b, late], [i, i], color=col[r["tier"]], lw=2.2, ls=(0, (2, 1.5)))
+            if b > a:
+                ax.plot([a, b], [i, i], color=col[r["tier"]], lw=2.2, solid_capstyle="round")
+                ax.plot(b, i, "|", ms=8, mew=2, color=col[r["tier"]])
             ax.plot(a, i, "o", ms=6, color=col[r["tier"]], mec="white", mew=1)
-            ax.plot(b, i, "|", ms=8, mew=2, color=col[r["tier"]])
         ax.set_yticks(range(len(sets[c])))
         ax.set_yticklabels([f"{r['new_coach']}: {r['prev_team']} → {r['school']}" for r in sets[c][::-1]], fontsize=8)
         ticks = [-30, -14, 0, 14, 31, 45]
@@ -133,23 +137,60 @@ def fig2_delays():
         ax.set_ylim(-0.7, len(sets[c]) + 0.9)
         ax.grid(axis="y", visible=False)
         n_all = sum(1 for r in ROWS if r["cycle"] == c)
-        broad = sum(1 for r in sets[c] if r["barred_narrow"] != "True")
-        ax.set_title(f"{c}: {len(sets[c])} of {n_all} hires barred ({broad} only under the broad reading)", loc="left")
+        work = sum(1 for r in sets[c] if r["barred_narrow"] == "True")
+        ax.set_title(f"{c}: {work} of {n_all} hires barred from work; {len(sets[c]) - work} more from coaching games only", loc="left")
     tiers = [Line2D([], [], color=col[t], lw=2.2, marker="o", ms=6, mec="white", label=TIERS[t]) for t in TIERS]
-    styles = [Line2D([], [], color=GRAY, lw=2.2, label="old team still playing at the hire"),
-              Line2D([], [], color=GRAY, lw=2.2, ls=(0, (2, 1.5)), label="only the hiring school still playing (broad reading)")]
+    styles = [Line2D([], [], color=GRAY, lw=2.2, label="cannot work: old team still playing"),
+              Line2D([], [], color=GRAY, lw=2.2, ls=(0, (2, 1.5)), label="can work, cannot coach games: new team still playing")]
     handles = [tiers[0], styles[0], tiers[1], styles[1], tiers[2]]   # legend fills by column: tiers on row 1
-    fig.suptitle("Under Sec. 110, these hires could not have started work until the line ends",
+    fig.suptitle("Under Sec. 110, these hires could not have started work until the solid line ends",
                  x=0.01, y=1 - 0.12 / H, ha="left", va="top", fontsize=12, fontweight="bold")
     fig.legend(handles=handles, loc="upper left", bbox_to_anchor=(0.01, 1 - 0.45 / H), ncol=3, fontsize=8.5)
     fig.tight_layout(rect=(0, 0.3 / H, 1, 1 - 1.05 / H))
-    footer(fig, "Dot: hire announced. Line end: the day after the later of the two schools' last games (bowl, playoff, "
-                "conference title or regular season). Head coaches and coordinators only (Sec. 110(f)(3)); internal hires excluded.")
+    footer(fig, "Dot: hire announced. Lines end the day after a team's last game, bowls and playoff included: solid, the old "
+                "team's; dashed, the new team's.\nHead coaches and coordinators only (Sec. 110(f)(3)); internal hires excluded.")
     fig.savefig(os.path.join(FIG, "R2_sec110_delays.png"), bbox_inches="tight")
+    plt.close(fig)
+
+
+# ----------------------------------------------------------------------------
+def fig3_base_salary():
+    """Coaches whose base salary is reported apart from other pay: owed if fired now, one year of all pay, one of base."""
+    t = CON["base"]["table"][::-1]
+    fig, ax = plt.subplots(figsize=(10, 0.29 * len(t) + 1.9))
+    money = lambda v: f"${v:.0f}M" if v >= 10 else f"${v:.1f}M" if v >= 1 else f"${1000 * v:.0f},000"      # noqa: E731
+    for y, r in enumerate(t):
+        ax.plot([r["year_base"], r["owed"]], [y, y], color=GRID, lw=2, zorder=1)
+        for k, c, m in (("owed", SER[0], "o"), ("year_total", SER[1], "D"), ("year_base", SER[2], "s")):
+            ax.plot(r[k], y, m, ms=7.5, color=c, mec="white", mew=1.3, zorder=3)
+        ax.text(r["owed"] * 1.12, y, money(r["owed"]), fontsize=8, color=TXT2, va="center")
+        ax.text(r["year_base"] / 1.12, y, money(r["year_base"]), fontsize=8, color=TXT2, va="center", ha="right")
+    ax.set_xscale("log")
+    ax.set_xlim(0.13, 130)
+    ax.set_xticks([0.25, 1, 4, 16, 64])
+    ax.set_xticklabels(["$250,000", "$1M", "$4M", "$16M", "$64M"])
+    ax.minorticks_off()
+    ax.set_yticks(range(len(t)))
+    ax.set_yticklabels([f"{r['coach']}, {r['school']} ({100 * r['share']:.0f}%)" for r in t], fontsize=8.5)
+    ax.set_ylim(-0.7, len(t) - 0.3)
+    ax.grid(axis="y", visible=False)
+    H = fig.get_size_inches()[1]
+    fig.suptitle("What \"base salary\" means decides how much the Act's buyout limit takes away",
+                 x=0.01, y=1 - 0.1 / H, ha="left", va="top", fontsize=12, fontweight="bold")
+    fig.legend(handles=[Line2D([], [], color=SER[2], marker="s", ms=7.5, mec="white", lw=0, label="One year of base salary: the limit, read literally"),
+                        Line2D([], [], color=SER[1], marker="D", ms=7.5, mec="white", lw=0, label="One year of all pay"),
+                        Line2D([], [], color=SER[0], marker="o", ms=7.5, mec="white", lw=0, label="Owed if fired Dec 1, 2026")],
+               loc="upper left", bbox_to_anchor=(0.01, 1 - 0.36 / H), ncol=3, fontsize=8.5)
+    fig.tight_layout(rect=(0, 0.42 / H, 1, 1 - 0.68 / H))
+    footer(fig, "The %d contracts, of 68, with known firing terms and a base salary reported apart from other pay. In parentheses: base as a "
+                "share of a year's pay. Log scale.\nThe Act reaches only contracts signed after it takes effect; these show the gap, not what "
+                "these coaches will be owed. Sources: firing_terms.csv, base_salary.csv." % len(t))
+    fig.savefig(os.path.join(FIG, "R3_base_salary.png"), bbox_inches="tight")
     plt.close(fig)
 
 
 if __name__ == "__main__":
     fig1_model_vs_real()
     fig2_delays()
+    fig3_base_salary()
     print("figures written to", FIG)
