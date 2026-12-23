@@ -1,6 +1,6 @@
 # Piece 2, money: buyouts, matching offers and a shared budget
 
-Part of the route in `../README.md` (start there). Files here: `money_model.py` (the model), `run.py` → `results.json`, `sweep.py` → `sweep.json`, `ceiling.py` → `ceiling.json` (the salary-ceiling check), `figures.py` → `figures/` (M1-M9).
+Part of the route in `../README.md` (start there). Files here: `money_model.py` (the model), `run.py` → `results.json`, `sweep.py` → `sweep.json`, `ceiling.py` → `ceiling.json` (the salary-ceiling check), `available.py` → `available.json` (what being available says about a coach, in 33 settings), `figures.py` → `figures/` (M1-M9).
 
 **Corrected Dec 14, 2026 (Sec. 114).** The first version capped booster donations for coach pay at $0.5M
 and called that the Act. Sec. 114(e)(1) exempts "a donation or contribution to the athletic department",
@@ -177,11 +177,12 @@ hirers, much less for poor ones.
   lemons problem sits. That came from comparing group averages, which mixes in that gettable coaches
   have lower records; the sweep confirms it does not hold up (F1, 13 of 33 runs).
 - In other settings it stays small but does not always stay zero (`available.py`, 33 settings, offers held at
-  the main run's). It runs from 0.14 SD worse than the record and budget say to 0.11 better, and is within 0.05
-  for every school in 23 of the 33. It is bad news when luck matters more than here (0.03 SD at a luck SD of
-  1.0, 0.09 to 0.14 at 1.5) or fit matters less, and good news in the reverse cases. That is the same rule as
-  the base model's (`../0_base/RESULTS.md`, result 1). Money settings move it by 0.07 or less, unless schools
-  can nearly always match, when it is up to 0.09 worse at rich and top hirers.
+  the main run's; only coaches the school could pay for, buyout included). It runs from 0.16 SD worse than the
+  record and budget say to 0.12 better, and is within 0.05 for every school in 24 of the 33. It is bad news when
+  luck matters more than here (0.03 to 0.05 SD at a luck SD of 1.0, 0.09 to 0.16 at 1.5) or fit matters less, and
+  good news in the reverse cases. That is the same rule as
+  the base model's (`../0_base/RESULTS.md`, result 1). With other money settings it stays within 0.05,
+  unless schools can nearly always match, when it is up to 0.09 worse at rich and top hirers.
 - So the earlier advice, "discount an available coach whose school could have afforded to keep them",
   is not supported once records and budgets are compared exactly. A budget-adjusted reading of the
   record is enough (finding 5).

@@ -92,22 +92,22 @@ cycle,school,tier,new_coach,hire_date,day,before_signing,prev_kind,internal,prev
 2024-25,Temple,C,K. C. Keeler,2024-12-01,0,True,fbs_hc,N,Sam Houston,C,bowl,2024-12-19,2024-12-19,2024-11-30,True,False,True,True,19,19,True,True,True,True
 2024-25,UMass,C,Joe Harasymiak,2024-12-04,3,False,fbs_coordinator,N,Rutgers,A,bowl,2024-12-26,2024-12-26,2024-11-30,True,False,True,True,23,23,False,False,True,True
 2024-25,Florida Atlantic,C,Zach Kittley,2024-12-02,1,True,fbs_coordinator,N,Texas Tech,B,bowl,2024-12-27,2024-12-27,2024-11-30,True,False,True,True,26,26,False,False,True,True
-2024-25,Charlotte,C,Tim Albin,2024-12-07,6,False,fbs_hc,N,Ohio,C,bowl,2024-12-20,2024-12-20,2024-11-30,True,False,True,True,14,14,True,True,True,True
+2024-25,Charlotte,C,Tim Albin,2024-12-07,6,False,fbs_hc,N,Ohio,C,bowl,2024-12-20,2024-12-20,2024-11-30,True,False,True,True,14,14,True,True,False,False
 2024-25,Tulsa,C,Tre Lamb,2024-12-08,7,False,fcs_hc,N,East Tennessee State,FCS,,,,2024-11-30,False,False,False,False,0,0,False,False,False,False
 2024-25,North Carolina,B,Bill Belichick,2024-12-11,10,False,not_coaching,N,,,,,,2024-12-28,False,False,False,False,0,0,False,False,False,False
-2024-25,West Virginia,B,Rich Rodriguez,2024-12-12,11,False,fbs_hc,N,Jacksonville State,C,bowl,2024-12-20,2024-12-20,2024-12-17,True,False,True,True,9,9,True,True,True,True
-2024-25,Sam Houston,C,Phil Longo,2024-12-18,17,False,fbs_coordinator,N,Wisconsin,A,none,,2024-11-30,2024-12-19,True,False,False,True,0,2,False,False,False,True
+2024-25,West Virginia,B,Rich Rodriguez,2024-12-12,11,False,fbs_hc,N,Jacksonville State,C,bowl,2024-12-20,2024-12-20,2024-12-17,True,False,True,True,9,9,True,True,False,False
+2024-25,Sam Houston,C,Phil Longo,2024-12-18,17,False,fbs_coordinator,N,Wisconsin,A,none,,2024-11-30,2024-12-19,True,False,False,True,0,2,False,False,False,False
 2024-25,Ohio,C,Brian Smith,2024-12-18,17,False,fbs_coordinator,Y,Ohio,C,bowl,2024-12-20,2024-12-20,2024-12-20,False,False,False,False,0,0,False,False,False,False
-2024-25,Marshall,C,Tony Gibson,2024-12-08,7,False,fbs_coordinator,N,NC State,B,bowl,2024-12-28,2024-12-28,2024-12-07,True,False,True,True,21,21,False,False,True,True
+2024-25,Marshall,C,Tony Gibson,2024-12-08,7,False,fbs_coordinator,N,NC State,B,bowl,2024-12-28,2024-12-28,2024-12-07,True,False,True,True,21,21,False,False,False,False
 2024-25,UNLV,C,Dan Mullen,2024-12-12,11,False,not_coaching,N,,,,,,2024-12-18,False,False,False,False,0,0,False,False,False,False
 2024-25,Jacksonville State,C,Charles Kelly,2024-12-21,20,False,fbs_coordinator,N,Auburn,A,none,,2024-11-30,2024-12-20,True,False,False,False,0,0,False,False,False,False
 2024-25,Washington State,B,Jimmy Rogers,2024-12-28,27,False,fcs_hc,N,South Dakota State,FCS,,,,2024-12-27,False,False,False,False,0,0,False,False,False,False
-2024-25,Wake Forest,B,Jake Dickert,2024-12-18,17,False,fbs_hc,N,Washington State,B,bowl,2024-12-27,2024-12-27,2024-11-30,True,False,True,True,10,10,True,True,True,True
+2024-25,Wake Forest,B,Jake Dickert,2024-12-18,17,False,fbs_hc,N,Washington State,B,bowl,2024-12-27,2024-12-27,2024-11-30,True,False,True,True,10,10,True,True,False,False
 2024-25,Central Michigan,C,Matt Drinkall,2024-12-09,8,False,fbs_assistant,N,Army,C,bowl,2024-12-28,2024-12-28,2024-11-30,False,False,False,False,0,0,False,False,False,False
 2024-25,UCF,B,Scott Frost,2024-12-07,6,False,nfl,N,Los Angeles Rams,,,,,2024-11-30,False,False,False,False,0,0,False,False,False,False
-2024-25,Purdue,A,Barry Odom,2024-12-08,7,False,fbs_hc,N,UNLV,C,bowl,2024-12-18,2024-12-18,2024-11-30,True,False,True,True,11,11,True,True,True,True
+2024-25,Purdue,A,Barry Odom,2024-12-08,7,False,fbs_hc,N,UNLV,C,bowl,2024-12-18,2024-12-18,2024-11-30,True,False,True,True,11,11,True,True,False,False
 2024-25,FIU,C,Willie Simmons,2024-12-07,6,False,fbs_assistant,N,Duke,B,bowl,2025-01-02,2025-01-02,2024-11-30,False,False,False,False,0,0,False,False,False,False
-2024-25,Appalachian State,C,Dowell Loggains,2024-12-07,6,False,fbs_coordinator,N,South Carolina,A,bowl,2024-12-31,2024-12-31,2024-11-30,True,False,True,True,25,25,False,False,True,True
+2024-25,Appalachian State,C,Dowell Loggains,2024-12-07,6,False,fbs_coordinator,N,South Carolina,A,bowl,2024-12-31,2024-12-31,2024-11-30,True,False,True,True,25,25,False,False,False,False
 2024-25,New Mexico,C,Jason Eck,2024-12-14,13,False,fcs_hc,N,Idaho,FCS,,,,2024-11-30,False,False,False,False,0,0,False,False,False,False
 2024-25,Bowling Green,C,Eddie George,2025-03-09,98,False,fcs_hc,N,Tennessee State,FCS,,,,2024-12-26,False,False,False,False,0,0,False,False,False,False
 2025-26,Virginia Tech,B,James Franklin,2025-11-17,-14,True,fbs_hc_left,N,Penn State,A,bowl,2025-12-27,2025-12-27,2025-11-29,True,False,True,True,41,41,False,False,True,True
@@ -128,18 +128,18 @@ cycle,school,tier,new_coach,hire_date,day,before_signing,prev_kind,internal,prev
 2025-26,California,B,Tosh Lupoi,2025-12-05,4,False,fbs_coordinator,N,Oregon,A,playoff,2026-01-09,2026-01-09,2025-12-24,True,False,True,True,36,36,False,False,True,True
 2025-26,Penn State,A,Matt Campbell,2025-12-05,4,False,fbs_hc,N,Iowa State,B,none,,2025-11-29,2025-12-27,True,False,False,True,0,23,True,False,False,True
 2025-26,Iowa State,B,Jimmy Rogers,2025-12-05,4,False,fbs_hc,N,Washington State,B,bowl,2025-12-22,2025-12-22,2025-11-29,True,False,True,True,18,18,True,True,True,True
-2025-26,UConn,C,Jason Candle,2025-12-06,5,False,fbs_hc,N,Toledo,C,bowl,2025-12-23,2025-12-23,2025-12-27,True,False,True,True,18,22,True,True,True,True
-2025-26,UCLA,A,Bob Chesney,2025-12-06,5,False,fbs_hc,N,James Madison,C,playoff,2025-12-20,2025-12-20,2025-11-29,True,False,True,True,15,15,True,True,True,True
+2025-26,UConn,C,Jason Candle,2025-12-06,5,False,fbs_hc,N,Toledo,C,bowl,2025-12-23,2025-12-23,2025-12-27,True,False,True,True,18,22,True,True,False,False
+2025-26,UCLA,A,Bob Chesney,2025-12-06,5,False,fbs_hc,N,James Madison,C,playoff,2025-12-20,2025-12-20,2025-11-29,True,False,True,True,15,15,True,True,False,False
 2025-26,James Madison,C,Billy Napier,2025-12-04,3,False,fbs_hc_left,N,Florida,A,none,,2025-11-29,2025-12-20,True,False,False,True,0,17,False,False,False,True
-2025-26,Memphis,C,Charles Huff,2025-12-06,5,False,fbs_hc,N,Southern Miss,C,bowl,2025-12-23,2025-12-23,2025-12-19,True,False,True,True,18,18,True,True,True,True
+2025-26,Memphis,C,Charles Huff,2025-12-06,5,False,fbs_hc,N,Southern Miss,C,bowl,2025-12-23,2025-12-23,2025-12-19,True,False,True,True,18,18,True,True,False,False
 2025-26,Toledo,C,Mike Jacobs,2025-12-10,9,False,fcs_hc,N,Mercer,FCS,,,,2025-12-23,False,False,False,False,0,0,False,False,False,False
-2025-26,Coastal Carolina,C,Ryan Beard,2025-12-11,10,False,fbs_hc,N,Missouri State,C,bowl,2025-12-18,2025-12-18,2025-12-30,True,False,True,True,8,20,True,True,True,True
+2025-26,Coastal Carolina,C,Ryan Beard,2025-12-11,10,False,fbs_hc,N,Missouri State,C,bowl,2025-12-18,2025-12-18,2025-12-30,True,False,True,True,8,20,True,True,False,False
 2025-26,Southern Miss,C,Blake Anderson,2025-12-11,10,False,fbs_coordinator,Y,Southern Miss,C,bowl,2025-12-23,2025-12-23,2025-12-23,False,False,False,False,0,0,False,False,False,False
-2025-26,Washington State,B,Kirby Moore,2025-12-12,11,False,fbs_coordinator,N,Missouri,A,bowl,2025-12-27,2025-12-27,2025-12-22,True,False,True,True,16,16,False,False,True,True
+2025-26,Washington State,B,Kirby Moore,2025-12-12,11,False,fbs_coordinator,N,Missouri,A,bowl,2025-12-27,2025-12-27,2025-12-22,True,False,True,True,16,16,False,False,False,False
 2025-26,Utah,B,Morgan Scalley,2025-12-13,12,False,fbs_coordinator,Y,Utah,B,bowl,2025-12-31,2025-12-31,2025-12-31,False,False,False,False,0,0,False,False,False,False
-2025-26,Michigan,A,Kyle Whittingham,2025-12-26,25,False,fbs_hc,N,Utah,B,bowl,2025-12-31,2025-12-31,2025-12-31,True,False,True,True,6,6,True,True,True,True
+2025-26,Michigan,A,Kyle Whittingham,2025-12-26,25,False,fbs_hc,N,Utah,B,bowl,2025-12-31,2025-12-31,2025-12-31,True,False,True,True,6,6,True,True,False,False
 2025-26,Ohio,C,John Hauser,2025-12-26,25,False,fbs_coordinator,Y,Ohio,C,bowl,2025-12-23,2025-12-23,2025-12-23,False,False,False,False,0,0,False,False,False,False
-2025-26,Missouri State,C,Casey Woods,2025-12-19,18,False,fbs_coordinator,N,SMU,B,bowl,2026-01-02,2026-01-02,2025-12-18,True,False,True,True,15,15,False,False,True,True
+2025-26,Missouri State,C,Casey Woods,2025-12-19,18,False,fbs_coordinator,N,SMU,B,bowl,2026-01-02,2026-01-02,2025-12-18,True,False,True,True,15,15,False,False,False,False
 2025-26,UAB,C,Alex Mortensen,2025-12-05,4,False,fbs_coordinator,Y,UAB,C,none,,2025-11-29,2025-11-29,False,False,False,False,0,0,False,False,False,False
 2025-26,Michigan State,A,Pat Fitzgerald,2025-12-01,0,True,not_coaching,N,,,,,,2025-11-29,False,False,False,False,0,0,False,False,False,False
 2025-26,Kent State,C,Mark Carney,2025-10-30,-32,True,fbs_interim_hc,Y,Kent State,C,none,,2025-11-29,2025-11-29,False,False,False,False,0,0,False,False,False,False

@@ -12,6 +12,9 @@ Compares each new head coach's first high school class with the same school's pr
   within_hires    hires only: on or after against before, with the school's tier
   per_week        hires only: per week later, counted from the day signing opened, 3 weeks at most either way
   next_season     hires only: next season's team rating (SRS, points), on or after against before
+  checks          the before/after gap with the cutoff moved 1 to 3 days later, and hires only by the share of the
+                  signing period missed: all of them, and those whose job was open before signing began (one that
+                  opened later could not be filled before then, ban or no ban)
 
 These are comparisons, not proof of cause: schools that hire late differ in other ways. The data are not in the
 repository, because their owners state no license to republish. Build real_hires/local_data/ from:
@@ -64,6 +67,10 @@ def main():
     srs = {(r["school"], int(r["season"])): float(r["srs"]) for r in read("local_data", "team_strength.csv")
            if r["season_complete"] == "True"}
     opens = {r["cycle"]: day(r["signing_start"]) for r in read("calendar.csv")}
+    length = {r["cycle"]: (day(r["signing_end"]) - day(r["signing_start"])).days + 1 for r in read("calendar.csv")}
+    left = {}
+    for r in read("departures.csv"):
+        left.setdefault((r["school"], r["cycle"]), []).append(day(r["left"]))
     hires = {(r["school"], int(r["cycle"][:4]) + 1): r for r in read("hire_days.csv")}
     rows = []
     for (s, y), v in cls.items():
@@ -73,12 +80,15 @@ def main():
         r = dict(school=s, year=y, new=h is not None, **v,
                  **{f"past_{k}": (cls[s, y - 1][k] + cls[s, y - 2][k]) / 2 for k in v})
         if h:
-            r.update(gap=(day(h["hire_date"]) - opens[h["cycle"]]).days, tier=h["tier"])
+            gap = (day(h["hire_date"]) - opens[h["cycle"]]).days
+            job = [x for x in left.get((s, h["cycle"]), []) if x <= day(h["hire_date"])]      # when the job opened
+            r.update(gap=gap, tier=h["tier"], missed=min(1, max(0, gap / length[h["cycle"]])),
+                     open_first=bool(job) and max(job) < opens[h["cycle"]])
         rows.append(r)
     got = [r for r in rows if r["new"]]
     yr = lambda r, last=YEARS[-1]: [r["year"] == k for k in YEARS[1:] if k <= last]     # noqa: E731
     tier = lambda r: [r["tier"] == "A", r["tier"] == "B"]                              # noqa: E731
-    late = lambda r: r["new"] and r["gap"] >= 0                                        # noqa: E731
+    late = lambda r, d=0: r["new"] and r["gap"] >= d                                   # noqa: E731
     res = dict(team_years=len(rows), hires=len(got), hired_before=sum(not late(r) for r in got),
                hired_on_or_after=sum(late(r) for r in got))
     for k in ("z", "rank"):
@@ -88,6 +98,13 @@ def main():
             before_after=ols(rows, y, lambda r: [1, r["new"] and not late(r), late(r), past(r)] + yr(r), ["before", "after"]),
             within_hires=ols(got, y, lambda r: [1, late(r), past(r)] + yr(r) + tier(r), ["after_vs_before"]),
             per_week=ols(got, y, lambda r: [1, max(-21, min(21, r["gap"])) / 7, past(r)] + yr(r) + tier(r), ["week_later"]))
+        def cutoff(d):
+            return ols(rows, y, lambda r: [1, r["new"] and not late(r, d), late(r, d), past(r)] + yr(r), ["before", "after"])["gap"]
+
+        def missed(some):
+            return ols(some, y, lambda r: [1, r["missed"], past(r)] + yr(r) + tier(r), ["whole_period_missed"])
+        res[k]["checks"] = dict(cutoff_days_later={d: cutoff(d) for d in (1, 2, 3)}, share_missed=missed(got),
+                                share_missed_open_first=missed([r for r in got if r["open_first"]]))
     played = [r for r in got if (r["school"], r["year"] - 1) in srs and (r["school"], r["year"]) in srs]
     last = max(r["year"] for r in played)
     res["next_season"] = ols(played, lambda r: srs[r["school"], r["year"]],

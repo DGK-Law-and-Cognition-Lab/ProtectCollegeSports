@@ -4,7 +4,8 @@ Part of the route in `../README.md` (start there). Checks piece 3 (`../3_calenda
 Files here: `hires.csv`, `postseason.csv` and `calendar.csv` (the data, each row with its source);
 `departures.csv` and `fire_buyouts.csv` (when jobs opened and what fired coaches were owed, used by piece 5);
 `firing_terms.csv` and `base_salary.csv` (what coaches' contracts say about being fired and about base
-salary); `compare.py` → `compare.json` and `hire_days.csv`; `contracts.py` → `contracts.json`; `figures.py` →
+salary); `compare.py` → `compare.json` and `hire_days.csv`; `contracts.py` → `contracts.json`; `class_check.py` →
+`class_check.json` (late hires and recruiting classes; needs data that is not in the repository); `figures.py` →
 `figures/` (R1-R3).
 
 ## In one paragraph
@@ -18,8 +19,8 @@ coaches, against all of them in the model. So Sec. 110 would have reached real r
 than the model says, not less: 65% of their hires would have been barred for a while, against the
 model's 42%. Schools outside the power conferences would have been reached less often: 40%, against the
 model's 78%. They hire many people the ban does not cover: FCS head coaches, position coaches, their own
-assistants. Across all 144 hires, 48% would have been barred, for a median of 23 days, and 42% would have
-missed their new school's early signing period. The likely reason for the gap is the one piece 4 is meant
+assistants. Across all 144 hires, 48% would have been barred, for a median of 23 days, and in 33% the ban
+would have cost the new school the rest of its early signing period. The likely reason for the gap is the one piece 4 is meant
 to add: rivals. Power-conference schools had five or more openings a year (ten in 2025-26), and only one
 or two playoff teams a year came from outside those conferences. A real rich school that waits risks
 losing its coach to another school. The model's school has no one to lose him to.
@@ -120,9 +121,10 @@ school, so the scarce coaches are always there for it.
 **5. Sec. 110 would have reached real hires about as often overall, but in the opposite pattern.** Under
 current rules, 58% of the 144 hires were people Sec. 110 covers. 48% (69) were hired while their old team
 still had a game, so the ban would have barred them; under the broad reading the figure is 50% (72). The
-median bar is 23 days (longest, 41). 42% (61) would have missed their new school's early signing period.
-In 2024-25 and 2025-26, with the signing period in early December, that figure is 48%. (Broad reading: 23
-days, 45% and 52%.) By tier:
+median bar is 23 days (longest, 41). 33% (48) were hired with signing days still to come and would have been
+barred through the last of them. Coaches hired after signing closed are not counted, since they missed it
+anyway. In 2024-25 and 2025-26, with the signing period in early December, the figure is 26% (16 of 61).
+(Broad reading: 23 days, 35% and 30%.) By tier:
 
 | Tier | Real: barred | Real, 2024-26 | Model: barred (old team still playing) |
 |---|---|---|---|
@@ -164,14 +166,20 @@ contracts can choose the label.
 ## What lost time is worth
 
 The rivals model puts two prices on the time the ban takes. A week without a working coach costs 0.02 SD of
-coaching talent, and missing the whole December signing period costs 0.06 SD. Both were my assumptions. No study
-measures either one, so this section says what indirect evidence allows.
+coaching talent, and missing the whole December signing period costs 0.06 SD. Both were my assumptions, and no
+study measures either one. This section says what indirect evidence allows. It bounds the prices loosely and
+does not establish them, so the ban's cost should be read across the whole range in `../4_rivals/prices.json`.
 
-**Turning places into SD.** One SD of coaching talent is worth about 3.5 points of team rating a season, from
-Berry and Fowler (2021), who find that coaches explain 0.294 of the variation in scoring margin. The model's own
-settings imply 6.2 points. Pifer and Huml (2019) find that each national place a recruiting class loses costs
-0.039 to 0.045 points once that class are juniors. That link is no longer significant when they control for teams
-drifting back to average.
+**Turning places into SD.** This takes two steps, and neither is measured directly.
+
+- *Places to points.* Pifer and Huml (2019) find that each national place a recruiting class loses costs 0.039
+  to 0.045 points of team rating once that class are juniors. In their model of win share, which also controls
+  for teams drifting back to average, the link between classes and results is not significant.
+- *Points to coaching talent.* One SD of coaching talent is worth somewhere between 3.5 and 6.2 points of team
+  rating a season. Berry and Fowler (2021) find that coaches explain 0.294 of the variation in a season's scoring
+  margin. That gives 3.5 or 4.6 points, depending on how the spread of a school's own ratings is measured (6.5
+  or 8.5 points). The model's own settings give 6.2. The model's figure of 53% for talent is a share of a
+  record built over several seasons, so it is not directly comparable with their 29% for one season.
 
 **The signing period.** `class_check.py` compares each new coach's first high school class with the school's
 previous two, for 139 of the 144 hires.
@@ -183,11 +191,18 @@ previous two, for 139 of the 144 hires.
 | Hired on or after the first day (54) | 17.6 | 11.5 to 23.6 |
 | The gap between those two | 8.4 | 0.2 to 16.6 |
 | The same gap among hires only, with the school's tier controlled | 5.6 | -4.5 to 15.7 |
+| The gap if "late" starts one, two or three days after the first day | 6.8, 8.6, 8.9 | -1.5 to 17.3 |
+| Hires only, missing the whole period against none of it | 6.0 | -3.8 to 15.8 |
+| The same, for the 108 whose job was open before signing began | 3.6 | -8.8 to 16.1 |
 
-A gap of 5.6 to 8.4 places is worth about 0.04 to 0.11 SD in that class's junior season. Freshmen play less, so
+Late hires do sign weaker classes, but most of these ranges include zero. The last row is the closest to what the
+ban does, because it leaves out jobs that opened too late for anyone to fill in time, and it is the least
+certain. Schools that hire late may also differ in ways this does not control for.
+
+A gap of 3.6 to 8.4 places is worth about 0.02 to 0.11 SD in that class's junior season. Freshmen play less, so
 the cost next season is probably lower. The average drop in Pifer and Huml (3.7 places, before the December
-period existed) gives 0.02 to 0.05. So 0.06 is within the evidence but not pinned down by it, and zero cannot be
-ruled out. Schools that hire late may also differ in ways this does not control for.
+period existed) gives 0.02 to 0.05. So 0.06 is possible, a lower price is just as possible, and zero cannot be
+ruled out.
 
 **The week.** Here there are only bounds. Pifer and Huml find that a change of coach has no clear average effect
 in the first season (0.93 points up, with a standard error of 0.69). If the low end of that range came entirely
@@ -195,27 +210,29 @@ from three weeks with no coach, a week would cost 0.02 to 0.04 SD. The data here
 season's rating is 3.3 points lower after a late hire, with a standard error of 2.8.
 
 **What follows.** `../4_rivals/prices.py` reruns the ban with the week at 0, 0.02 and 0.05, and the signing period
-at 0, 0.02, 0.06 and 0.10.
+at 0, 0.02, 0.06 and 0.10. With the week at 0.02 or more, the ban costs every school 0.03 to 0.14 SD, whatever the
+signing period is worth. With the week at 0 the cost is smaller, and at the rich school it cannot be told from
+zero. With both at 0 the ban costs nothing.
 
 Sources: [Berry and Fowler 2021](https://doi.org/10.1126/sciadv.abe3404);
 [Pifer and Huml 2019](https://doi.org/10.3233/jsa-190362), Tables 5, 6, 9 and 10.
 
 ## What this means for the model's answers
 
-- **The ban's cost to rich and top schools is probably understated.** The model puts it at about 0.07 SD,
-  and part of the reason is that those schools wait anyway. Real rich schools hire early, from teams
-  still playing, and the ban would have reached about two-thirds of their hires. Whether waiting would
-  cost them a coach is a question about rivals: piece 4.
-- **The cost to poor schools is probably overstated.** The model's poor school can hire only sitting
-  head coaches, mostly from bowl teams. Real schools outside the power conferences hire many people the
-  ban does not reach, and the ban would push more of their hires that way. The model has no such
-  candidates.
-- **The ban may change whom schools hire, not only when.** If covered candidates come with a delay and
-  uncovered ones do not, schools that cannot wait will lean toward uncovered candidates: internal
-  promotions, FCS head coaches, NFL coaches, position coaches. The model cannot show this.
+This check compared the hires with piece 3, where one school searches alone. It pointed to three gaps, and piece 4
+(`../4_rivals/`) fills each one.
+
+- **Rich schools really hire early, from teams still playing.** Piece 3's rich school waits. With rivals the
+  model's rich and top schools hire by Dec 1 62% of the time (real 65%), and the ban costs them 0.05 and 0.07 SD,
+  about what piece 3 found.
+- **Poor schools can hire people the ban does not reach.** Piece 3's poor school could hire only sitting head
+  coaches. With other candidates and rivals the ban costs it 0.04 SD instead of 0.10.
+- **The ban may change whom schools hire, not only when.** In piece 4 it does, a little: people the ban does not
+  reach go from 46% to 50% of hires.
+- **The model may still understate how often the ban bites.** It would bar 39% of piece 4's hires, against 48% of
+  the real ones.
 - **Directions, not sizes.** This check compares who and when, not value. It does not test the model's
   talent, roster or money terms.
-
 - **The buyout limit changes how many coaches are fired more than when.** Schools with a steady buyout have
   no reason to wait for a date, so there is nothing for the limit to undo (`../5_firing/RESULTS.md`, "When
   the cap does move the dates").

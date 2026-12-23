@@ -52,7 +52,7 @@ def solve(sname, fp, cal, n=N, n_test=N_TEST, log=None):
     p4, limit = F.scenarios()[sname]
     mkt = K.market(p4, replace(fp, fire_limit=limit))
     sea = mkt.seasons(n, V._rng("fire|train"), V._rng("fire|train|out"), V._rng("fire|train|fire"))
-    start = F.Rule(mkt.p, mkt.fp, cal["worth"], cal["hire_ratio"])
+    start = F.Rule(mkt.p, mkt.fp, cal["worth"], cal["hire_cost"])
     rule, field, best, trace = mkt.settle(sea, start=(start, {}), log=log, min_iter=ROUNDS)
     del sea
     pop = C.population_fit(mkt.p, mkt.rp, mkt.mp, mkt.cal, V._rng("fire|population"))
@@ -72,7 +72,7 @@ def solve(sname, fp, cal, n=N, n_test=N_TEST, log=None):
     res["worth"] = {k: dict(net=float(f["net"].mean()), opening=float(f["opening"].mean()), theta=float(f["theta"].mean()), day=float(f["day"].mean()),
                             coach=float((f["net"] + f["money"]).mean())) for k, f in foc.items()}
     info = dict(rounds=len(trace), settled=trace[-1]["settled"], move=trace[-1]["move"], worth_gap=trace[-1]["worth_gap"],
-                worth=rule.worth.tolist(), cuts=rule.cuts[:, 0].tolist(), hire_ratio=rule.hire_ratio.tolist(),
+                worth=rule.worth.tolist(), cuts=rule.cuts[:, 0].tolist(), hire_cost=rule.hire_cost.tolist(),
                 offers={k: mkt.school[k].offer for k in F.NAMES}, trace=trace)
     return res, info, cat(arrays), foc
 

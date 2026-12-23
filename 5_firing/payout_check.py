@@ -57,9 +57,9 @@ def main():
         fp = replace(fp0, **ch)
         mkt = K.market(V.CUR, fp)
         sea = mkt.seasons(N, V._rng("fire|train"), V._rng("fire|train|out"), V._rng("fire|train|fire"))
-        keep, when, ty = K.fire_dates(mkt, sea, fp, cal["worth"], cal["hire_ratio"], n=N)
+        keep, when, ty = K.fire_dates(mkt, sea, fp, cal["worth"], cal["hire_cost"], n=N)
         mkt.fp = replace(fp, keep_extra=keep)
-        c = mkt.fire(sea, F.Rule(mkt.p, mkt.fp, cal["worth"], cal["hire_ratio"]))
+        c = mkt.fire(sea, F.Rule(mkt.p, mkt.fp, cal["worth"], cal["hire_cost"]))
         years = c["fire_owed"] / c["S_o"]
         row = dict(keep_extra=[float(k) for k in keep])
         for t in GROUP:

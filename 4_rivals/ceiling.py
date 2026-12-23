@@ -19,8 +19,8 @@ every offer set of the cycle against the same rule set without the money rules, 
 Left out: the calendar sections without the ban, the final Act's own runs (its limit on leaving buyouts barely matters), and
 the school with no rivals (it keeps piece 3's offers, picked at $13M). out_mu stays at 0.8, fitted at $13M.
 
-    python3 4_rivals/ceiling.py         # about 2 hours 45 minutes with JOBS=3; each worker needs under 2 GB
-    python3 4_rivals/ceiling.py cycle   # only the cycle, from an existing ceiling.json: about 30 minutes
+    python3 4_rivals/ceiling.py         # about 2 hours 25 minutes with JOBS=3; each worker needs 2 GB
+    python3 4_rivals/ceiling.py cycle   # only the cycle, from an existing ceiling.json: about 40 minutes
 """
 import json
 import os
@@ -44,6 +44,7 @@ C = V.C
 N = int(os.environ.get("N_SEASONS", 10_000))     # as run.py
 N_OFFER = int(os.environ.get("N_OFFER", 3_000))  # as run.py
 CEILINGS = [13.0, 15.0, 20.0, np.inf]            # $M a year; inf = none. 13 = run.py's
+MAX_ROUNDS = 12                                  # of the offer search: twice run.py's, to tell a cycle from a slow search
 RULES = [V.CUR, V.BAN, V.BCAL, V.ACT, V.SENATE]
 MODES = ("rivals",)
 
@@ -63,8 +64,9 @@ def one(args):
         search = dict(from_results_json=True, settled=run["offer_search"]["settled"])
         cap_arg = None
     else:
-        offers, rounds, settled = V.offer_search(sname, cal, years, src, n=N_OFFER, log=lines.append, offer_cap=cap)
-        search = dict(rounds=rounds, settled=settled)
+        offers, rounds, settled = V.offer_search(sname, cal, years, src, n=N_OFFER, log=lines.append, offer_cap=cap,
+                                                 max_rounds=MAX_ROUNDS)
+        search = dict(rounds=rounds, settled=settled, stop=rounds[-1]["stop"], cycle_from=rounds[-1].get("cycle_from"))
         cap_arg = cap
     mkt, te, rules, trace = V.build(sname, cal, years, src, n=N, log=lines.append, offers=offers, modes=MODES,
                                     offer_cap=cap_arg)
@@ -109,7 +111,8 @@ def main():
             seas.setdefault(c, {})[s] = sea
             off = "  ".join(f"{k[:4]} {v['mult']:g} (${v['dollars']:.1f}M)" for k, v in info["offers"].items())
             print(f"{time.time()-t0:5.0f}s  ceiling {c:4s}  {s[:50]:50s} offers {off}  "
-                  f"{'settled' if info['offer_search']['settled'] else 'NOT SETTLED'}  {info['maxrss_gb']:.1f} GB",
+                  f"{info['offer_search'].get('stop') or ('settled' if info['offer_search']['settled'] else 'NOT SETTLED')}  "
+                  f"{info['maxrss_gb']:.1f} GB",
                   flush=True)
             for line in info["log"]:
                 if "offers round" in line:
@@ -136,11 +139,10 @@ def main():
     print("done", f"{res['runtime_s']:.0f}s")
 
 
-# The cycle. At $20M the ban's rule sets settle, but under the money rules the rich and middle offers go
-# round in a cycle, so the money rules' effect above is measured at one point of it. Here every offer set
-# the search posted from round 2 on is scored against the same rule set without the money rules (rounds 0
-# and 1 climb from piece 3's offers; from round 2 on the top school stays at $20M and the rich school's
-# offer passes through each size from $8.3M to $20M).
+# Searches that do not settle. If a rule set with the money rules does not settle at $20M, its effect above is
+# measured at one set of offers among several. Here each set in the cycle is scored against the same rule set
+# without the money rules. If the search ran out of rounds with no cycle, the sets it posted from FIRST_ROUND on
+# are scored instead; those show how much the answer depends on the offers, not where the search would end.
 CYCLE_CEILING = 20.0
 MONEY = {V.ACT: V.BAN, V.SENATE: V.BCAL}     # each rule set with the money rules: the same without them
 FIRST_ROUND = 2
@@ -168,7 +170,9 @@ def cycle():
             for base in MONEY.values()]
     for s in MONEY:
         if not res["info"][c][s]["offer_search"]["settled"]:
-            jobs += [(CYCLE_CEILING, s, r["offers"]) for r in res["info"][c][s]["offer_search"]["rounds"][FIRST_ROUND:]]
+            found = res["info"][c][s]["offer_search"]
+            start = FIRST_ROUND if found["cycle_from"] is None else found["cycle_from"]
+            jobs += [(CYCLE_CEILING, s, r["offers"]) for r in found["rounds"][start:]]
     with Pool(int(os.environ.get("JOBS", 3))) as pool:
         done = pool.map(one_point, jobs)
     base_seas, points = {}, {}
@@ -186,10 +190,11 @@ def cycle():
             sea = p.pop("sea")
             p["money_rules"] = {h: both(base_seas[MONEY[s]][h], sea[h]) for h in names}
     res["cycle"] = dict(ceiling=c, first_round=FIRST_ROUND, baselines=MONEY, points=points, check=check,
+                        stop={s: res["info"][c][s]["offer_search"]["stop"] for s in MONEY},
                         runtime_s=time.time() - t0)
     with open(path, "w") as f:
         json.dump(res, f, indent=1)
-    print(f"cycle at ${c}M: the baselines repeat ceiling.json to within {check:.2e}")
+    print(f"searches that did not settle at ${c}M: {res['cycle']['stop']}; the baselines repeat ceiling.json to within {check:.2e}")
     rich = names[2]
     for s, pts in points.items():
         lab = "Today's calendar" if s == V.ACT else "Calendar sections"

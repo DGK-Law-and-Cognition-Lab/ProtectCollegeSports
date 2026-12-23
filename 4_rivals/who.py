@@ -1,7 +1,7 @@
 """Piece 4, rivals: is a coach a school can hire as good as his record? Before the Act and under it. Writes
 4_rivals/who.json.
 
-    python3 4_rivals/who.py       # about 25 minutes with JOBS=1
+    python3 4_rivals/who.py       # about 6 minutes with JOBS=3
 
 The project's first question (../0_base/RESULTS.md) was what a school gets when it hires on a winning record,
 given that a coach's own school knows him best and tries to keep the good ones. This asks it again in the full
@@ -33,7 +33,7 @@ sys.path.insert(0, HERE)
 import rivals_model as V  # noqa: E402
 
 base = V.base
-N = int(os.environ.get("N_SEASONS", 4_000))
+N = int(os.environ.get("N_SEASONS", 10_000))
 RULES = (V.CUR, V.BAN, V.HOUSE_TODAY)
 
 
@@ -74,7 +74,7 @@ def one(name):
             "Top 10%, not in the playoff": ratio(everyone, top & (c["round"] == 0))}
     for k in mkt.names:
         sc = mkt.school[k]
-        can = np.asarray(V.M.gettable(mkt.mp, sc.h, c))
+        can = sc.prepare(c)["can"]                      # he would take the offer and the school can pay his buyout
         pool[f"Top 10%, {k} could get"] = ratio(everyone, top & can)
     return name, dict(hired=out, pool=pool, offers=offers, settled=trace[-1]["converged"])
 

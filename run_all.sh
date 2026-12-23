@@ -30,12 +30,12 @@ export PYTHONUNBUFFERED=1   # logs fill as the run goes, and keep everything if 
 export JOBS=${JOBS:-4}
 
 step() {
-    name=$1; script=$2
+    name=$1; script=$2; shift 2          # anything left is passed to the script
     # The log is written on local disk and copied into logs/ at the end. This folder syncs to Google
     # Drive; twice a step failed here with an empty log that a direct run could not reproduce.
     live=$(mktemp -t "coaching-sim-$name")
     echo "$(date +%H:%M) start $name   (live log: $live)"
-    python3 "$script" > "$live" 2>&1
+    python3 "$script" "$@" > "$live" 2>&1
     rc=$?                      # read before anything else resets it
     cp "$live" "logs/$name.log" && rm -f "$live"
     if [ $rc -eq 0 ]; then
@@ -61,6 +61,7 @@ for piece in ${@:-tests 0_base 1_roster 2_money 3_calendar analytic real_hires 4
                         step 4_rivals_ceiling 4_rivals/ceiling.py       # reads 4_rivals/results.json (offers)
                         step 4_rivals_who 4_rivals/who.py               # reads 4_rivals/results.json (offers)
                         step 4_rivals_fix 4_rivals/fix.py
+                        step 4_rivals_fix_split 4_rivals/fix.py split  # adds to 4_rivals/fix.json
                         step 4_rivals_prices 4_rivals/prices.py         # reads 4_rivals/fix.json (offers)
                         step 4_rivals_figures 4_rivals/figures.py ;;
         5_firing)       step 5_firing_calibrate 5_firing/calibrate.py   # reads 4_rivals/results.json (offers)

@@ -204,7 +204,7 @@ def fig3_policies():
     handles = [Line2D([], [], color=SER[0], marker="o", ms=7, mec="white", lw=2, label="Alone (no rivals)"),
                Line2D([], [], color=SER[1], marker="D", ms=7, mec="white", lw=2, label="With rivals")]
     fig.legend(handles=handles, loc="upper left", bbox_to_anchor=(0.01, 0.93), ncol=2, fontsize=9)
-    fig.suptitle("With rivals, the calendar sections no longer pay for the ban at rich schools",
+    fig.suptitle("With rivals, the calendar sections clearly outweigh the ban only at the top school",
                  x=0.01, ha="left", fontweight="bold", fontsize=12)
     fig.tight_layout(rect=(0, 0.04, 1, 0.88))
     mx = max(RES["vs_current"][m][s][h]["net"]["margin"] for m in ("alone", "rivals") for s in scen for h in HIRERS)

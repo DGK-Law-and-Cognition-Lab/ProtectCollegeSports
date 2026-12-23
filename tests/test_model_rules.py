@@ -31,6 +31,13 @@
 19. Piece 5's market, given piece 4's openings and nobody fired, is piece 4's market, hire by hire.
 20. Letting a barred coach do some work (Calendar.wait_sign, wait_talk, wait_staff) saves only the cost that work
     goes with, changes nothing without the ban, and never makes a hire worth more than it is with no ban.
+21. With rivals, a school never sees today's decision of a school that acts after it (pieces 4 and 5).
+22. Odds for coordinators' playoff teams do not lean on how the season being scored turned out.
+23. A coordinator hired in the middle of his team's playoff costs the same split attention as a head coach, in what
+    the school expects and in what it gets. The school's own coordinator is never barred.
+24. A coach hired after the signing period closed did not miss it because of the ban.
+25. Between the savings the firing rule is solved for, it never fires a coach the exact rule would keep.
+26. A firing buyout is priced on top of new coaches' real spread of costs, not on top of one average.
 """
 import os
 import sys
@@ -461,6 +468,7 @@ def test_firing_market_is_piece4():
     m5 = F.Market(p, rp, mp, cp, C.REAL, mk, replace(FP, search_days=(0,) * 4), OFFERS)
     for k in m5.names:
         m5.school[k].ex = m4.school[k].ex
+    m5._schools["exits"] = m4.exits_all()
     c = dict(s4.c, fired=np.zeros(s4.c["record"].shape, bool), out=np.zeros(s4.c["record"].shape, bool))
     sea = F.Season(s4.c, {}, s4.oc_prog, s4.oc_focal, {}, m5.type_of(s4.c["res_pct"]), c)
     tile = lambda x: np.tile(np.asarray(x), (n, 1))                          # noqa: E731
@@ -471,6 +479,97 @@ def test_firing_market_is_piece4():
     for key in ("pick", "day", "mid"):
         assert np.array_equal(a[key], b[key]), (key, (a[key] != b[key]).mean())
     assert a["chain"].sum() == b["chain"].sum() and (a["exists"] & a["chain"]).any()
+
+
+NOW = [(np.r_[-1.0, np.zeros(V.N_BASE - 1)], np.zeros(V.N_BASE), np.ones(V.N_BASE), [(0.0, 1.0)] * 4)] * 99   # hire at once
+
+
+def test_no_view_of_later_schools():
+    m4 = V.Market(p, rp, mp, cp, C.REAL, V.MarketParams(), OFFERS, ex_seed=lambda k: 21, n_fit=1_500)
+    k = m4.slots[0]                                                          # acts first, or ties with its own type
+    s4 = m4.seasons(60, *(np.random.default_rng(70 + j) for j in range(3)))
+    m5, s5, c = firing_season(n=60)
+    m5.learn_values(c)
+    op, q = m5.openings(s5), m5.names.index(k)
+    ahead = (op["key"] < m5.ready(-30, q) * 10.0 + m5.rank_of[q] + s5.pos[k][:, None]).sum(axis=1)
+    for mkt, sea, first, kw, key in ((m4, s4, s4.pos[k] == 0, {}, k), (m5, s5, ahead == 0, dict(who=m5.probes()), (k, 0))):
+        assert first.sum() >= 10
+        wait, go = (mkt.run(sea, {t: r for t in mkt.names}, **kw)["focal"][key] for r in (None, NOW))
+        for x in ("now", "states", "extras", "pick"):                        # everyone else acts after it today
+            assert np.array_equal(wait[x][0][..., first], go[x][0][..., first]), x
+
+
+def test_playoff_odds_are_frozen():
+    mkt = V.Market(p, rp, mp, cp, C.REAL, V.MarketParams(), OFFERS, ex_seed=lambda k: 22, n_fit=1_500)
+    c = C.simulate(p, rp, mp, C.REAL, 200, np.random.default_rng(23))
+    last = C.REAL.last_game()
+    c2 = scramble_future(c, 0, np.array([0] + [last[r] + 1 for r in range(1, 5)]), np.random.default_rng(24),
+                         np.array([0] + [last[r] for r in range(1, 5)]))
+    assert (c2["round"] != c["round"]).any()
+    a, b = (mkt.oc_values(V.draw_outside(mkt.mk, x, 4, np.random.default_rng(25)), mkt.exits_all(), 0, np.arange(4)) for x in (c, c2))
+    assert np.array_equal(a, b)
+
+
+def test_coordinator_split_attention():
+    c = C.simulate(p, rp, mp, C.REAL, 300, np.random.default_rng(26))
+    mk = V.MarketParams()
+    oc = V.draw_outside(mk, c, 4, np.random.default_rng(27))
+    away, alive = oc["covered"], oc["covered"] & (oc["round"] > 0)
+    assert not away[..., 1].any() and abs(away[..., 0].mean() - mk.coord_away) < 0.04
+    assert (oc["last"][~away] == -1).all() and (oc["round"][~away] == 0).all()       # no old team to wait for
+    ban, free = replace(C.REAL, sec110=True), replace(p, early_cost=0.0)
+    for cal, fee in ((C.REAL, p.early_cost), (ban, 0.0), (replace(ban, wait_sign=0.5), p.early_cost)):
+        mkt = V.Market(p, rp, mp, cp, cal, mk, OFFERS, ex_seed=lambda k: 28, n_fit=1_500)
+        with_fee, without = (V.outside_terms(x, rp, mp, cp, cal, oc, 0, mkt.exits_all()) for x in (p, free))
+        assert np.allclose((without - with_fee)[alive], fee) and np.allclose((without - with_fee)[~alive], 0)
+        # what the school gets: every season's search ends on Dec 1 with the coordinator
+        S, N = c["record"].shape
+        sea = V.Season(c, None, oc)
+        T = len(mkt.grid)
+        got = mkt.realised(mkt.names[1], sea, 1, np.zeros(S, int), np.ones(S, bool), np.full((T, S), N), np.zeros((T, S), bool))
+        assert np.allclose(got["parts"]["early"], np.where(alive[:, 1, 0], -fee, 0.0))
+        assert np.array_equal(got["kind"], np.where(away[:, 1, 0], 1, 2)) and not got["still_playing"][~away[:, 1, 0]].any()
+
+
+def test_signing_days_lost_to_the_ban():
+    a, b = C.ESP
+    day, start = np.array([a - 5, a, b, b + 1, a - 5, a - 5]), np.array([b + 9, b + 9, b + 9, b + 9, b, a - 5])
+    assert C.misses_signing(day, start).tolist() == [True, True, True, False, False, False]
+
+
+def test_firing_rule_between_drops():
+    fp = replace(FP, fire_steps=(0.0, 0.15), lead=(0.015,) * 4)
+    rule = F.Rule(p, fp, np.tile([[1.1], [1.2], [1.45], [1.7]], (1, 12)), np.ones((4, 9)))
+    end = np.arange(12) == 11
+    held = 0
+    for x in np.r_[0.01379, np.random.default_rng(29).uniform(0, 0.3, 30)]:
+        for q in range(4):
+            exact = F.thresholds(p, fp, rule.worth[q] + fp.lead[q] * F.weeks_early(fp, q) + x * end)
+            got = np.array([float(rule.cut(np.array([q]), j, np.array([x]))[0]) for j in range(12)])
+            held += np.isneginf(exact).sum()
+            assert np.isneginf(got[np.isneginf(exact)]).all(), (x, q)                 # waiting is better: it waits
+            k = np.isfinite(got)                                                     # else never above the exact cutoff
+            assert (got[k] < exact[k] + 0.005).all() and np.median(exact[k] - got[k]) < 0.02, (x, q, got, exact)
+    assert held > 100
+
+
+def test_buyout_on_top_of_real_costs():
+    b, F_ = np.array([0.3, 0.6, 0.85, 0.99]), np.array([4.0, 15.0, 30.0, 40.0])
+    costs = np.linspace(0.8, 2.4, 9) * np.array([[3.0], [5.0], [8.0], [11.0]])       # $M a year
+    each = np.array([F.buyout_cost(mp, FP, b, F_, costs[:, [j]]) for j in range(9)])
+    dearest = np.where(np.isfinite(each), each, -np.inf).max(axis=0)                 # stands in for pairs out of reach
+    assert np.isfinite(dearest).all() and np.isinf(each).any() and np.isfinite(each[:, 2:]).all()
+    assert np.allclose(F.buyout_cost(mp, FP, b, F_, costs), np.where(np.isfinite(each), each, dearest).mean(axis=0))
+    assert np.isinf(F.buyout_cost(mp, FP, b, np.full(4, 1e4), costs)).all()
+
+
+def test_buyout_priced_at_the_offers_schools_post():
+    """Schools of a type post one offer, so two that owe the same buyout pay the same for it, whatever each pays
+    its old coach."""
+    b, pay, s1 = np.full(2, 0.6), np.array([4.0, 8.0]), 0.5
+    dr = dict(spread=np.array([s1, s1 - np.log(2) / FP.fire_sd]), u_new=np.ones(2), u_step=np.ones(2))
+    owed, _, cost, _ = F.firing_costs(mp, FP, b, pay, dr, np.tile([3.5, 7.0], (2, 1)))
+    assert np.isclose(*owed) and cost[0] > 0 and np.isclose(*cost)
 
 
 if __name__ == "__main__":

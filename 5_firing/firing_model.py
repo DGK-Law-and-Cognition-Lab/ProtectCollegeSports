@@ -17,8 +17,10 @@ What firing adds
   first game, shrinking to zero with games played.
 * A firing buyout, separate from the leaving buyout: `fire_mult` x budget percentile years of the coach's
   salary, with a spread, paid over `fire_years`. Money it takes from players is priced as everywhere else
-  (money_model.money_cost), on top of an average new coach's cost. A school that cannot pay at all cannot
-  fire. `fire_limit` caps it, in years of salary, at schools over the $80M line (Sec. 114(e)(3)(B)(ii));
+  (money_model.money_cost), on top of what a new coach costs at the offers schools of its type post, averaged
+  over the spread of those costs (HIRE_COSTS). A school that cannot pay at all cannot fire. The hire itself is
+  then made as if the buyout were not owed; `over_budget` in results.json counts how often the two together
+  would not fit. `fire_limit` caps it, in years of salary, at schools over the $80M line (Sec. 114(e)(3)(B)(ii));
   `new_share` is the share of those schools' coaches whose contracts were signed under the cap, since the
   Act bars "entering into" such contracts and so spares deals already signed.
 * Openings that come from decisions. Every season's openings are the schools that fired, plus coaches who
@@ -182,17 +184,19 @@ def thresholds(p, fp, G):
     return cut
 
 
-DROPS = np.array([0.0, 0.01, 0.03, 0.06, 0.1, 0.2, 0.4, 0.8])    # savings from waiting that the rule is solved for
+# savings from waiting that the rule is solved for: every 0.005 SD up to 0.1, then wider
+DROPS = np.concatenate([np.arange(0, 0.1, 0.005), [0.1, 0.12, 0.15, 0.2, 0.3, 0.4, 0.6, 0.8]])
+HIRE_COSTS = (np.arange(9) + 0.5) / 9     # points in the spread of new coaches' first-year costs that the buyout is priced at
 
 
 class Rule:
     """A firing rule. worth[q, j]: value of firing on date j to a school of type q before the buyout and before
-    any head start; hire_ratio[q]: average first-year cost of a new coach, in going salaries, which the
-    buyout comes on top of. The thresholds that follow (thresholds()) depend on what the school would save by
-    waiting for its buyout to step down at the season's end (nothing, unless has_steps)."""
+    any head start; hire_cost[q]: first-year costs of a new coach, $M, at the points HIRE_COSTS of their spread,
+    which the buyout comes on top of. The thresholds that follow (thresholds()) depend on what the school would
+    save by waiting for its buyout to step down at the season's end (nothing, unless has_steps)."""
 
-    def __init__(self, p, fp, worth, hire_ratio):
-        self.worth, self.hire_ratio = np.asarray(worth, float), np.asarray(hire_ratio, float)
+    def __init__(self, p, fp, worth, hire_cost):
+        self.worth, self.hire_cost = np.asarray(worth, float), np.asarray(hire_cost, float)
         end = np.arange(len(DATES)) == len(DATES) - 1
         self.drops = DROPS if has_steps(fp) else DROPS[:1]
         self.cuts = np.array([[thresholds(p, fp, self.worth[q] + fp.lead[q] * weeks_early(fp, q) + x * end)
@@ -206,8 +210,8 @@ class Rule:
         i = np.clip(np.searchsorted(self.drops, x, side="right") - 1, 0, len(self.drops) - 2)
         w = (x - self.drops[i]) / (self.drops[i + 1] - self.drops[i])
         lo, hi = self.cuts[q, i, j], self.cuts[q, i + 1, j]
-        return np.where(np.isneginf(lo) | np.isneginf(hi), np.where(w < 0.5, lo, hi), (1 - w) * np.where(np.isneginf(lo), 0, lo)
-                        + w * np.where(np.isneginf(hi), 0, hi))
+        never = np.isneginf(lo) | np.isneginf(hi)      # waiting is always better at one end: do not fire yet
+        return np.where(never, -np.inf, (1 - w) * np.where(never, 0, lo) + w * np.where(never, 0, hi))
 
 
 def weeks_early(fp, q):
@@ -247,9 +251,13 @@ def firing_buyout(mp, fp, b, S_o, dr):
     return hold(F), hold(F * (1 - step_down(mp, fp, b, dr)))
 
 
-def buyout_cost(mp, fp, b, S_o, F, ratio):
-    """What owing F costs in players (talent SD a year), on top of an average new coach. inf: cannot pay."""
-    K, pay = ratio * S_o, F / fp.fire_years
+def buyout_cost(mp, fp, b, F, K):
+    """What owing F costs in players (talent SD a year), on top of the new coach. K: the new coach's first-year
+    cost, $M, at several points of its spread (last axis); the answer averages over them. Where the two
+    together are out of reach the school would have to hire a cheaper coach: priced as the dearest pair it can pay
+    for. inf: it cannot pay at all."""
+    b, F = (np.asarray(x, float)[..., None] for x in (b, F))
+    K, pay = np.asarray(K, float), F / fp.fire_years
     c0 = M.money_cost(mp, b, K)
     if fp.slack:
         c1 = M.money_cost(mp, b, K + pay)
@@ -257,16 +265,18 @@ def buyout_cost(mp, fp, b, S_o, F, ratio):
         x, ok = M.player_dollars(mp, b, K)
         c1 = np.where(ok & (x >= pay), c0 + M.V(mp, x) - M.V(mp, np.maximum(x - pay, 0)), np.inf)
     ok = np.isfinite(c0) & np.isfinite(c1)
-    return np.where(ok, np.where(ok, c1, 0) - np.where(ok, c0, 0), np.inf)
+    d = np.where(ok, np.where(ok, c1, 0) - np.where(ok, c0, 0), -np.inf)
+    top = d.max(axis=-1, keepdims=True)
+    return np.where(ok.any(axis=-1), np.where(ok, d, np.where(ok.any(axis=-1, keepdims=True), top, 0)).mean(axis=-1), np.inf)
 
 
-def firing_costs(mp, fp, b, S_o, dr, ratio):
+def firing_costs(mp, fp, b, S_o, dr, K):
     """Each school's buyout and its cost, in season and at the season's end, and what waiting saves."""
     F, F_end = firing_buyout(mp, fp, b, S_o, dr)
-    a = buyout_cost(mp, fp, b, S_o, F, ratio)
+    a = buyout_cost(mp, fp, b, F, K)
     if not has_steps(fp):
         return F, F_end, a, np.zeros(np.shape(a))
-    a_end = buyout_cost(mp, fp, b, S_o, F_end, ratio)
+    a_end = buyout_cost(mp, fp, b, F_end, K)
     a = np.where(np.isinf(a) & np.isfinite(a_end), np.where(np.isfinite(a_end), a_end, 0) + DROPS[-1], a)
     ok = np.isfinite(a)
     return F, F_end, a, np.where(ok, np.where(ok, a, 0) - np.where(ok, a_end, 0), 0.0)
@@ -276,7 +286,7 @@ def apply_firing(p, mp, fp, c0, dr, types, rule):
     """Who is fired, and when; and the coaches as hirers then see them. Returns a copy of the seasons."""
     c = dict(c0)
     b, S_o = c["res_pct"], c["S_o"]
-    F, F_end, a, drop = firing_costs(mp, fp, b, S_o, dr, rule.hire_ratio[types])
+    F, F_end, a, drop = firing_costs(mp, fp, b, S_o, dr, rule.hire_cost[types])
     keep = np.asarray(fp.keep_extra)[types] + a
     rho = shrink(p, fp)
     day = np.full(b.shape, NEVER)
@@ -384,6 +394,8 @@ class Market(V.Market):
         self.p, self.rp, self.mp, self.cp, self.cal, self.mk, self.fp = p, rp, mp, cp, cal, mk, fp
         self.grid = cal.grid()
         self.names = NAMES
+        self._schools, self.n_fit = {}, 10_000                         # for exits_all
+        self.ex_seed = lambda k: C._crc(f"fire|ex|{k}")
         self.school = {}
         for k in self.names:
             s = School(p, rp, mp, cp, cal, M.Hirer(HIRERS[k], offers[k], k), None)
@@ -448,7 +460,7 @@ class Market(V.Market):
                                          (("prog", -1), ("ready", NEVER), ("q", -1), ("left", NEVER), ("kind", -1)))
         prep = {k: s.prepare(c) for k, s in self.school.items()}
         can4 = np.stack([prep[k]["can"] for k in self.names])
-        exits = self.exits_all(c)
+        exits = self.exits_all()
         oc = {}                                           # each opening's outside candidates
         for key, v in sea.oc_prog.items():
             oc[key] = v[rows[:, None], prog.clip(0)].copy() if isinstance(v, np.ndarray) and v.ndim >= 2 else v
@@ -506,7 +518,7 @@ class Market(V.Market):
             for key, (k, _) in who.items():
                 r, o = place[key]
                 fstep = (t * W + o)[:, None]
-                open_at = (ready <= day) & (hire > fstep)
+                open_at = (ready <= day) & (hire >= fstep)      # those acting later today still look open
                 before = np.arange(W)[None, :] < o[:, None]
                 extra = np.stack([(before & open_at).sum(axis=1), (~before & open_at).sum(axis=1)]).astype(float)
                 best, pick, mid, state = self.school[k].options(c, prep[k], day, dv[k][0], alive, taken >= fstep,
@@ -537,37 +549,49 @@ class Market(V.Market):
                 out[(k, 0)] = (k, -30)
         return out
 
-    def opening_worth(self, sea, focal, best):
+    def held_out(self, x):
+        """When each season's search ends, by a waiting rule learned on the other half of the seasons: the best rule
+        looks better than it is on the seasons it was learned from (by about 0.03 SD at a rich school)."""
+        S = x["now"].shape[1]
+        step, ok = np.empty(S, int), np.empty(S, bool)
+        half = np.arange(S) < S // 2
+        for a, b in ((half, ~half), (~half, half)):
+            fits = V.solve_waiting(x["now"][:, a], x["states"][:, :, a], x["extras"][:, :, a], self.none_value(x["type"]))
+            step[b], ok[b] = V.when_to_hire(x["now"][:, b], x["states"][:, :, b], x["extras"][:, :, b], fits)
+        return step, ok
+
+    def opening_worth(self, sea, focal):
         """What an opening is worth to each type on each firing date (against keeping a coach at the going salary
-        under the same rules), and the first-year cost of the new coach."""
-        worth, ratio = np.empty((len(self.names), len(DATES))), np.empty(len(self.names))
+        under the same rules), on seasons the waiting rule was not learned from (held_out), and the first-year cost
+        of the new coach."""
+        worth, cost = np.empty((len(self.names), len(DATES))), np.empty((len(self.names), len(HIRE_COSTS)))
         for q, k in enumerate(self.names):
             by_day = {}
             for key, x in focal.items():
                 if key[0] != k:
                     continue
-                step, ok = V.when_to_hire(x["now"], x["states"], x["extras"], best[key])
+                step, ok = self.held_out(x)
                 res = self.realised(k, sea, q, step, ok, x["pick"], x["mid"])
                 by_day[key[1]] = float(res["net"].mean())
                 if key[1] == 0:
-                    ratio[q] = self.first_year_cost(k, sea, res, x, step)
+                    cost[q] = self.first_year_cost(k, sea, res, x, step)
             worth[q] = [by_day[int(self.ready(d, q))] - M.zero_shift(self.mp, HIRERS[k]) for d in DATES]
-        return worth, ratio
+        return worth, cost
 
     def first_year_cost(self, k, sea, res, x, step):
-        """Average first-year cost of the new coach (pay and his leaving buyout's share), in going salaries."""
+        """First-year cost of the new coach (pay and his leaving buyout's share), $M, at HIRE_COSTS."""
         sc, rows = self.school[k], np.arange(len(step))
         pay = float(M.salary(self.mp, HIRERS[k]))
         i = np.where(res["kind"] == 0, x["pick"][step, rows], 0)
         K = np.where(res["kind"] == 0, sc.offer + sea.c["bo"][rows, i] / self.mp.bo_years, pay)
-        return float(K.mean() / pay)
+        return np.quantile(K, HIRE_COSTS)
 
     def settle(self, sea, start=None, log=None, n_iter=30, min_iter=0, tol=0.01, tol_worth=0.01,
                refit=None):
         """Rounds until hiring and firing both stop moving. Each round: schools fire by the current rule;
         everyone relearns what coaches are worth; the field hires by its current waiting rules; each type
         learns its best waiting rule and what an opening is worth; both rules move part of the way there.
-        start: (rule, field rules) to begin from. refit(market, seasons, worth, ratio) -> FireParams, for
+        start: (rule, field rules) to begin from. refit(market, seasons, worth, cost) -> FireParams, for
         calibration only: refits the firing settings each round.
         min_iter: rounds to run even if things look settled sooner. A round's own noise is about 0.004 SD; the
         rule, an average over rounds, is much steadier (firings move by about 0.03 a season after round 12).
@@ -583,7 +607,7 @@ class Market(V.Market):
             fired = np.array([c["fired"][sea.types == q].mean() for q in range(len(self.names))])
             best = {key: V.solve_waiting(x["now"], x["states"], x["extras"], self.none_value(x["type"]))
                     for key, x in out["focal"].items()}
-            worth, ratio = self.opening_worth(sea, out["focal"], best)
+            worth, cost = self.opening_worth(sea, out["focal"])
             gap = float(np.abs(worth - rule.worth).max())
             move = None if prev is None else max(
                 max(abs(stats[k][x] - prev[0][k][x]) / (30 if x == "mean_day" else 1) for k in stats for x in stats[k]),
@@ -601,16 +625,17 @@ class Market(V.Market):
             b0 = {k: best[(k, 0)] for k in self.names}
             field = b0 if not field else {k: V.mix(field[k], b0[k], self.mk.damp) for k in self.names}
             w = 1.0 if it == 0 else 0.5 if it < 8 else 1 / (it - 5)     # later rounds average out simulation noise
-            worth, ratio = (1 - w) * rule.worth + w * worth, (1 - w) * rule.hire_ratio + w * ratio
+            worth, cost = (1 - w) * rule.worth + w * worth, (1 - w) * rule.hire_cost + w * cost
             if refit is not None:
-                self.fp = refit(self, sea, worth, ratio)
-            rule = Rule(self.p, self.fp, worth, ratio)
+                self.fp = refit(self, sea, worth, cost)
+            rule = Rule(self.p, self.fp, worth, cost)
             prev = (stats, fired)
         trace[-1]["settled"] = done
         return rule, field, best, trace
 
     def first_rule(self):
-        return Rule(self.p, self.fp, np.tile(np.array([[1.1], [1.2], [1.45], [1.7]]), (1, len(DATES))), [1.7, 1.7, 1.6, 1.4])
+        return Rule(self.p, self.fp, np.tile(np.array([[1.1], [1.2], [1.45], [1.7]]), (1, len(DATES))),
+                    np.tile([[2.0], [6.0], [13.0], [17.0]], (1, len(HIRE_COSTS))))
 
 
 # ----------------------------------------------------------------------------
@@ -681,9 +706,17 @@ def report(mkt, sea, out, pop_fit):
     hc = (pk >= 0) & (pk < N)
     i = np.where(hc, pk, 0)
     was_fired = hc & fired[rows, i]
-    coord, other = pk == N, pk == N + 1
+    away = sea.oc_prog["covered"][rows, prog, 0]
+    coord, other = (pk == N) & away, (pk == N + 1) | ((pk == N) & ~away)
     last = np.where(hc, c["last"][rows, i], np.where(coord, sea.oc_prog["last"][rows, prog, 0], -1))
     barred = (hd >= 0) & (hc | coord) & (last >= hd)
+    # the coach hired after a firing, priced on top of the buyout owed: does the pair fit the school's budget?
+    offer = np.array([mkt.school[k].offer for k in NAMES] + [0.0])[fld["q"]]
+    going = np.array([float(M.salary(mkt.mp, HIRERS[k])) for k in NAMES] + [0.0])[fld["q"]]
+    K = np.where(hc, offer + c["bo"][rows, i] / mkt.mp.bo_years, going)
+    b = c["res_pct"][rows, prog]
+    paid = buyout_cost(mkt.mp, mkt.fp, b, c["fire_owed"][rows, prog], K[..., None])
+    alone = np.isfinite(M.money_cost(mkt.mp, b, K))
     for g, m in gr.items():
         k = e & m[rows, prog]
         h = k & (hd >= 0)
@@ -697,6 +730,10 @@ def report(mkt, sea, out, pop_fit):
             mean_day=float(d.mean()), timing={b: float(((d >= lo) & (d <= hi)).mean()) for b, lo, hi in V.TIMING},
             before_signing=float((d < C.ESP[0]).mean()), sitting_fbs_hc=share(hc & ~was_fired), fired_hc=share(was_fired),
             coordinator=share(coord), other=share(other), barred=share(barred), barred_per_year=(barred & h).sum() / S)
+        f = h & (fld["kind"] == 0) & alone
+        fits = f & np.isfinite(paid)
+        s["hires"][g].update(over_budget=float((f & ~fits).sum() / max(f.sum(), 1)),
+                             buyout_cost_paid=float(paid[fits].mean()), buyout_cost_expected=float(c["fire_cost"][rows, prog][fits].mean()))
         x[f"openings|{g}"], x[f"hired day|{g}"], x[f"hires|{g}"] = per(k), np.where(h, hd, 0).sum(axis=1).astype(float), per(h)
         x[f"hired by Dec 1|{g}"], x[f"barred|{g}"] = per(h & (hd <= 0)), per(h & barred)
     # adverse selection: talent against what the record and budget point to, over all coaches

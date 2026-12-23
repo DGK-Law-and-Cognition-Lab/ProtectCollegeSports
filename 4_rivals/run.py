@@ -52,7 +52,7 @@ def one(args):
     info = dict(offers={k: dict(mult=mkt.school[k].h.mult, dollars=mkt.school[k].offer) for k in mkt.names},
                 piece3_offers={k: dict(mult=mkt.alone_school[k].h.mult, dollars=mkt.alone_school[k].offer)
                                for k in mkt.names},
-                offer_search=dict(rounds=orounds, settled=osettled),
+                offer_search=dict(rounds=orounds, settled=osettled, stop=orounds[-1]["stop"]),
                 order=mkt.slots, rounds=len(trace), converged=trace[-1]["converged"], last_move=trace[-1]["move"], trace=trace, log=lines, runtime_s=time.time() - t0,
                 maxrss_gb=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 2**30)
     return sname, info, field, summ, seas

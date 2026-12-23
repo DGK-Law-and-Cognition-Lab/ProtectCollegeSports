@@ -92,7 +92,7 @@ def fig1_model_vs_real():
     axes[0].set_yticklabels([r[0] for r in rows], fontsize=9)
     handles = [Line2D([], [], color=SER[0], marker="o", ms=8, mec="white", lw=2, label="Real hires, 2021-22 to 2025-26 (dot and 95% interval; count shown)"),
                Line2D([], [], color=SER[1], marker="D", ms=7.5, mec="white", lw=0, label="Model, current rules (10,000 simulated seasons)")]
-    fig.legend(handles=handles, loc="upper left", bbox_to_anchor=(0.01, 1.0), ncol=2, fontsize=9)
+    fig.legend(handles=handles, loc="upper left", bbox_to_anchor=(0.01, 0.925), ncol=2, fontsize=9)
     fig.suptitle("Real hiring moves faster and draws wider than the model, most of all at the richest schools",
                  x=0.01, y=0.955, ha="left", fontsize=12, fontweight="bold")
     fig.tight_layout(rect=(0, 0.03, 1, 0.93))

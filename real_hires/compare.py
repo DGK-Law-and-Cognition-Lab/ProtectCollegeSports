@@ -125,8 +125,9 @@ def hire_days():
             # the model's own test: a sitting FBS head coach whose team still had a bowl or playoff game
             model_test=h["prev_kind"] == "fbs_hc",
             model_test_playing=h["prev_kind"] == "fbs_hc" and old_post_last is not None and old_post_last >= hire,
-            misses_signing=bool(narrow and past_signing(delay)),
-            misses_signing_broad=bool(broad and past_signing(delay_broad)),
+            # signing days still to come when he was hired, all of them lost to the ban
+            misses_signing=bool(narrow and not past_signing(0) and past_signing(delay)),
+            misses_signing_broad=bool(broad and not past_signing(0) and past_signing(delay_broad)),
         ))
     return out
 
@@ -213,7 +214,7 @@ def model_case(args):
                       none=check["share_other_coach"]),
         still_playing=m(playing), still_playing_playoff=m(playing & (rnd > 0)),
         still_playing_bowl=m(playing & r["bowl"]),
-        misses_signing=m(playing & (np.maximum(day, last + 1) > C.ESP[1])),
+        misses_signing=m(playing & C.misses_signing(day, np.maximum(day, last + 1))),
         delay_days=dict(mean=float(delay[playing].mean()), median=float(np.median(delay[playing])),
                         max=int(delay[playing].max())),
         gap={"over 0.5": m(gap >= 0.5), "0.25-0.5": m((gap >= 0.25) & (gap < 0.5)),

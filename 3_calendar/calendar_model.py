@@ -216,6 +216,12 @@ def start_day(cal, day, last):
     return np.maximum(day, np.maximum(last, cal.hirer_last) + 1)
 
 
+def misses_signing(day, start):
+    """Hired with signing days still to come, but barred through the last of them. A coach hired after the
+    December period closed is not counted: he would have missed it anyway."""
+    return (np.asarray(day) <= ESP[1]) & (np.asarray(start) > ESP[1])
+
+
 def early_fee(p, cp, cal):
     """Extra cost of naming a coach whose team is still in the playoff. Sec. 110 removes it, since he does
     nothing for his new school yet. If he may do some of the work, his attention is split again and the whole
@@ -427,7 +433,7 @@ def summarise(cal, out):
             share_found=float(f.mean()),
             net=float(r["net"].mean()),
             theta=mean(r["theta"]),
-            below_record=mean(r.get("below_record", np.zeros_like(r["theta"]))),
+            below_record=mean(r["below_record"]) if "below_record" in r else None,      # None: not worked out
             mean_day=float(dd.mean()), mean_start=mean(r["start"]),
             share_bucket={b: float(((dd >= lo) & (dd <= hi)).mean()) for b, lo, hi in BUCKETS},
             share_playoff_coach=mean(r["round"] > 0),

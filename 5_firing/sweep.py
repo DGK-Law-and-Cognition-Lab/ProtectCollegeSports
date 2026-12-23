@@ -74,9 +74,9 @@ def settings(name):
     return replace(fp, **ch), mch, refit, cal
 
 
-def keep_only(mkt, sea, worth, ratio):
+def keep_only(mkt, sea, worth, cost):
     """Refit keep_extra alone: each type back at its real firing rate."""
-    keep, _, _ = K.fire_dates(mkt, sea, mkt.fp, worth, ratio, n=len(sea.types))
+    keep, _, _ = K.fire_dates(mkt, sea, mkt.fp, worth, cost, n=len(sea.types))
     return replace(mkt.fp, keep_extra=keep)
 
 
@@ -93,7 +93,7 @@ def one(name):
             in_mp = {k: v for k, v in mch.items() if k not in in_p}
             mkt = F.Market(replace(mkt.p, **in_p), mkt.rp, replace(mkt.mp, **in_mp), mkt.cp, mkt.cal, mkt.mk, mkt.fp, K.offers(p4))
         sea = mkt.seasons(N, V._rng("fire|sweep"), V._rng("fire|sweep|out"), V._rng("fire|sweep|fire"))
-        r0 = F.Rule(mkt.p, mkt.fp, cal["worth"], cal["hire_ratio"])
+        r0 = F.Rule(mkt.p, mkt.fp, cal["worth"], cal["hire_cost"])
         first = sname == F.CUR
         rule, field, best, trace = mkt.settle(sea, start=(r0, start or {}), log=None, refit=keep_only if first and refit else None)
         if first:                                              # the other rule sets keep this fit

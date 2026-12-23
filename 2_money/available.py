@@ -53,7 +53,9 @@ def main():
         d = th - base.adjusted_estimate(p, rec, res)
         row = dict(case=name, hirers={})
         for h, b in M.HIRERS.items():
-            k = top & M.gettable(mp, M.Hirer(b, best[h]), c).ravel()
+            hirer = M.Hirer(b, best[h])
+            pays = np.isfinite(M.money_cost(mp, b, M.coach_cost(mp, hirer, c)))      # his buyout too
+            k = top & (M.gettable(mp, hirer, c) & pays).ravel()
             row["hirers"][h] = dict(gap=float(d[k].mean()), margin=float(1.96 * d[k].std() / np.sqrt(k.sum())), n=int(k.sum()),
                                     share=float(k[top].mean())) if k.sum() >= 100 else None
         rows.append(row)

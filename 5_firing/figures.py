@@ -141,7 +141,8 @@ def fig3_changes():
     fig.legend(handles=[Line2D([], [], color=SER[0], marker="o", ms=7.5, mec="white", lw=2, label="Spare money pays the buyout first (main case)"),
                         Line2D([], [], color=SER[1], marker="o", ms=7.5, mec="white", lw=2, label="Every buyout dollar comes from players (harsher case)")],
                loc="upper left", bbox_to_anchor=(0.01, 0.95), ncol=2, fontsize=9)
-    title(fig, "The firing cap adds about one firing a season; the Sec. 110 ban takes about one away")
+    cap, ban = (RES["change"][MAIN][r]["All"]["fired"]["mean"] for r in ("Firing cap, current rules", "Ban, current buyouts"))
+    title(fig, f"In the main case the firing cap adds {cap:.1f} firings a season; the Sec. 110 ban takes {-ban:.1f} away")
     fig.tight_layout(rect=(0, 0.04, 1, 0.89))
     save(fig, "F3_changes.png", "Top five rows: what the firing cap adds. Bottom four: against current rules. Lines: 95% margins, same seasons.")
 
@@ -181,6 +182,12 @@ def fig5_payout():
             ("Spare money first, over 2 years", "Buyout paid over 2 years", "Spare money first, over 2 years"),
             ("All from players, over 3 years", "Every buyout dollar comes from players", "All from players, over 3 years"),
             ("Spare money first, in 1 year", "Buyout paid over 1 year", "Spare money first, all in 1 year")]
+    full = {"Defaults": MAIN, "Every buyout dollar comes from players": BOUND}     # run.py's cases: 10,000 seasons
+
+    def adds(sw):
+        change = RES["change"][full[sw]]["Firing cap, current rules"] if sw in full else rob["out"][sw]["change"]["cap"]
+        return change[BIG]["fired"]
+
     fig, axes = plt.subplots(1, 2, figsize=(12.5, 4.4), sharey=True, gridspec_kw=dict(width_ratios=(1.35, 1)))
     y = np.arange(len(rows))[::-1]
     real = sorted(x["years"] for x in chk["real"]["A"])
@@ -189,7 +196,7 @@ def fig5_payout():
         q = chk["cases"][case]["A"]["fired"]
         axes[0].plot([q[0], q[4]], [yi, yi], color=SER[1], lw=3, solid_capstyle="round")
         axes[0].plot(q[2], yi, "o", ms=8, color=SER[1], mec="white", mew=1.2, zorder=3)
-        d = rob["out"][sw]["change"]["cap"][BIG]["fired"]
+        d = adds(sw)
         axes[1].barh(yi, d["mean"], height=0.55, color=SER[0])
         axes[1].text(d["mean"] + 0.2, yi, f"+{d['mean']:.1f}", va="center", fontsize=9)
     axes[0].axvline(chk["line"], color=TXT2, lw=1, ls=(0, (3, 3)))
@@ -200,7 +207,7 @@ def fig5_payout():
     axes[0].set_title("Whom schools fire", loc="left")
     axes[1].set_xlabel(f"Firings a season the cap adds, {BIG}")
     axes[1].set_title("What the cap then does", loc="left")
-    axes[1].set_xlim(0, 1.12 * max(rob["out"][r[1]]["change"]["cap"][BIG]["fired"]["mean"] for r in rows))
+    axes[1].set_xlim(0, 1.12 * max(adds(r[1])["mean"] for r in rows))
     for ax in axes:
         ax.grid(axis="y", visible=False)
     title(fig, "The harder buyouts are assumed to bite, the more the cap does, and the worse the model fits whom schools fire")

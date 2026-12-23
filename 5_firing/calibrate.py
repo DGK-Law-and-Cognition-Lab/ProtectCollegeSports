@@ -53,14 +53,14 @@ REAL = real_counts()
 DATE_STRETCH = np.array([stretch_of(d) for d in F.DATES])
 
 
-def fire_dates(mkt, sea, fp, worth, ratio, n=N_FIT):
+def fire_dates(mkt, sea, fp, worth, hire_cost, n=N_FIT):
     """Firing dates of the first n seasons under these settings, with keep_extra set so that each type fires at
     its real rate. Returns (keep_extra, date index or -1, type of each program)."""
     p, mp = mkt.p, mkt.mp
     c, dr, ty = sea.c0, sea.draws, sea.types[:n]
     b, S_o = c["res_pct"][:n], c["S_o"][:n]
-    _, _, cost, drop = F.firing_costs(mp, fp, b, S_o, {k: dr[k][:n] for k in ("spread", "u_new", "u_step")}, np.asarray(ratio)[ty])
-    rho, rule = F.shrink(p, fp), F.Rule(p, fp, worth, ratio)
+    _, _, cost, drop = F.firing_costs(mp, fp, b, S_o, {k: dr[k][:n] for k in ("spread", "u_new", "u_step")}, np.asarray(hire_cost)[ty])
+    rho, rule = F.shrink(p, fp), F.Rule(p, fp, worth, hire_cost)
     views = np.stack([rho[j] * (c["est"][:n] + fp.sd_learn * dr["walk"][:n, :, j]) for j in range(len(F.DATES))], axis=-1)
     keep, when = [], np.full(b.shape, -1)
     for q, k in enumerate(F.NAMES):
@@ -100,7 +100,7 @@ def settings(fp, hi, lo, sl):
     return replace(fp, lead=tuple(float(hi if k in POWER else lo) for k in F.NAMES), sd_learn=float(sl))
 
 
-def refit(mkt, sea, worth, ratio):
+def refit(mkt, sea, worth, cost):
     """Best lead and sd_learn on the grid, then keep_extra. Each lead moves only its own group's firing dates,
     so one pass with both leads equal scores both groups at once."""
     fp, ty = mkt.fp, sea.types[:N_FIT]
@@ -108,7 +108,7 @@ def refit(mkt, sea, worth, ratio):
     if mkt.fit_round < GRID_ROUNDS:
         best, table = None, []
         for sl in LEARN:
-            got = [shares(fire_dates(mkt, sea, settings(fp, x, x, sl), worth, ratio)[1], ty) for x in LEADS]
+            got = [shares(fire_dates(mkt, sea, settings(fp, x, x, sl), worth, cost)[1], ty) for x in LEADS]
             loss = {g: np.array([misfit(REAL[g], s[g]) for s in got]) for g in GROUPS}
             total = sum(v.min() for v in loss.values())
             table.append([float(sl), float(total)] + [float(LEADS[loss[g].argmin()]) for g in GROUPS])
@@ -116,7 +116,7 @@ def refit(mkt, sea, worth, ratio):
                 best = (total, LEADS[loss["power"].argmin()], LEADS[loss["rest"].argmin()], sl)
         fp = settings(fp, *best[1:])
         mkt.profile = table
-    keep, when, ty = fire_dates(mkt, sea, fp, worth, ratio, n=len(sea.types))
+    keep, when, ty = fire_dates(mkt, sea, fp, worth, cost, n=len(sea.types))
     mkt.fit = dict(shares={g: s.tolist() for g, s in shares(when, ty).items()},
                    first_date={g: float((when[(when >= 0) & m] == 0).mean()) for g, m in
                                (("power", np.isin(ty, [F.NAMES.index(k) for k in POWER])),
@@ -156,7 +156,7 @@ def one(case):
                    first_date=mkt.fit["first_date"][g], misfit=misfit(REAL[g], mkt.fit["shares"][g])) for g in GROUPS}
     return case, dict(keep_extra=fp.keep_extra, lead=fp.lead, sd_learn=fp.sd_learn, settings=asdict(fp),
                       stretches=[s[0] for s in STRETCH], fit=fit, profile=mkt.profile, worth=rule.worth.tolist(),
-                      hire_ratio=rule.hire_ratio.tolist(), n_seasons=N, rounds=len(trace), settled=trace[-1]["settled"],
+                      hire_cost=rule.hire_cost.tolist(), n_seasons=N, rounds=len(trace), settled=trace[-1]["settled"],
                       runtime_s=time.time() - t0, log=lines)
 
 

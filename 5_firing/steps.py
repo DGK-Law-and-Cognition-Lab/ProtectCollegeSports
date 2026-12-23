@@ -74,7 +74,7 @@ def fit(args):
     mkt, sea, rule, field, trace = K.calibrate(replace(base, fire_steps=x), log=lambda s: None, start=base)
     fits = {g: dict(real=(K.REAL[g] / K.REAL[g].sum()).tolist(), model=mkt.fit["shares"][g],
                     misfit=K.misfit(K.REAL[g], mkt.fit["shares"][g])) for g in K.GROUPS}
-    return name, mkt.fp, dict(worth=rule.worth.tolist(), hire_ratio=rule.hire_ratio.tolist()), dict(
+    return name, mkt.fp, dict(worth=rule.worth.tolist(), hire_cost=rule.hire_cost.tolist()), dict(
         keep_extra=mkt.fp.keep_extra, lead=mkt.fp.lead, sd_learn=mkt.fp.sd_learn, fit=fits, settled=trace[-1]["settled"],
         rounds=len(trace), runtime_s=time.time() - t0)
 

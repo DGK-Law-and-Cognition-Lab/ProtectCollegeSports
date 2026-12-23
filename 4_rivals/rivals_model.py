@@ -79,9 +79,14 @@ class MarketParams:
                                 #   2021-22 to 2025-26 (calibrate.py)
     out_sd: float = 0.5         # spread of those estimates (made up)
     out_noise: float = 0.5      # true talent around the school's estimate (made up)
-    # coordinator's team on Dec 1: no postseason, a bowl, the playoff. The 53 real coordinator hires came 10,
-    # 33 and 10 from such teams (../real_hires/hire_days.csv)
-    coord_post: tuple = (10 / 53, 33 / 53, 10 / 53)
+    # Of the 104 real hires who were not sitting FBS head coaches, 39 were coordinators at another FBS school.
+    # Another 14 were the school's own coordinators, whom Sec. 110 does not touch. Under current rules the two
+    # outside candidates are equally likely to be hired, so the first comes from another school 2 x 39 / 104 of
+    # the time.
+    coord_away: float = 0.75
+    # his team on Dec 1: no postseason, a bowl, the playoff. Those 39 came 8, 23 and 8 from such teams
+    # (../real_hires/hire_days.csv)
+    coord_post: tuple = (8 / 39, 23 / 39, 8 / 39)
     n_iter: int = 12            # most rounds of learning rules against the field
     tol: float = 0.01           # stop when no type's hiring shares (and mean day / 30) move more than this
     damp: float = 0.5           # weight of the new rule when the field updates (1 = jump to it)
@@ -92,7 +97,8 @@ class MarketParams:
 # ----------------------------------------------------------------------------
 def draw_outside(mk, c, cols, rng):
     """Two outside candidates for each of `cols` schools in each season. Arrays are (seasons, cols, 2):
-    candidate 0 is a coordinator at an FBS program (covered by Sec. 110), candidate 1 is not covered.
+    candidate 0 is, with chance coord_away, a coordinator at another FBS program (covered by Sec. 110), and
+    otherwise the school's own coordinator or someone else the ban does not touch; candidate 1 is never covered.
     The coordinator's team is a real program of that season, so its bowl date or playoff run is the one
     simulated for that season."""
     S, N = c["record"].shape
@@ -108,8 +114,13 @@ def draw_outside(mk, c, cols, rng):
             pick = np.where(mask, keys, -1.0).argmax(axis=1)
             team[:, j] = np.where(cat[:, j] == q, pick, team[:, j])
     rows = np.arange(S)[:, None]
-    get = lambda k, other: np.stack([c[k][rows, team], np.full((S, cols), other, c[k].dtype)], axis=-1)  # noqa: E731
-    return dict(est=est, theta=theta, pa=pa, team=team, covered=np.array([True, False]),
+    away = rng.random((S, cols)) < mk.coord_away
+    covered = np.stack([away, np.zeros((S, cols), bool)], axis=-1)
+
+    def get(k, other):
+        none = np.full((S, cols), other, c[k].dtype)
+        return np.stack([np.where(away, c[k][rows, team], none), none], axis=-1)
+    return dict(est=est, theta=theta, pa=pa, team=team, covered=covered,
                 last=get("last", -1), round=get("round", 0), free=get("free", 0), bowl=get("bowl", False),
                 record=get("record", 0.0), res=get("res", 0.0), bye=get("bye", 0.0))
 
@@ -117,8 +128,8 @@ def draw_outside(mk, c, cols, rng):
 def outside_terms(p, rp, mp, cp, cal, oc, day, exits):
     """Roster, recruiting and timing terms (talent SD) of naming each outside candidate on `day`, as the
     school can judge them then: a coordinator whose team is still in the playoff is valued over how far it
-    may go (calendar_model.exit_odds, fitted on all playoff teams). Same for every school (outside
-    candidates bring no followers), so money is added per school."""
+    may go (calendar_model.exit_odds, fitted on all playoff teams), and his attention is split as a head coach's
+    would be. Same for every school (outside candidates bring no followers), so money is added per school."""
     h = M.Hirer(0.5, 1.0)                     # unused: with no followers the budget gap does not enter
     shape = oc["est"].shape
     alive = (oc["round"] > 0) & (oc["free"] > day) & oc["covered"]
@@ -134,7 +145,7 @@ def outside_terms(p, rp, mp, cp, cal, oc, day, exits):
         for j, r in enumerate(range(done + 1, 5)):
             last_r = np.full(alive.sum(), cal.last_game()[r])
             tv[alive] += odds[:, j] * C.value_terms(p, rp, mp, cp, cal, h, day, C.start_day(cal, day, last_r), 0.5,
-                                                    0.0, np.full(alive.sum(), r), last_r, False)[0]
+                                                    0.0, np.full(alive.sum(), r), last_r, True)[0]
     return tv
 
 
@@ -384,10 +395,13 @@ class Market:
         pos = {k: rng_pos.integers(0, self.count[k] + 1, n) for k in self.names}
         return Season(c, oc_field, oc_focal, oc_prog, pos)
 
-    def exits_all(self, c):
+    def exits_all(self):
         """Exit odds of a playoff team from record, budget and bye, over all playoff teams (for the
-        coordinators' teams)."""
-        return C.fit_exits(c, np.ones(c["record"].shape, bool))
+        coordinators' teams). Fitted once, on seasons of their own, so no school learns from the season it is in."""
+        if "exits" not in self._schools:
+            c = C.simulate(self.p, self.rp, self.mp, self.cal, self.n_fit, np.random.default_rng(self.ex_seed("playoff exits")))
+            self._schools["exits"] = C.fit_exits(c, np.ones(c["record"].shape, bool))
+        return self._schools["exits"]
 
     def oc_values(self, oc, exits, day, q):
         """Value of outside candidates on `day`. oc: arrays (seasons, cols, 2); q: type index of each
@@ -441,7 +455,7 @@ class Market:
             need.update({id(sc): sc for _, sc in who.values()})
         prep = {i: sc.prepare(c) for i, sc in need.items()}
         can4 = np.stack([prep[fs[k]]["can"] for k in self.names]) if W else None
-        exits = self.exits_all(c) if mk.outside else None
+        exits = self.exits_all() if mk.outside else None
         taken_step = np.full((S, N), BIG, np.int64)
         hire_step = np.full((S, W), BIG, np.int64)
         open_step = np.full((S, W), BIG, np.int64)
@@ -512,7 +526,7 @@ class Market:
                     o = ahead + (sea.pos[k] if tie else np.zeros(S, int))  # its place in today's order
                     fstep = (t * W + o)[:, None]
                     avail = taken_step >= fstep
-                    open_at = (open_step < fstep) & (hire_step > fstep)
+                    open_at = (open_step < fstep) & (hire_step >= fstep)      # those acting later today still look open
                     before = np.arange(W)[None, :] < o[:, None]
                     extra = np.stack([(before & open_at).sum(axis=1), (~before & open_at).sum(axis=1)]).astype(float)
                 else:
@@ -596,14 +610,16 @@ class Market:
         out = C.realised(p, rp, mp, cp, cal, sc.h, c, step, found & ~is_oc, hc_pick, mid & (pick < N), pop_fit)
         day = out["day"]
         last = np.where(found & ~is_oc, c["last"][rows, hc_pick[step, rows]], -1)
-        kind = np.where(~found, -1, np.where(is_oc, 1 + (who - N).clip(0, 1), 0))
+        kind = np.where(~found, -1, np.where(is_oc, 2, 0))
         if is_oc.any() and sea.oc_focal is not None:
             o = (who - N).clip(0, 1)
             g = lambda key: sea.oc_focal[key][rows, q, o]                                    # noqa: E731
-            cov = o == 0
+            cov = g("covered")
+            split = cov & (g("round") > 0) & (g("free") > day)          # his team is still in the playoff
             oc_last = np.where(cov, g("last"), -1)
             st = np.where(cov, C.start_day(cal, day, oc_last), day)
-            tv, parts = C.value_terms(p, rp, mp, cp, cal, sc.h, day, st, g("pa"), 0.0, np.zeros(S, int), oc_last, False)
+            tv, parts = C.value_terms(p, rp, mp, cp, cal, sc.h, day, st, g("pa"), 0.0, np.zeros(S, int), oc_last, split)
+            kind = np.where(is_oc & cov, 1, kind)
             th = g("theta")
             net = th + tv - sc.salary_cost
             for key in ("theta", "net", "start"):
@@ -614,10 +630,8 @@ class Market:
                 out[key] = np.where(is_oc, np.nan, out[key])
             out["exo"] = out["exo"] & ~is_oc
             last = np.where(is_oc, oc_last, last)
-            if "below_record" in out:
-                out["below_record"] = np.where(is_oc, 0.0, out["below_record"])
         out["found"] = found
-        out["kind"] = kind                      # 0 sitting FBS head coach, 1 coordinator, 2 other, -1 nobody
+        out["kind"] = kind                      # 0 sitting FBS head coach, 1 another school's coordinator, 2 other, -1 nobody
         out["last"] = last                      # last game of his old team (-1: none left, or not coaching)
         out["still_playing"] = found & (last >= day)
         return out
@@ -638,7 +652,7 @@ def summarise(cal, r):
     barred = r["still_playing"] & (r["kind"] >= 0) & (r["kind"] <= 1)     # covered, old team still playing
     s.update(share_hc=m(hc), share_coordinator=m(r["kind"] == 1), share_other=m(r["kind"] == 2),
              still_playing=m(r["still_playing"]), barred=m(barred),
-             misses_signing=m(barred & (np.maximum(r["day"], r["last"] + 1) > C.ESP[1]) & (cal.wait_sign == 0)),
+             misses_signing=m(barred & C.misses_signing(r["day"], np.maximum(r["day"], r["last"] + 1))),
              hc_playoff=float((r["round"][hc] > 0).mean()) if hc.any() else None,
              hc_old_tier_c=float((r["b_old"][hc] < CUT_C).mean()) if hc.any() else None,
              coach=float((r["net"] + r["money"]).mean()))
@@ -660,14 +674,16 @@ def field_summary(mkt, sea, fld):
     rows = np.arange(S)[:, None]
     pick, day = fld["pick"], fld["day"]
     hc = (pick >= 0) & (pick < N)
-    coord = (pick >= N) & ((pick - N) == 0)
-    other = (pick >= N) & ((pick - N) == 1)
     i = np.where(hc, pick, 0)
-    lastc = np.full((S, W), -1)                         # each opening's coordinator candidate: his team's last game
-    if J and sea.oc_field is not None:
-        lastc[:, :J] = sea.oc_field["last"][:, :, 0]
-    if W > J and sea.oc_prog is not None:
-        lastc[:, J:] = sea.oc_prog["last"][rows, fld["prog"][:, J:].clip(0), 0]
+    # each opening's first outside candidate: his team's last game, and whether he comes from another school
+    lastc, away = np.full((S, W), -1), np.zeros((S, W), bool)
+    for key, x in (("last", lastc), ("covered", away)):
+        if J and sea.oc_field is not None:
+            x[:, :J] = sea.oc_field[key][:, :, 0]
+        if W > J and sea.oc_prog is not None:
+            x[:, J:] = sea.oc_prog[key][rows, fld["prog"][:, J:].clip(0), 0]
+    coord = (pick == N) & away
+    other = (pick >= N) & ~coord
     last = np.where(hc, c["last"][rows, i], np.where(coord, lastc, -1))
     playing = (day >= 0) & (last >= day)
     barred = playing & (hc | coord)
@@ -686,7 +702,7 @@ def field_summary(mkt, sea, fld):
             timing={b: float(((d >= lo) & (d <= hi)).mean()) for b, lo, hi in TIMING},
             mean_day=float(d.mean()), before_signing=float((d < C.ESP[0]).mean()),
             hc_still_playing=share(playing, h), barred=share(barred, m),
-            misses_signing=share(barred & (np.maximum(day, last + 1) > C.ESP[1]) & (mkt.cal.wait_sign == 0), m),
+            misses_signing=share(barred & C.misses_signing(day, np.maximum(day, last + 1)), m),
             delay_median=float(np.median(delay[barred & m])) if (barred & m).any() else None,
             hc_playoff=share(rnd > 0, h),
             hc_old_tier={"C": share(b_old < CUT_C, h), "B": share((b_old >= CUT_C) & (b_old < CUT_B), h),
@@ -748,7 +764,7 @@ def money_params(cal, years, offer_cap=None):
 
 
 def offer_search(sname, cal, years, src, mk=None, n=3_000, key="rivals|offer", log=print, max_rounds=6, cp=None,
-                 offer_cap=None):
+                 offer_cap=None, rp=None):
     """Each type's offer against rivals. Starts from piece 3's offers, which were picked with no rivals.
     Each round, the field posts the current offers and its waiting rules settle (Market.equilibrium). Then
     one more opening of each type tries every offer size against that field (Market.probes): a larger
@@ -760,12 +776,14 @@ def offer_search(sname, cal, years, src, mk=None, n=3_000, key="rivals|offer", l
     round in a cycle: when all of a type's openings offer a lot, one does better offering less (it gives up
     little place in the order and saves money); when all offer little, one does better offering more (it goes
     first among them). Those swings are worth under 0.02 SD to a poor school and 0.05 to a middle one.
-    Stops when no type's offer changes. If the offers come back to ones already tried, that is a cycle
-    even with the margin: the search stops and uses the offers the cycle comes back to, and says they did
-    not settle. Seeds depend only on `key`. offer_cap: the salary ceiling (money_params).
+    Stops when no type's offer changes ("settled"). If the offers come back to ones already tried, that is a
+    cycle even with the margin: the search stops and uses the offers the cycle comes back to ("cycle"). If
+    max_rounds pass with new offers every time, it uses the last ones ("ran out of rounds"), which says nothing
+    about where the search would have ended. Seeds depend only on `key`. offer_cap: the salary ceiling
+    (money_params).
     Returns (offers, rounds, settled): rounds holds, for each round, the offers the field posted and every
-    size's value against it."""
-    p, rp, cp = base.Params(), R.RosterParams(), cp or C.CalParams()
+    size's value against it; the last round's "stop" says why the search ended."""
+    p, rp, cp = base.Params(), rp or R.RosterParams(), cp or C.CalParams()
     mp = money_params(cal, years, offer_cap)
     mk = mk or MarketParams()
     alone = piece3_offers(src, sname)
@@ -801,11 +819,14 @@ def offer_search(sname, cal, years, src, mk=None, n=3_000, key="rivals|offer", l
                 + "  best " + "  ".join(f"{k[:4]} {new[k]}" for k in mkt.names)
                 + f"  (field settled in {len(trace)}{'' if trace[-1]['converged'] else ', NOT SETTLED'})")
         if new == offers:
+            rounds[-1]["stop"] = "settled"
             return offers, rounds, True
         tried.append(dict(offers))
         if new in tried:
+            rounds[-1].update(stop="cycle", cycle_from=tried.index(new))
             return new, rounds, False
         offers = new
+    rounds[-1]["stop"] = "ran out of rounds"
     return offers, rounds, False
 
 
